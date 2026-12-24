@@ -1,0 +1,1208 @@
+{
+  "schemaVersion": 1,
+  "kind": "aura-native-dynamic-catalog-candidate",
+  "status": "source-integrated-browser-validation-pending",
+  "policy": {
+    "liveCoreEnabled": false,
+    "browserEnabled": false,
+    "experimentalAccuracy": "not-assessed",
+    "solverData": "Calculations must use the original native library; this table is metadata and candidate scope only.",
+    "definedStreamStrategy": "The independent native PT batch used SkipEquilibriumCalculationOnDefinedStreams=false. The generic PR bridge explicitly calculates complete feeds and retains the native outlet phase path; other methods keep their established strategy.",
+    "polarScope": "PR execution for Methanol, Ammonia, Acetone and Isopropanol does not establish accurate polar/aqueous VLE. Applicable models and interaction/reference data need separate assessment."
+  },
+  "source": {
+    "nativeSourceVersion": "10.2.9",
+    "thermodynamicsAssemblySha256": "82d812441aea1cdeb9aea97caf66cbd1a3152e6917e795728963e3b3047b0670",
+    "resources": [
+      {
+        "id": "DWSIM.Thermodynamics.chemsep1.xml",
+        "file": "chemsep1.xml",
+        "sha256": "48ae82ae5b6dfc52dfd824c6884108a26eb054d5528edd65d49cf39c8a7b70fd"
+      },
+      {
+        "id": "DWSIM.Thermodynamics.chemsep2.xml",
+        "file": "chemsep2.xml",
+        "sha256": "3dfc57f4d5f0c9c0fb4dfb6caffe860e0dffe44618eb091a91f9ca5dd932cd2a"
+      },
+      {
+        "id": "DWSIM.Thermodynamics.coolprop.xml",
+        "file": "coolprop.xml",
+        "sha256": "748cae8250aaa44eff3592cb67da16277df95cff83217040b887fb3421d5e9f0"
+      },
+      {
+        "id": "DWSIM.Thermodynamics.biod_db.xml",
+        "file": "biod_db.xml",
+        "sha256": "7b84ad4c6aab750f64bbe039e8c11ce323a9d0e8147f7d6dc2b2962bc3cb247f"
+      },
+      {
+        "id": "DWSIM.Thermodynamics.chedl_thermo.json",
+        "file": "chedl_thermo.json",
+        "sha256": "61891a14ceb2dd313950ffac5524aa47870bd3c3bec016269f6daec4a05eb808"
+      },
+      {
+        "id": "DWSIM.Thermodynamics.electrolyte.xml",
+        "file": "electrolyte.xml",
+        "sha256": "e99e845362ec3feb5767c130bd6780a1e8dbf98b829885e6bcf4ac63f23c8d1f"
+      },
+      {
+        "id": "DWSIM.Thermodynamics.FoodProp.xml",
+        "file": "FoodProp.xml",
+        "sha256": "33c5e50a6c0773e0d8d55873908c0fc2c08b18f84295ec6b914d2065bb2fdba5"
+      }
+    ],
+    "catalogSha256": "4a26f46bceefc1de5b0f260f88163b44425a496c973b426ad53c553bf42d1385",
+    "mainSummarySha256": "1604ed37ebb519643a2db4e32b5bfbcc3c05f98d53a5b262f85934f2d44a1292",
+    "supplementalSummarySha256": "596142ee381951eb5cbc2b471d09bc6bb1e6a1aa272f95f4903b52cebb442574"
+  },
+  "validation": {
+    "host": "native-dotnet",
+    "mainCases": 81,
+    "supplementalCases": 6,
+    "passedChecks": 10924,
+    "failedChecks": 0,
+    "scope": "Independent native PT, conservation and native save/reopen evidence only. Not browser acceptance."
+  },
+  "entries": [
+    {
+      "legacy": true,
+      "catalog": {
+        "id": "Water",
+        "label": "Water",
+        "formula": "H2O",
+        "molecularWeightKgPerKmol": 18.01528
+      },
+      "candidateProfiles": [
+        "suspended-solids",
+        "water-steam",
+        "nrtl",
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "Water",
+        "name": "Water",
+        "sourceRecordId": 1921,
+        "cas": "7732-18-5",
+        "formula": "HOH",
+        "SMILES": "O",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 18.01528,
+        "criticalTemperatureK": 647.14,
+        "criticalPressurePa": 22064000,
+        "acentricFactor": 0.344,
+        "elements": {
+          "H": 2,
+          "O": 1
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": true,
+      "catalog": {
+        "id": "Ethanol",
+        "label": "Ethanol",
+        "formula": "C2H6O",
+        "molecularWeightKgPerKmol": 46.06844
+      },
+      "candidateProfiles": [
+        "nrtl"
+      ],
+      "native": {
+        "id": "Ethanol",
+        "name": "Ethanol",
+        "sourceRecordId": 1102,
+        "cas": "64-17-5",
+        "formula": "CH3CH2OH",
+        "SMILES": "CCO",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 46.06844,
+        "criticalTemperatureK": 513.92,
+        "criticalPressurePa": 6148000,
+        "acentricFactor": 0.649,
+        "elements": {
+          "C": 2,
+          "H": 6,
+          "O": 1
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": true,
+      "catalog": {
+        "id": "Methane",
+        "label": "Methane",
+        "formula": "CH4",
+        "molecularWeightKgPerKmol": 16.04246
+      },
+      "candidateProfiles": [
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "Methane",
+        "name": "Methane",
+        "sourceRecordId": 1,
+        "cas": "74-82-8",
+        "formula": "CH4",
+        "SMILES": "C",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 16.04246,
+        "criticalTemperatureK": 190.56,
+        "criticalPressurePa": 4599000,
+        "acentricFactor": 0.011,
+        "elements": {
+          "C": 1,
+          "H": 4
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": true,
+      "catalog": {
+        "id": "Ethane",
+        "label": "Ethane",
+        "formula": "C2H6",
+        "molecularWeightKgPerKmol": 30.06904
+      },
+      "candidateProfiles": [
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "Ethane",
+        "name": "Ethane",
+        "sourceRecordId": 2,
+        "cas": "74-84-0",
+        "formula": "CH3CH3",
+        "SMILES": "CC",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 30.06904,
+        "criticalTemperatureK": 305.32,
+        "criticalPressurePa": 4872000,
+        "acentricFactor": 0.099,
+        "elements": {
+          "C": 2,
+          "H": 6
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": true,
+      "catalog": {
+        "id": "Propane",
+        "label": "Propane",
+        "formula": "C3H8",
+        "molecularWeightKgPerKmol": 44.09562
+      },
+      "candidateProfiles": [
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "Propane",
+        "name": "Propane",
+        "sourceRecordId": 3,
+        "cas": "74-98-6",
+        "formula": "CH3CH2CH3",
+        "SMILES": "CCC",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 44.09562,
+        "criticalTemperatureK": 369.83,
+        "criticalPressurePa": 4248000,
+        "acentricFactor": 0.152,
+        "elements": {
+          "C": 3,
+          "H": 8
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": true,
+      "catalog": {
+        "id": "N-butane",
+        "label": "N-butane",
+        "formula": "C4H10",
+        "molecularWeightKgPerKmol": 58.1222
+      },
+      "candidateProfiles": [
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "N-butane",
+        "name": "N-butane",
+        "sourceRecordId": 5,
+        "cas": "106-97-8",
+        "formula": "CH3(CH2)2CH3",
+        "SMILES": "CCCC",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 58.1222,
+        "criticalTemperatureK": 425.12,
+        "criticalPressurePa": 3796000,
+        "acentricFactor": 0.199,
+        "elements": {
+          "C": 4,
+          "H": 10
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": true,
+      "catalog": {
+        "id": "Nitrogen",
+        "label": "Nitrogen",
+        "formula": "N2",
+        "molecularWeightKgPerKmol": 28.0134
+      },
+      "candidateProfiles": [
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "Nitrogen",
+        "name": "Nitrogen",
+        "sourceRecordId": 905,
+        "cas": "7727-37-9",
+        "formula": "N2",
+        "SMILES": "N#N",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 28.0134,
+        "criticalTemperatureK": 126.2,
+        "criticalPressurePa": 3398000,
+        "acentricFactor": 0.037,
+        "elements": {
+          "N": 2
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": true,
+      "catalog": {
+        "id": "Carbon dioxide",
+        "label": "Carbon dioxide",
+        "formula": "CO2",
+        "molecularWeightKgPerKmol": 44.0095
+      },
+      "candidateProfiles": [
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "Carbon dioxide",
+        "name": "Carbon dioxide",
+        "sourceRecordId": 909,
+        "cas": "124-38-9",
+        "formula": "CO2",
+        "SMILES": "O=C=O",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 44.0095,
+        "criticalTemperatureK": 304.21,
+        "criticalPressurePa": 7383000,
+        "acentricFactor": 0.223621,
+        "elements": {
+          "C": 1,
+          "O": 2
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": true,
+      "catalog": {
+        "id": "Hydrogen",
+        "label": "Hydrogen",
+        "formula": "H2",
+        "molecularWeightKgPerKmol": 2.01588
+      },
+      "candidateProfiles": [
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "Hydrogen",
+        "name": "Hydrogen",
+        "sourceRecordId": 902,
+        "cas": "1333-74-0",
+        "formula": "H2",
+        "SMILES": "[H][H]",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 2.01588,
+        "criticalTemperatureK": 33.19,
+        "criticalPressurePa": 1313000,
+        "acentricFactor": -0.215993,
+        "elements": {
+          "H": 2
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": true,
+      "catalog": {
+        "id": "Carbon monoxide",
+        "label": "Carbon monoxide",
+        "formula": "CO",
+        "molecularWeightKgPerKmol": 28.0101
+      },
+      "candidateProfiles": [
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "Carbon monoxide",
+        "name": "Carbon monoxide",
+        "sourceRecordId": 908,
+        "cas": "630-08-0",
+        "formula": "CO",
+        "SMILES": "[C+]#[O-]",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 28.0101,
+        "criticalTemperatureK": 132.85,
+        "criticalPressurePa": 3494000,
+        "acentricFactor": 0.045,
+        "elements": {
+          "C": 1,
+          "O": 1
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": true,
+      "catalog": {
+        "id": "Calcium Carbonate (Calcite)",
+        "label": "Calcite (suspended solid)",
+        "formula": "CaCO3",
+        "molecularWeightKgPerKmol": 100.087,
+        "phase": "solid"
+      },
+      "candidateProfiles": [
+        "suspended-solids"
+      ],
+      "native": {
+        "id": "Calcium Carbonate (Calcite)",
+        "name": "Calcium Carbonate (Calcite)",
+        "sourceRecordId": 200139,
+        "cas": "",
+        "formula": "CaCO3",
+        "SMILES": "",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 100.087,
+        "criticalTemperatureK": 2000,
+        "criticalPressurePa": 30000000,
+        "acentricFactor": 0.65,
+        "elements": {
+          "C": 1,
+          "Ca": 1,
+          "O": 3
+        },
+        "isIon": false,
+        "isSalt": true,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "Electrolytes",
+          "currentDatabase": "Electrolytes",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.electrolyte.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": false,
+      "catalog": {
+        "id": "Oxygen",
+        "label": "Oxygen",
+        "formula": "O2",
+        "molecularWeightKgPerKmol": 31.9988
+      },
+      "candidateProfiles": [
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "Oxygen",
+        "name": "Oxygen",
+        "sourceRecordId": 901,
+        "cas": "7782-44-7",
+        "formula": "O2",
+        "SMILES": "O=O",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 31.9988,
+        "criticalTemperatureK": 154.58,
+        "criticalPressurePa": 5043000,
+        "acentricFactor": 0.022,
+        "elements": {
+          "O": 2
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": false,
+      "catalog": {
+        "id": "Argon",
+        "label": "Argon",
+        "formula": "Ar",
+        "molecularWeightKgPerKmol": 39.948
+      },
+      "candidateProfiles": [
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "Argon",
+        "name": "Argon",
+        "sourceRecordId": 914,
+        "cas": "7440-37-1",
+        "formula": "Ar",
+        "SMILES": "[Ar]",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 39.948,
+        "criticalTemperatureK": 150.86,
+        "criticalPressurePa": 4898000,
+        "acentricFactor": -0.002,
+        "elements": {
+          "Ar": 1
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": false,
+      "catalog": {
+        "id": "Ethylene",
+        "label": "Ethylene",
+        "formula": "CH2CH2",
+        "molecularWeightKgPerKmol": 28.05316
+      },
+      "candidateProfiles": [
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "Ethylene",
+        "name": "Ethylene",
+        "sourceRecordId": 201,
+        "cas": "74-85-1",
+        "formula": "CH2CH2",
+        "SMILES": "C=C",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 28.05316,
+        "criticalTemperatureK": 282.34,
+        "criticalPressurePa": 5041000,
+        "acentricFactor": 0.087,
+        "elements": {
+          "C": 2,
+          "H": 4
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": false,
+      "catalog": {
+        "id": "Propylene",
+        "label": "Propylene",
+        "formula": "CH2CHCH3",
+        "molecularWeightKgPerKmol": 42.07974
+      },
+      "candidateProfiles": [
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "Propylene",
+        "name": "Propylene",
+        "sourceRecordId": 202,
+        "cas": "115-07-1",
+        "formula": "CH2CHCH3",
+        "SMILES": "C=CC",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 42.07974,
+        "criticalTemperatureK": 364.85,
+        "criticalPressurePa": 4600000,
+        "acentricFactor": 0.137588,
+        "elements": {
+          "C": 3,
+          "H": 6
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": false,
+      "catalog": {
+        "id": "N-pentane",
+        "label": "N-pentane",
+        "formula": "CH3(CH2)3CH3",
+        "molecularWeightKgPerKmol": 72.14878
+      },
+      "candidateProfiles": [
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "N-pentane",
+        "name": "N-pentane",
+        "sourceRecordId": 7,
+        "cas": "109-66-0",
+        "formula": "CH3(CH2)3CH3",
+        "SMILES": "CCCCC",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 72.14878,
+        "criticalTemperatureK": 469.7,
+        "criticalPressurePa": 3370000,
+        "acentricFactor": 0.251,
+        "elements": {
+          "C": 5,
+          "H": 12
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": false,
+      "catalog": {
+        "id": "N-hexane",
+        "label": "N-hexane",
+        "formula": "CH3(CH2)4CH3",
+        "molecularWeightKgPerKmol": 86.17536
+      },
+      "candidateProfiles": [
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "N-hexane",
+        "name": "N-hexane",
+        "sourceRecordId": 11,
+        "cas": "110-54-3",
+        "formula": "CH3(CH2)4CH3",
+        "SMILES": "CCCCCC",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 86.17536,
+        "criticalTemperatureK": 507.6,
+        "criticalPressurePa": 3025000,
+        "acentricFactor": 0.297,
+        "elements": {
+          "C": 6,
+          "H": 14
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": false,
+      "catalog": {
+        "id": "N-heptane",
+        "label": "N-heptane",
+        "formula": "CH3(CH2)5CH3",
+        "molecularWeightKgPerKmol": 100.202
+      },
+      "candidateProfiles": [
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "N-heptane",
+        "name": "N-heptane",
+        "sourceRecordId": 17,
+        "cas": "142-82-5",
+        "formula": "CH3(CH2)5CH3",
+        "SMILES": "CCCCCCC",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 100.202,
+        "criticalTemperatureK": 540.2,
+        "criticalPressurePa": 2740000,
+        "acentricFactor": 0.35,
+        "elements": {
+          "C": 7,
+          "H": 16
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": false,
+      "catalog": {
+        "id": "N-octane",
+        "label": "N-octane",
+        "formula": "CH3(CH2)6CH3",
+        "molecularWeightKgPerKmol": 114.2285
+      },
+      "candidateProfiles": [
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "N-octane",
+        "name": "N-octane",
+        "sourceRecordId": 27,
+        "cas": "111-65-9",
+        "formula": "CH3(CH2)6CH3",
+        "SMILES": "CCCCCCCC",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 114.2285,
+        "criticalTemperatureK": 568.7,
+        "criticalPressurePa": 2490000,
+        "acentricFactor": 0.397,
+        "elements": {
+          "C": 8,
+          "H": 18
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": false,
+      "catalog": {
+        "id": "Cyclohexane",
+        "label": "Cyclohexane",
+        "formula": "-(CH2)6-",
+        "molecularWeightKgPerKmol": 84.15948
+      },
+      "candidateProfiles": [
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "Cyclohexane",
+        "name": "Cyclohexane",
+        "sourceRecordId": 137,
+        "cas": "110-82-7",
+        "formula": "-(CH2)6-",
+        "SMILES": "C1CCCCC1",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 84.15948,
+        "criticalTemperatureK": 553.5,
+        "criticalPressurePa": 4073000,
+        "acentricFactor": 0.211,
+        "elements": {
+          "C": 6,
+          "H": 12
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": false,
+      "catalog": {
+        "id": "Benzene",
+        "label": "Benzene",
+        "formula": "-CHCHCHCHCHCH-",
+        "molecularWeightKgPerKmol": 78.11184
+      },
+      "candidateProfiles": [
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "Benzene",
+        "name": "Benzene",
+        "sourceRecordId": 501,
+        "cas": "71-43-2",
+        "formula": "-CHCHCHCHCHCH-",
+        "SMILES": "c1ccccc1",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 78.11184,
+        "criticalTemperatureK": 562.05,
+        "criticalPressurePa": 4895000,
+        "acentricFactor": 0.209,
+        "elements": {
+          "C": 6,
+          "H": 6
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": false,
+      "catalog": {
+        "id": "Toluene",
+        "label": "Toluene",
+        "formula": "(C6H5)CH3",
+        "molecularWeightKgPerKmol": 92.13843
+      },
+      "candidateProfiles": [
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "Toluene",
+        "name": "Toluene",
+        "sourceRecordId": 502,
+        "cas": "108-88-3",
+        "formula": "(C6H5)CH3",
+        "SMILES": "c1ccccc1(C)",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 92.13843,
+        "criticalTemperatureK": 591.75,
+        "criticalPressurePa": 4108000,
+        "acentricFactor": 0.264,
+        "elements": {
+          "C": 7,
+          "H": 8
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": false,
+      "catalog": {
+        "id": "Ethylbenzene",
+        "label": "Ethylbenzene",
+        "formula": "(C6H5)CH2CH3",
+        "molecularWeightKgPerKmol": 106.165
+      },
+      "candidateProfiles": [
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "Ethylbenzene",
+        "name": "Ethylbenzene",
+        "sourceRecordId": 504,
+        "cas": "100-41-4",
+        "formula": "(C6H5)CH2CH3",
+        "SMILES": "c1ccccc1(CC)",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 106.165,
+        "criticalTemperatureK": 617.15,
+        "criticalPressurePa": 3609000,
+        "acentricFactor": 0.304,
+        "elements": {
+          "C": 8,
+          "H": 10
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": false,
+      "catalog": {
+        "id": "Methanol",
+        "label": "Methanol",
+        "formula": "CH3OH",
+        "molecularWeightKgPerKmol": 32.04186
+      },
+      "candidateProfiles": [
+        "nrtl",
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "Methanol",
+        "name": "Methanol",
+        "sourceRecordId": 1101,
+        "cas": "67-56-1",
+        "formula": "CH3OH",
+        "SMILES": "CO",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 32.04186,
+        "criticalTemperatureK": 512.64,
+        "criticalPressurePa": 8097000,
+        "acentricFactor": 0.565,
+        "elements": {
+          "C": 1,
+          "H": 4,
+          "O": 1
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": false,
+      "catalog": {
+        "id": "Ammonia",
+        "label": "Ammonia",
+        "formula": "NH3",
+        "molecularWeightKgPerKmol": 17.03052
+      },
+      "candidateProfiles": [
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "Ammonia",
+        "name": "Ammonia",
+        "sourceRecordId": 1911,
+        "cas": "7664-41-7",
+        "formula": "NH3",
+        "SMILES": "N",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 17.03052,
+        "criticalTemperatureK": 405.4,
+        "criticalPressurePa": 11353000,
+        "acentricFactor": 0.256,
+        "elements": {
+          "H": 3,
+          "N": 1
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": false,
+      "catalog": {
+        "id": "Acetone",
+        "label": "Acetone",
+        "formula": "CH3COCH3",
+        "molecularWeightKgPerKmol": 58.07914
+      },
+      "candidateProfiles": [
+        "nrtl",
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "Acetone",
+        "name": "Acetone",
+        "sourceRecordId": 1051,
+        "cas": "67-64-1",
+        "formula": "CH3COCH3",
+        "SMILES": "CC(=O)C",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 58.07914,
+        "criticalTemperatureK": 508.1,
+        "criticalPressurePa": 4700000,
+        "acentricFactor": 0.307,
+        "elements": {
+          "C": 3,
+          "H": 6,
+          "O": 1
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    },
+    {
+      "legacy": false,
+      "catalog": {
+        "id": "Isopropanol",
+        "label": "Isopropanol",
+        "formula": "CH3CH(OH)CH3",
+        "molecularWeightKgPerKmol": 60.09502
+      },
+      "candidateProfiles": [
+        "nrtl",
+        "peng-robinson"
+      ],
+      "native": {
+        "id": "Isopropanol",
+        "name": "Isopropanol",
+        "sourceRecordId": 1104,
+        "cas": "67-63-0",
+        "formula": "CH3CH(OH)CH3",
+        "SMILES": "CC(O)C",
+        "InChI": "",
+        "molecularWeightKgPerKmol": 60.09502,
+        "criticalTemperatureK": 508.3,
+        "criticalPressurePa": 4762000,
+        "acentricFactor": 0.665,
+        "elements": {
+          "C": 3,
+          "H": 8,
+          "O": 1
+        },
+        "isIon": false,
+        "isSalt": false,
+        "isHydratedSalt": false,
+        "charge": 0,
+        "source": {
+          "originalDatabase": "ChemSep",
+          "currentDatabase": "ChemSep",
+          "resourceIds": [
+            "DWSIM.Thermodynamics.chemsep1.xml",
+            "DWSIM.Thermodynamics.chemsep2.xml"
+          ],
+          "licenseReview": "See pinned DWSIM database notices; export does not grant additional rights."
+        }
+      }
+    }
+  ]
+}

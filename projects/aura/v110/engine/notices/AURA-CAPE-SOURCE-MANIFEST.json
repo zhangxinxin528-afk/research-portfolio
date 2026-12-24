@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "status": "EXACT_OWN_COMPONENT_SOURCE",
+  "componentSourceComplete": true,
+  "correspondingSourceComplete": false,
+  "releaseReady": false,
+  "sourceLicense": "GPL-3.0 for AURA implementation and DWSIM-derived fix; original standard software keeps its retained CO-LaN notice.",
+  "authorship": "Independent AURA managed API/support implementation; no EPA method-body implementation recovered or copied.",
+  "compatibility": "Legacy managed assembly name/version/public binding key preserved via SDK PublicSign. AURA Company/Product/file-version distinguish this implementation. No original vendor private key, digital signature, registration identity or external COM plug-in support is claimed.",
+  "implementationScope": "67 actually referenced types / 229 managed member references. Standard interface GUIDs and enum values preserved. Parameter SI conversion, events, 1-based collections, range/option errors and inner exceptions implemented explicitly. Remaining EPA implementation APIs are not exported.",
+  "official": {
+    "url": "https://colan.repositoryhosting.com/trac/colan_coidl/downloads/17",
+    "downloaded": "2026-10-03",
+    "package": {
+      "path": "official/CAPE-OPEN_TLB_PIA_Installers_January_2024.zip",
+      "sha256": "a54acbbc38748ac556c81872954a351b5d2376447b8c875e9ea66cd270e98021",
+      "bytes": 922994
+    },
+    "license": {
+      "path": "official/LICENSE-COLAN.txt",
+      "sha256": "687302d3fc444a5215e054f69040f158cb404e4503532a4092d2a74baeebc36b",
+      "bytes": 1263
+    },
+    "standardLicense": "https://www.colan.org/licenses/cape-open-type-library/",
+    "publicSigningDocumentation": "https://github.com/dotnet/runtime/blob/main/docs/project/public-signing.md",
+    "extraction": "Read-only Windows MSI database/cabinet extraction; installer was not executed. Package, TLB/PIA and license are unchanged."
+  },
+  "toolchain": {
+    "sdk": "10.0.401",
+    "runtime": "10.0.12",
+    "wasmWorkload": "wasm-tools"
+  },
+  "runtime": [
+    {
+      "name": "CapeOpen",
+      "dllSha256": "68fa12594a6dfa57c31ffab88c473eb4638bad4471c17fe36ab4ab483108c1e8",
+      "dllBytes": 52736,
+      "sourceProject": "source/CapeOpen.Runtime.csproj"
+    },
+    {
+      "name": "Interop.CAPEOPEN110",
+      "dllSha256": "e6025b9b06fc06e04cdee8fbca87ef2417af1e76c47ff839eb4e32e0b204391b",
+      "dllBytes": 5632,
+      "sourceProject": "source/Interop.CAPEOPEN110.csproj"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "source/CapeOpen.BindingPublicKey.snk",
+      "sha256": "08fb096db4184338f821f73a9913615ba932a82d519d8e34f29f3ea11745a277",
+      "bytes": 160
+    },
+    {
+      "path": "source/CapeOpen.Contracts.g.cs",
+      "sha256": "663a60b1f369d8a2801519a5e873b132302d4b5f77f44f1cfcb16d0b504976b3",
+      "bytes": 23011
+    },
+    {
+      "path": "source/CapeOpen.Errors.cs",
+      "sha256": "28d3d732e37655ce97bcf78dc4e8b4e9fa68e285cd5b2b40b1c4b626925b998b",
+      "bytes": 978
+    },
+    {
+      "path": "source/CapeOpen.Errors.g.cs",
+      "sha256": "419eab6f9e4fb180719d7add21964f22b4f94baa2f7771f579a77bdabfaff490",
+      "bytes": 18416
+    },
+    {
+      "path": "source/CapeOpen.Parameters.cs",
+      "sha256": "4047d66463588436b4fad71c41f2b2efc72d635593881d440fb030fe5ffe31a9",
+      "bytes": 14837
+    },
+    {
+      "path": "source/CapeOpen.Reference.csproj",
+      "sha256": "b4bfcdda9d5a341ad668cb10f51414d9779054fbdf7a77a9cf40d5ea76e45bd2",
+      "bytes": 987
+    },
+    {
+      "path": "source/CapeOpen.Runtime.csproj",
+      "sha256": "e3432e951b8af86efca151fc756a4e5891f7f76411fafd619b9a1768e2c98809",
+      "bytes": 908
+    },
+    {
+      "path": "source/CapeOpen.csproj",
+      "sha256": "4597baa8c252e85594e0291153cb9a9c5ee22e48e15f4258c6f28289c02409ca",
+      "bytes": 658
+    },
+    {
+      "path": "source/Interop.CAPEOPEN110.csproj",
+      "sha256": "06048f5830ab79197b78c34f619e18f81ee1643f48664ca5097c52478a8655c4",
+      "bytes": 657
+    },
+    {
+      "path": "source/Interop.Contracts.g.cs",
+      "sha256": "f2a72a385b873e55e3bab5703d303762bdde56fbf1259dd7e1afd7ccef40bbb8",
+      "bytes": 716
+    },
+    {
+      "path": "source/binding-public-key.json",
+      "sha256": "8d6ec1109cba74df7d4b477d778d02d6f146d58735ba81a35f027e6fc3abe4ae",
+      "bytes": 560
+    },
+    {
+      "path": "source/required-abi.json",
+      "sha256": "8e8a02e432f548c36b5c1e1bba360be9d0296c591244ccfaf234b0a3401c538c",
+      "bytes": 44229
+    },
+    {
+      "path": "tools/generate-contracts.mjs",
+      "sha256": "195bf95922c839c5635bc6ab68f339cdb11d81169fa63f5845ffb8f349f36b83",
+      "bytes": 4450
+    },
+    {
+      "path": "tools/generate-errors.mjs",
+      "sha256": "f2fda01e0d7d172a9983e7f55b20351af018d88429bad4ec7fc916bf7581cc11",
+      "bytes": 2705
+    },
+    {
+      "path": "tools/prepare-reference.mjs",
+      "sha256": "a259a665176ffaeba3bcfebe1902980c6bcc74136b5a60edcb1507bd33e45aab",
+      "bytes": 1370
+    },
+    {
+      "path": "tools/prepare-public-runtime.mjs",
+      "sha256": "7ad36d8add0f309b32d9bc1184cf99f90389f06522d0cf2d78e684119f0f466d",
+      "bytes": 1545
+    },
+    {
+      "path": "tools/extract-msi-cabinets.ps1",
+      "sha256": "0540731c9c1a37ae10e350a3134fba331cb1199c444e04bb667519db51085a32",
+      "bytes": 2686
+    },
+    {
+      "path": "tools/check-abi.mjs",
+      "sha256": "2e5e6bc525e2d67956e40902832664f8fb8bd2b0ddf2d323e4f999dad68418a0",
+      "bytes": 4870
+    },
+    {
+      "path": "tools/CapeOpen.csproj",
+      "sha256": "4597baa8c252e85594e0291153cb9a9c5ee22e48e15f4258c6f28289c02409ca",
+      "bytes": 658
+    },
+    {
+      "path": "tools/ApiMetadata/ApiMetadata.csproj",
+      "sha256": "38e201f047792df530db8c7d157c2b6b19d1ed2e4134dba5da5c59e97d3b0da2",
+      "bytes": 211
+    },
+    {
+      "path": "tools/ApiMetadata/Program.cs",
+      "sha256": "9d30695cf89ad0d5d0a83e6fdec70d20a13f7c7a030aac9280000c30766b06a1",
+      "bytes": 11821
+    },
+    {
+      "path": "public-abi/original-public-metadata.json",
+      "sha256": "4845f05a4865409f61a82bef641f1026a23affaddc4efe3e23cdcc7b2637ba7e",
+      "bytes": 1132539
+    },
+    {
+      "path": "public-abi/original-reference-inventory.json",
+      "sha256": "cdc5cf31d8cc1c835d0dd7ddd1fe50b06f8ce449cd835deff73e0c9e5756c889",
+      "bytes": 42064
+    },
+    {
+      "path": "public-abi/required-managed-signatures.json",
+      "sha256": "f2b3dd9d9cdae9658ad757ccbbd2720c9177c9d81dbcba65342552f5fd6d58df",
+      "bytes": 52628
+    },
+    {
+      "path": "public-abi/official-110-public-metadata.json",
+      "sha256": "479891abdac7623e05c2f5fbb5de2c31540a556d90b6e98fa22e6e0eb15fef52",
+      "bytes": 466800
+    },
+    {
+      "path": "official/CAPEOPENv110TLB.6087DC79_F9E7_4A90_BF9C_5DC775355161",
+      "sha256": "4049a16585620d27c0505729c7983ee47607235b160617e16271baf09524395d",
+      "bytes": 98344
+    },
+    {
+      "path": "official/CAPEOPENv110PIAFile.6087DC79_F9E7_4A90_BF9C_5DC775355161",
+      "sha256": "4383fff4505973397dd2d0e9602642dbe11b8bec021019ba5cf1a0026381925d",
+      "bytes": 79920
+    },
+    {
+      "path": "flowsheet-fix/FlowsheetBase.vb",
+      "sha256": "5426a216bffe70d2c175fbd470434eb7611bcda4373360285e12d7d394c14788",
+      "bytes": 317028
+    },
+    {
+      "path": "flowsheet-fix/ReportCreator.vb",
+      "sha256": "06860737741d85a5b13d15742d3fa48e60f397f4173fa2e3e0324b6288448705",
+      "bytes": 708
+    },
+    {
+      "path": "flowsheet-fix/DWSIM.FlowsheetBase.vbproj",
+      "sha256": "9888b816703f74ad0ebd27d8515435954cf2288cdf34a9aca342512a584d96bd",
+      "bytes": 1695
+    },
+    {
+      "path": "flowsheet-fix/References.props",
+      "sha256": "02ab80fba07cc32ea4283443c7ad3370844aa995b121f6fcd3d1c4b2b33c50a3",
+      "bytes": 20326
+    },
+    {
+      "path": "flowsheet-fix/metadata-type-resolution-proof.json",
+      "sha256": "e5ba5cb9c861458f0d5b969522dbfd5bfad64d1373622d418c79f819371af35c",
+      "bytes": 716
+    }
+  ],
+  "actualBrowserProof": {
+    "status": "PASS",
+    "sha256": "80e202ed9f01ade03e527f55f73c61d03c2665de597bc0205cbc21b2080bf97e"
+  },
+  "remainingScope": "This archive closes the AURA CAPE compatibility component and contains the explicit dynamic-metadata source fix. It does not bundle all referenced DWSIM/database/NuGet sources or approve the combined simulator release. The parent release must supply the entire current build graph and numerical/UI acceptance."
+}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AURA · Simulator</title>
+  <link rel="stylesheet" href="./workbench.css"><link rel="stylesheet" href="./ai-ui.css">
+  <script type="module" src="./browser-runtime.js"></script>
+</head>
+<body>
+  <header class="appbar">
+    <a class="brand" href="./simulator.html" aria-label="AURA Simulator">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27L16 5L27 27M10 19H22"/><path class="brand-orbit" d="M3 25C10 29 24 23 29 15"/></svg>
+      <span class="brand-lockup"><strong>AURA</strong><span class="brand-sub">PROCESS SIMULATION</span></span>
+    </a>
+    <div class="project-heading"><span class="project-dot"></span><span id="project-title">Process workspace</span><span class="revision" id="revision">—</span></div>
+    <div class="appbar-right"><span class="engine-badge">DWSIM · v110 PREVIEW</span><button id="open-ai-assistant" title="Operate this project with your AI">AI Assistant</button><a href="./index.html?chat" title="Return to chat" aria-label="Return to chat">Chat ↗</a></div>
+  </header>
+  <nav class="commandbar" aria-label="Project and calculation controls">
+    <details class="command-menu"><summary>Project</summary><div class="command-menu-content"><a class="ni-menu" href="../../niso4-plant/nickel.html" target="_blank" rel="noopener">NiSO₄ · Crystallization ↗</a><div class="command-group"><label class="sr-only" for="template">Project template</label><select id="template"><option value="blank">Blank project · Water</option>
+<option value="m1">Water heating</option>
+<option value="student-thermal-train">Water thermal train · 10 blocks</option>
+<option value="solids">Calcite slurry separation</option>
+<option value="distillation">Water / ethanol distillation</option>
+<option value="distillation-train">Methanol distillation train</option>
+<option value="distillation-recycle">Methanol distillation recycle</option>
+<option value="m2">Water / ethanol separation</option>
+<option value="pump-flash">Pump · Heat · Flash</option>
+<option value="pump-valve-flash">Pump · Heat · Valve · Flash</option>
+<option value="heat-exchanger">Two-stream heat exchange</option>
+<option value="splitter">Water stream split</option>
+<option value="recycle">Water recycle · Validated case</option>
+<option value="compressor">Methane compression · Validated case</option>
+<option value="expander">Methane expansion · Validated case</option>
+<option value="gas-flash">Hydrocarbon valve · Vapor case</option>
+<option value="gas-flash-two-phase">Hydrocarbon valve · Two-phase case at 230 K</option>
+<option value="methane-reforming">Methane conversion · Validated case</option>
+<option value="precooling-alkanes">Hot alkane feed · Precooling</option>
+<option value="precooling-lpg">Hot LPG feed · Precooling</option></select><button id="load-template">Load template</button></div><div class="command-group"><button id="open-project-library">Project library</button><button id="open-run-history">Run history</button><button id="import">Import</button><button id="export">Export</button><input id="import-file" type="file" accept=".json,application/json" hidden></div></div></details><details class="command-menu"><summary>Analyze</summary><div class="command-menu-content"><button id="open-electrolytes">Electrolytes</button><button id="open-study">Sensitivity</button><button id="open-design-spec">Design Spec</button><button id="open-engineering-report" disabled>Report</button></div></details><div class="command-group"><button id="undo" title="Undo Ctrl+Z">↶ <span>Undo</span></button><button id="redo" title="Redo Ctrl+Shift+Z">↷ <span>Redo</span></button></div>
+    <div class="command-spacer"></div><div class="solve-actions"><span id="save-status" class="save-status" role="status">Connecting…</span><button id="check">Check model</button><button id="cancel-run" hidden>Cancel run</button><button id="run" class="run-button">▶ Run flowsheet</button></div>
+  </nav>
+  <main class="workspace">
+    <aside class="library">
+      <div class="panel-heading"><h2>Model library</h2><span class="small-label">MODEL</span><button id="close-library" class="panel-close" title="Close equipment library">×</button></div>
+      <button id="project-properties" class="project-link"><span>◈</span><span>Compounds & properties<small id="thermo-summary">—</small></span><span>›</span></button>
+      <button id="open-kinetics" class="project-link"><span>⇌</span><span>Reactions and sets</span><span>›</span></button>
+      <div class="section-label">Equipment <span>Click or drag to add</span></div>
+      <div id="palette" class="palette"></div>
+      <div class="section-label object-label">Flowsheet objects <span id="object-count">0</span></div>
+      <div id="object-tree" class="object-tree"></div>
+      <div class="library-footer"><span class="live-dot"></span>Steady state<span>Canvas v3</span></div>
+    </aside>
+    <section class="drawing-area" aria-label="Flowsheet workspace">
+      <div class="drawing-toolbar"><div class="drawing-title"><button id="toggle-library" class="panel-toggle">☷ Equipment</button><span class="sheet-icon">▤</span><strong>Flowsheet</strong><span id="sheet-summary">PROCESS FLOWSHEET</span></div><div class="view-tools"><button id="box-select" aria-pressed="false" title="Drag an empty area to select equipment. Shift+drag adds to the selection.">Box select</button><button id="export-flowsheet">Export flowsheet</button><button id="zoom-out" title="Zoom out">−</button><span id="zoom-value">100%</span><button id="zoom-in" title="Zoom in">＋</button><button id="fit" title="Fit all equipment">Fit</button><button id="toggle-labels" class="active" title="Show or hide stream values">T / P</button><button id="toggle-inspector" class="panel-toggle">Properties ›</button></div></div>
+      <div id="canvas-wrap" class="canvas-wrap">
+        <svg id="flowsheet" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive process flowsheet" tabindex="0">
+          <defs><pattern id="minor-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="0" cy="0" r=".7" fill="#cfdae4"/></pattern><pattern id="major-grid" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="url(#minor-grid)"/><path d="M100 0H0V100" fill="none" stroke="#dce4ea" stroke-width=".5"/></pattern><marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526a80"/></marker><marker id="selected-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#426cb0"/></marker></defs>
+          <rect class="paper-grid" x="-10000" y="-10000" width="20000" height="20000" fill="url(#major-grid)"/>
+          <g id="stream-layer"></g><g id="unit-layer"></g><g id="gesture-layer"></g>
+        </svg>
+        <div id="canvas-empty" class="canvas-empty" hidden><span class="empty-glyph">＋</span><h2>Start with a feed</h2><p>Drag equipment onto the canvas. Connect an outlet to an inlet.<br>Or load a template from the Project menu.</p></div>
+        <div id="connection-hint" class="connection-hint" hidden></div>
+        <div class="canvas-legend"><span><i class="legend-line"></i>Material stream</span><span><i class="legend-port"></i>Connection port</span><span>Scroll to zoom · Drag to pan</span></div>
+      </div>
+      <section class="results-dock" aria-label="Results and model checks">
+        <div class="dock-header"><div class="dock-tabs"><button id="tab-streams" class="active">Streams <span id="stream-count">0</span></button><button id="tab-issues">Checks <span id="issue-count">0</span></button><button id="tab-units">Equipment</button><button id="tab-balance">Balances</button></div><button id="expand-results" aria-expanded="false" aria-controls="dock-content">Expand results</button><button id="export-run-report" disabled>Export report JSON</button><span id="run-state">Not run</span></div>
+        <div id="dock-content" class="dock-content"></div>
+      </section>
+    </section>
+    <aside class="inspector"><div class="panel-heading"><h2 id="inspector-title">Project settings</h2><span class="small-label" id="inspector-kind">PROJECT</span><button id="close-inspector" class="panel-close" title="Close properties">×</button></div><div id="inspector-content" class="inspector-content"></div></aside>
+  </main>
+  <footer class="statusbar"><span id="status-message">Shift+drag to select · Arrow keys to move · R to rotate · Ctrl+D to duplicate</span><span id="selection-status">Nothing selected</span><span>Units are selectable · Pressures are absolute</span><a href="./engine/notices/index.html" target="_blank" rel="noopener">Source</a></footer>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <dialog id="ai-assistant" class="ai-dialog" aria-labelledby="ai-title">
+    <div class="ai-heading"><h2 id="ai-title">AI Assistant</h2><button id="close-ai-assistant" aria-label="Close AI Assistant">Close</button></div>
+    <p class="ai-hint">Describe a change to this project. AI can build, connect and move blocks, edit specifications, check the model and run the engine. Saved edits support Undo.</p>
+    <details id="ai-api-settings" class="ai-settings"><summary>API Settings</summary>
+      <form id="ai-settings-form">
+        <label>Provider<select id="provider"><option value="deepseek">DeepSeek</option><option value="openai">OpenAI</option><option value="custom">Custom / Local</option></select></label>
+        <label id="model-picker">Model<select id="model-select"></select></label>
+        <label>API key<input id="api-key" type="password" autocomplete="off"></label><p id="provider-note" class="hint"></p>
+        <details id="api-advanced"><summary>Advanced</summary><label>Base URL<input id="base-url" type="url" required></label><label id="custom-model-label">Model ID<input id="model"></label><a id="provider-docs" target="_blank" rel="noopener"></a></details>
+        <p id="ai-key-note" class="hint"></p><p id="ai-settings-status" class="error" role="status"></p><button type="submit">Connect model</button>
+      </form>
+    </details>
+    <details id="browser-external-ai" class="ai-settings" hidden><summary>External AI</summary><p class="ai-hint">Browser-capable agents can use the same active-project tools. Keep this simulator page open.</p><a href="./skills/aura-browser-tools.json" target="_blank" rel="noopener">Tool contract</a> · <a href="./AI_INTEGRATION.md" target="_blank" rel="noopener">Integration guide</a></details>
+    <div id="ai-messages" class="ai-messages" role="log" aria-live="polite"></div>
+    <form id="ai-chat-form" class="ai-composer"><label class="sr-only" for="ai-prompt">Describe a change to this project</label><textarea id="ai-prompt" rows="2" maxlength="30000" required placeholder="Move E-101 to the right, then heat water to 80 °C and run…"></textarea><button id="ai-send" type="submit">Send</button><button id="ai-stop" type="button" hidden>Stop</button></form>
+    <p id="ai-status" class="ai-status" role="status"></p>
+  </dialog>
+  <dialog id="project-library" aria-labelledby="project-library-title">
+    <div class="library-dialog-heading"><h2 id="project-library-title">Local project library</h2><button id="close-project-library" aria-label="Close project library">×</button></div>
+    <p class="library-description">The workspace saves automatically. Save a copy to update the library.</p>
+    <div id="saved-projects" class="saved-projects" aria-label="Saved projects"></div>
+    <label class="field"><span>Project name</span><input id="saved-project-name" maxlength="200" required></label>
+    <div class="library-dialog-actions"><button id="save-project-copy" class="primary">Save new copy</button><button id="update-saved-project" disabled>Update selected</button><button id="open-saved-project" disabled>Open selected</button></div>
+    <p class="library-description">Saved projects include the flowsheet, specifications and layout. Run again after changing conditions. Undo restores the previous workspace.</p>
+    <p id="project-library-status" role="status"></p>
+  </dialog>
+  <dialog id="run-history" aria-labelledby="run-history-title">
+    <div class="library-dialog-heading"><h2 id="run-history-title">Run history & comparison</h2><button id="close-run-history" aria-label="Close run history">×</button></div>
+    <p class="library-description">Reports preserve earlier results. Restoring inputs can be undone. Run again if the physical inputs change.</p>
+    <div class="history-grid">
+      <div id="history-runs" class="history-runs" aria-label="Run records"></div>
+      <section class="history-detail" aria-label="Selected run report">
+        <div id="history-summary"></div>
+        <div class="library-dialog-actions"><button id="history-json" disabled>Download report JSON</button><button id="history-native" disabled>Download DWSIM file</button><button id="history-restore" disabled>Restore inputs</button></div>
+      </section>
+    </div>
+    <section class="history-comparison" aria-label="Compare runs">
+      <h3>Compare runs</h3>
+      <div class="history-comparison-pickers"><label>A <select id="history-a" aria-label="Run A"></select></label><label>B <select id="history-b" aria-label="Run B"></select></label><button id="history-compare">Compare runs</button></div>
+      <p id="history-comparison-note" class="library-description"></p>
+      <div class="history-comparison-filters"><label>View <select id="history-kind" aria-label="Comparison type"><option value="streams">Stream results</option><option value="units">Equipment</option><option value="inputs">Input differences</option></select></label><label id="history-entity-label">Object <select id="history-entity" aria-label="Comparison object"></select></label></div>
+      <div id="history-comparison-table" class="history-comparison-table"></div>
+    </section>
+  </dialog>
+  <dialog id="engineering-report" aria-labelledby="engineering-report-title">
+    <div class="library-dialog-heading"><h2 id="engineering-report-title">Engineering report preview</h2><div class="library-dialog-actions"><button id="download-engineering-report" class="primary">Download HTML</button><button id="close-engineering-report" aria-label="Close engineering report">Close</button></div></div>
+    <p class="library-description">The report uses validated results matching the current inputs. Download HTML to print or save as PDF.</p>
+    <iframe id="engineering-report-preview" title="Engineering report" sandbox="allow-modals"></iframe>
+  </dialog>
+  <dialog id="sensitivity-study" aria-labelledby="study-title">
+    <div class="library-dialog-heading"><h2 id="study-title">Sensitivity analysis</h2><button id="close-study" aria-label="Close sensitivity analysis">Close</button></div>
+    <p class="library-description">Vary one equipment specification and track one result. Enter values in the shown units. Each point runs independently; failed points retain diagnostics. Closing this window keeps the study running.</p>
+    <div class="study-fields"><label class="field">Parameter<select id="study-parameter" aria-label="Parameter"></select></label><label class="field">Target metric<select id="study-metric" aria-label="Target metric"></select></label></div>
+    <label class="field"><span id="study-value-label">Point values</span><textarea id="study-values" aria-label="Point values" rows="2" placeholder="For example: 300, 320, 340"></textarea></label>
+    <div class="library-dialog-actions"><button id="study-start" class="primary">Start study</button><button id="study-cancel" hidden>Cancel study</button><button id="study-download" disabled>Download CSV</button></div>
+    <p id="study-note" role="status"></p><div id="study-results"></div>
+  </dialog>
+  <dialog id="design-spec" aria-labelledby="design-spec-title">
+    <div class="library-dialog-heading"><h2 id="design-spec-title">Design specification</h2><button id="close-design-spec" aria-label="Close design specification">Close</button></div>
+    <p class="library-description">Adjust one specification within bounds to meet a target. Bisection requires the endpoints to bracket the target. Each run uses an independent copy. Apply a converged result explicitly. Closing this window keeps the task running.</p>
+    <form id="design-spec-form">
+      <div class="study-fields"><label class="field">Parameter<select id="design-parameter" aria-label="Parameter"></select></label><label class="field">Target metric<select id="design-metric" aria-label="Target metric"></select></label></div>
+      <div class="study-fields"><label class="field"><span id="design-lower-label">Lower bound</span><input id="design-lower" type="number" step="any" required></label><label class="field"><span id="design-upper-label">Upper bound</span><input id="design-upper" type="number" step="any" required></label></div>
+      <div class="study-fields"><label class="field"><span id="design-target-label">Target value</span><input id="design-target" type="number" step="any" required></label><label class="field"><span id="design-tolerance-label">Absolute tolerance</span><input id="design-tolerance" type="number" step="any" min="5e-324" value="0.001" required></label></div>
+      <label class="field">Maximum bisection steps<input id="design-iterations" type="number" min="1" max="40" step="1" value="20" required></label>
+      <div class="library-dialog-actions"><button id="design-start" class="primary" type="submit" disabled>Solve</button><button id="design-cancel" type="button" hidden>Cancel solve</button><button id="design-download" type="button" disabled>Download solution JSON</button><button id="design-apply" type="button" disabled>Apply solution</button></div>
+    </form>
+    <p id="design-note" role="status"></p><div id="design-results"></div>
+  </dialog>
+  <dialog id="electrolytes-dialog"><header><h2>Electrolyte Activity</h2><button type="button" data-close aria-label="Close electrolytes">×</button></header>
+    <p>Given dissolved composition · 25 °C · 1 atm</p>
+    <form><label>Model <select name="model"><option value="davies">AURA Davies · dilute solutions</option><option value="nacl-correlation">AURA NaCl · published correlation</option><option value="liquac2">LIQUAC2 · NaCl activity</option></select></label>
+      <label>Salt <select name="salt"></select></label><label>Salt molality (mol/kg water) <input name="molality" type="number" min="0" step="any" value="0.01" required></label>
+      <button type="submit">Calculate</button></form><div data-result aria-live="polite"></div>
+    <p>Davies: ionic strength ≤ 0.1 mol/kg. AURA NaCl: 0.001–6.144 mol/kg. LIQUAC2: NaCl 0.01–1 mol/kg. These tools do not predict salt dissolution or crystallization.</p>
+  </dialog></body>
+</html>

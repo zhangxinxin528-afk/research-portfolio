@@ -1,0 +1,3 @@
+AURA independent managed CAPE compatibility
+
+The runtime has AURA Company/Product/file-version metadata and independently authored support/error implementation. Standard interface declarations, enum constants and interface GUIDs derive from public CAPE-OPEN ABI and the unmodified official CO-LaN package. Source and original CO-LaN notice are in AURA-CAPE-BRIDGE-SOURCES.zip. Legacy managed names and public binding key are compatibility inputs only. SDK PublicSign does not create the original vendor private signature. No EPA implementation bodies are copied, original CapeOpen/Interop binaries are removed, and external COM plug-ins are unsupported.

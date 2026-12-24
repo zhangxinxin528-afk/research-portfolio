@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "upstreamVersion": "10.2.9",
+  "releaseReady": false,
+  "completeSaveReopen": true,
+  "verified": true,
+  "correspondingSourceComplete": true,
+  "engine": "DWSIM browser preview with normalized file metadata",
+  "scope": {
+    "commonProcesses": "Free composition of supported steady-state devices with complete valid model data; no hardcoded answer lookup.",
+    "originalUncooledColumnFailures": 4,
+    "originalFourSolved": false,
+    "experimentalAccuracyQualified": false,
+    "mixedSaltEnergyCouplingComplete": false,
+    "aspenEquivalent": false,
+    "numericalSpeedClaim": false,
+    "reactionExamplesUseSyntheticValidationKinetics": true,
+    "sourcePackageClean40ComponentRebuild": false,
+    "referenceArchiveExceedsStatic25MBLimit": true,
+    "unqualifiedNumericalCandidatesExcluded": [
+      "pv-phase-domain",
+      "column-feed-profile"
+    ]
+  },
+  "checkpoint": "2026-10-26 v110 workbench-v4",
+  "channel": "experimental-preview",
+  "localValidationOnly": true,
+  "localChecksums": "f0d1f096ba4e63a5d3e8c8559487c98fb5a327bcb7299d14e1315e3f2af0cf0b",
+  "engineBaseline": {
+    "name": "DWSIM",
+    "version": "10.2.9.0",
+    "platform": "Browser WebAssembly",
+    "browserLocal": true,
+    "nativeWebAssembly": true,
+    "coreSha256": "6b3b3d4441bf59a004dca291f29d73dd6274d23d7b7db2e63bfb101de01fefd5",
+    "displayName": "AURA adapted DWSIM",
+    "runtimeSha256": "3335fc1162e5e4a77488392fc7201b6356677c1be0f19971e1563a317c0d9bb5"
+  },
+  "distributionChecksums": "../SHA256SUMS.txt"
+}

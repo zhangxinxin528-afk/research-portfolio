@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AURA · Process design</title>
+  <link rel="stylesheet" href="./home.css"><link rel="stylesheet" href="./workbench-intro.css"><link rel="stylesheet" href="./ai-ui.css">
+  <script type="module">
+    import { setupIntro } from './workbench-intro.js';
+    const intro = document.querySelector('#brand-intro'), shell = document.querySelector('#app-shell');
+    if (new URLSearchParams(location.search).has('chat')) { intro.remove(); shell.inert = false; }
+    else setupIntro(intro, shell);
+  </script>
+  <script type="module" src="./browser-home.js"></script>
+</head>
+<body>
+  <div id="brand-intro" class="brand-intro" role="dialog" aria-modal="true" aria-label="AURA introduction">
+    <canvas class="intro-stage" role="img" aria-label="AURA"></canvas>
+    <div class="intro-fallback" aria-hidden="true">AURA</div>
+    <div class="intro-controls"><button class="intro-skip" type="button">Skip intro</button></div>
+  </div>
+  <div id="app-shell" inert>
+    <header><a class="brand" href="./index.html?chat" aria-label="AURA home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27L16 5L27 27M10 19H22"/><path d="M3 25C10 29 24 23 29 15"/></svg>AURA</a><nav><a style="color:inherit;font-size:13px" href="../index.html">Project</a><button id="api-settings">API Settings</button><button id="account">Account</button></nav></header>
+    <main>
+      <div class="welcome"><p class="eyebrow">THINK. DESIGN. SIMULATE.</p><h1>What would you<br>like to design?</h1><p class="subtitle">Start with an idea. Build a process.</p></div>
+      <div id="messages" class="messages" role="log" aria-live="polite"></div>
+      <div class="conversation-bottom">
+        <form id="chat-form" class="composer"><label for="prompt" class="sr-only">Describe your process</label><textarea id="prompt" rows="2" placeholder="Describe your process…" required maxlength="30000"></textarea><button id="send" type="submit" aria-label="Send message">↑</button></form>
+        <p id="chat-status" class="chat-status" role="status">Connect your AI to build, edit and simulate the current project.</p>
+        <div class="workspace-links"><a class="simulator-link" href="./simulator.html">Open Simulator <span aria-hidden="true">↗</span></a><a class="ni-entry" href="../../niso4-plant/nickel.html">NiSO₄ · Crystallization <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </main>
+    <dialog id="settings-dialog" aria-labelledby="settings-title"><div class="dialog-heading"><h2 id="settings-title">API Settings</h2><button data-close aria-label="Close API Settings">×</button></div>
+      <form id="settings-form">
+        <label>Provider<select id="provider"><option value="deepseek">DeepSeek</option><option value="openai">OpenAI</option><option value="custom">Custom / Local</option></select></label>
+        <label id="model-picker">Model<select id="model-select"></select></label>
+        <label>API key<input id="api-key" type="password" autocomplete="off" placeholder="Enter your key"></label>
+        <p id="provider-note" class="hint"></p>
+        <details id="api-advanced" class="api-advanced"><summary>Advanced</summary><label>Base URL<input id="base-url" type="url" required></label><label id="custom-model-label">Model ID<input id="model" placeholder="Your model ID"></label><a id="provider-docs" target="_blank" rel="noopener"></a></details>
+        <p id="api-key-note" class="hint">Chat goes to your chosen provider. Your key stays in server memory until restart.</p><p id="settings-status" class="error" role="status"></p><button class="primary" type="submit">Save Settings</button>
+      </form>
+      <details class="agent-settings"><summary>External AI</summary><p class="hint">Give your AI our skills and model interfaces. Choose its access for this workspace. Tokens last 24 hours and can be revoked.</p><p><a href="./skills/aura-engineering-skills.json">Download Skills</a> · <a href="./skills/aura-browser-tools.json" target="_blank" rel="noopener">API Manifest</a></p><label>Access<select id="agent-scope"><option value="independent">Proposals & independent calculations</option><option value="read">Also read current project & results</option><option value="operate">Also edit, undo & run current project</option></select></label><button id="create-agent-token" type="button">Generate Access</button> <button id="revoke-agent-token" type="button">Revoke</button><label id="agent-token-label" hidden>Agent token<input id="agent-token" readonly type="password" autocomplete="off"></label><p id="agent-access-status" class="hint" role="status"></p></details>
+    </dialog>
+    <dialog id="account-dialog" aria-labelledby="account-title"><div class="dialog-heading"><h2 id="account-title">Account</h2><button data-close aria-label="Close Account">×</button></div>
+      <form id="account-form"><p id="account-description" class="hint"></p><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" minlength="8" required></label><p id="account-status" class="error" role="status"></p><button id="account-submit" class="primary" type="submit">Sign In</button></form>
+      <div id="signed-in" hidden><p id="signed-in-email"></p><button id="sign-out" class="primary">Sign Out</button></div>
+    </dialog>
+  </div>
+</body>
+</html>

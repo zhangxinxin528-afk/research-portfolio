@@ -1,0 +1,260 @@
+{
+  "format": "aura-reaction-data-v1",
+  "records": [
+    {
+      "id": "water-gas-shift",
+      "name": "Water–gas shift",
+      "kind": "stoichiometry",
+      "reaction": {
+        "name": "Water–gas shift",
+        "type": "equilibrium",
+        "baseCompound": "Carbon monoxide",
+        "stoichiometry": {
+          "Carbon monoxide": -1,
+          "Water": -1,
+          "Carbon dioxide": 1,
+          "Hydrogen": 1
+        },
+        "phase": "vapor",
+        "basis": "fugacity",
+        "equilibriumConstant": {
+          "method": "gibbs"
+        }
+      },
+      "source": {
+        "type": "Element-balanced equation; native formation data",
+        "reference": "Element-balanced stoichiometry; thermochemistry from the separately identified native compound records",
+        "scope": "Select an operating temperature interval before Apply. This is not a measured kinetic model or a validated industrial route."
+      }
+    },
+    {
+      "id": "steam-reforming",
+      "name": "Methane steam reforming",
+      "kind": "stoichiometry",
+      "reaction": {
+        "name": "Methane steam reforming",
+        "type": "equilibrium",
+        "baseCompound": "Methane",
+        "stoichiometry": {
+          "Methane": -1,
+          "Water": -1,
+          "Carbon monoxide": 1,
+          "Hydrogen": 3
+        },
+        "phase": "vapor",
+        "basis": "fugacity",
+        "equilibriumConstant": {
+          "method": "gibbs"
+        }
+      },
+      "source": {
+        "type": "Element-balanced equation; native formation data",
+        "reference": "Element-balanced stoichiometry; thermochemistry from the separately identified native compound records",
+        "scope": "Select an operating temperature interval before Apply. This is not a measured kinetic model or a validated industrial route."
+      }
+    },
+    {
+      "id": "co2-methanol",
+      "name": "CO₂ to methanol",
+      "kind": "stoichiometry",
+      "reaction": {
+        "name": "CO₂ to methanol",
+        "type": "equilibrium",
+        "baseCompound": "Carbon dioxide",
+        "stoichiometry": {
+          "Carbon dioxide": -1,
+          "Hydrogen": -3,
+          "Methanol": 1,
+          "Water": 1
+        },
+        "phase": "vapor",
+        "basis": "fugacity",
+        "equilibriumConstant": {
+          "method": "gibbs"
+        }
+      },
+      "source": {
+        "type": "Element-balanced equation; native formation data",
+        "reference": "Element-balanced stoichiometry; thermochemistry from the separately identified native compound records",
+        "scope": "Select an operating temperature interval before Apply. This is not a measured kinetic model or a validated industrial route."
+      }
+    },
+    {
+      "id": "co-methanol",
+      "name": "CO to methanol",
+      "kind": "stoichiometry",
+      "reaction": {
+        "name": "CO to methanol",
+        "type": "equilibrium",
+        "baseCompound": "Carbon monoxide",
+        "stoichiometry": {
+          "Carbon monoxide": -1,
+          "Hydrogen": -2,
+          "Methanol": 1
+        },
+        "phase": "vapor",
+        "basis": "fugacity",
+        "equilibriumConstant": {
+          "method": "gibbs"
+        }
+      },
+      "source": {
+        "type": "Element-balanced equation; native formation data",
+        "reference": "Element-balanced stoichiometry; thermochemistry from the separately identified native compound records",
+        "scope": "Select an operating temperature interval before Apply. This is not a measured kinetic model or a validated industrial route."
+      }
+    },
+    {
+      "id": "ammonia-synthesis",
+      "name": "Ammonia synthesis",
+      "kind": "stoichiometry",
+      "reaction": {
+        "name": "Ammonia synthesis",
+        "type": "equilibrium",
+        "baseCompound": "Nitrogen",
+        "stoichiometry": {
+          "Nitrogen": -1,
+          "Hydrogen": -3,
+          "Ammonia": 2
+        },
+        "phase": "vapor",
+        "basis": "fugacity",
+        "equilibriumConstant": {
+          "method": "gibbs"
+        }
+      },
+      "source": {
+        "type": "Element-balanced equation; native formation data",
+        "reference": "Element-balanced stoichiometry; thermochemistry from the separately identified native compound records",
+        "scope": "Select an operating temperature interval before Apply. This is not a measured kinetic model or a validated industrial route."
+      }
+    },
+    {
+      "id": "co-methanation",
+      "name": "CO methanation",
+      "kind": "stoichiometry",
+      "reaction": {
+        "name": "CO methanation",
+        "type": "equilibrium",
+        "baseCompound": "Carbon monoxide",
+        "stoichiometry": {
+          "Carbon monoxide": -1,
+          "Hydrogen": -3,
+          "Methane": 1,
+          "Water": 1
+        },
+        "phase": "vapor",
+        "basis": "fugacity",
+        "equilibriumConstant": {
+          "method": "gibbs"
+        }
+      },
+      "source": {
+        "type": "Element-balanced equation; native formation data",
+        "reference": "Element-balanced stoichiometry; thermochemistry from the separately identified native compound records",
+        "scope": "Select an operating temperature interval before Apply. This is not a measured kinetic model or a validated industrial route."
+      }
+    },
+    {
+      "id": "co2-methanation",
+      "name": "CO₂ methanation",
+      "kind": "stoichiometry",
+      "reaction": {
+        "name": "CO₂ methanation",
+        "type": "equilibrium",
+        "baseCompound": "Carbon dioxide",
+        "stoichiometry": {
+          "Carbon dioxide": -1,
+          "Hydrogen": -4,
+          "Methane": 1,
+          "Water": 2
+        },
+        "phase": "vapor",
+        "basis": "fugacity",
+        "equilibriumConstant": {
+          "method": "gibbs"
+        }
+      },
+      "source": {
+        "type": "Element-balanced equation; native formation data",
+        "reference": "Element-balanced stoichiometry; thermochemistry from the separately identified native compound records",
+        "scope": "Select an operating temperature interval before Apply. This is not a measured kinetic model or a validated industrial route."
+      }
+    },
+    {
+      "id": "propylene-hydrogenation",
+      "name": "Propylene hydrogenation",
+      "kind": "stoichiometry",
+      "reaction": {
+        "name": "Propylene hydrogenation",
+        "type": "equilibrium",
+        "baseCompound": "Propylene",
+        "stoichiometry": {
+          "Propylene": -1,
+          "Hydrogen": -1,
+          "Propane": 1
+        },
+        "phase": "vapor",
+        "basis": "fugacity",
+        "equilibriumConstant": {
+          "method": "gibbs"
+        }
+      },
+      "source": {
+        "type": "Element-balanced equation; native formation data",
+        "reference": "Element-balanced stoichiometry; thermochemistry from the separately identified native compound records",
+        "scope": "Select an operating temperature interval before Apply. This is not a measured kinetic model or a validated industrial route."
+      }
+    },
+    {
+      "id": "nist-cyclopropane-1990",
+      "name": "Cyclopropane isomerization · NIST",
+      "kind": "measured-kinetics",
+      "reaction": {
+        "name": "Cyclopropane isomerization",
+        "type": "kinetic",
+        "baseCompound": "CycloPropane",
+        "stoichiometry": {
+          "CycloPropane": -1,
+          "Propylene": 1
+        },
+        "phase": "vapor",
+        "basis": "molar-concentration",
+        "temperatureRangeK": [
+          690,
+          750
+        ],
+        "forward": {
+          "preExponentialFactor": 804000000000000,
+          "activationEnergyJPerMol": 267726,
+          "orders": {
+            "CycloPropane": 1
+          }
+        }
+      },
+      "source": {
+        "type": "Experimental Arrhenius correlation",
+        "url": "https://kinetics.nist.gov/kinetics/Detail?id=1990HOH%2FKER1414-1417%3A1",
+        "reference": "Hohm and Kerl, Ber. Bunsenges. Phys. Chem. 94 (1990), 1414–1417; NIST 1990HOH/KER1414-1417:1",
+        "temperatureRangeK": [
+          690,
+          750
+        ],
+        "pressureRangePa": [
+          70000,
+          90000
+        ],
+        "bathGas": "Cyclopropane",
+        "catalyst": "None reported",
+        "units": {
+          "preExponentialFactor": "s^-1",
+          "activationEnergy": "J/mol",
+          "concentration": "mol/m3",
+          "baseReactantConsumption": "mol/(m3 s)"
+        },
+        "sourceGasConstantJPerMolK": 8.314472,
+        "scope": "First-order gas-phase fit under the recorded experimental conditions. Native CycloPropane formation enthalpy is unqualified; reactor loading remains blocked until independently qualified thermochemical data is available."
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>pythonnet</id>
+    <version>3.1.0</version>
+    <authors>Python.Runtime</authors>
+    <license type="file">LICENSE</license>
+    <licenseUrl>https://aka.ms/deprecateLicenseUrl</licenseUrl>
+    <readme>README.md</readme>
+    <projectUrl>https://pythonnet.github.io/</projectUrl>
+    <description>Python and CLR (.NET and Mono) cross-platform language interop</description>
+    <tags>python interop dynamic dlr Mono pinvoke</tags>
+    <repository type="git" url="https://github.com/pythonnet/pythonnet" branch="refs/heads/master" commit="3d76836e80284aae8abcac92e1676d7d83178ec1" />
+    <dependencies>
+      <group targetFramework=".NETStandard2.0">
+        <dependency id="Microsoft.CSharp" version="4.7.0" exclude="Build,Analyzers" />
+        <dependency id="System.Reflection.Emit" version="4.7.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

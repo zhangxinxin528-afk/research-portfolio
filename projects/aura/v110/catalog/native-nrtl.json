@@ -1,0 +1,122 @@
+{
+  "compounds": [
+    "Water",
+    "Ethanol",
+    "Methanol",
+    "Acetone",
+    "Isopropanol"
+  ],
+  "pairs": [
+    {
+      "compound1": "Ethanol",
+      "compound2": "Water",
+      "A12": -57.9601,
+      "A21": 1241.7396,
+      "B12": 0,
+      "B21": 0,
+      "C12": 0,
+      "C21": 0,
+      "alpha12": 0.2937,
+      "source": "Ethanol/Water",
+      "reverseRecordPresent": false
+    },
+    {
+      "compound1": "Methanol",
+      "compound2": "Water",
+      "A12": -189.0469,
+      "A21": 792.802,
+      "B12": 0,
+      "B21": 0,
+      "C12": 0,
+      "C21": 0,
+      "alpha12": 0.2999,
+      "source": "Methanol/Water p61 1/1a",
+      "reverseRecordPresent": false
+    },
+    {
+      "compound1": "Water",
+      "compound2": "Acetone",
+      "A12": 1324.9767,
+      "A21": 814.1435,
+      "B12": 0,
+      "B21": 0,
+      "C12": 0,
+      "C21": 0,
+      "alpha12": 0.5663,
+      "source": "Water/Acetone 1/1a",
+      "reverseRecordPresent": false
+    },
+    {
+      "compound1": "Methanol",
+      "compound2": "Ethanol",
+      "A12": -327.9991,
+      "A21": 376.2667,
+      "B12": 0,
+      "B21": 0,
+      "C12": 0,
+      "C21": 0,
+      "alpha12": 0.3057,
+      "source": "Methanol/Ethanol p60 1/2c",
+      "reverseRecordPresent": false
+    },
+    {
+      "compound1": "Ethanol",
+      "compound2": "Acetone",
+      "A12": 375.3497,
+      "A21": 45.3706,
+      "B12": 0,
+      "B21": 0,
+      "C12": 0,
+      "C21": 0,
+      "alpha12": 0.3006,
+      "source": "Ethanol/Acetone p323 1/2a",
+      "reverseRecordPresent": true
+    },
+    {
+      "compound1": "Ethanol",
+      "compound2": "Isopropanol",
+      "A12": 690.1392,
+      "A21": -529.3472,
+      "B12": 0,
+      "B21": 0,
+      "C12": 0,
+      "C21": 0,
+      "alpha12": 0.3125,
+      "source": "Ethanol/2-Propanol p317 1/2c",
+      "reverseRecordPresent": false
+    },
+    {
+      "compound1": "Methanol",
+      "compound2": "Acetone",
+      "A12": 296.2432,
+      "A21": 118.0803,
+      "B12": 0,
+      "B21": 0,
+      "C12": 0,
+      "C21": 0,
+      "alpha12": 0.3003,
+      "source": "Methanol/Acetone",
+      "reverseRecordPresent": true
+    }
+  ],
+  "convention": "tau_ij = (Aij \u002B Bij*T \u002B Cij*T*T)/(1.98721*T); T in K; A cal/mol, B cal/(mol K), C cal/(mol K^2)",
+  "provenance": {
+    "engine": "DWSIM 10.2.9",
+    "resources": [
+      {
+        "name": "DWSIM.Thermodynamics.nrtl.dat",
+        "sha256": "8d2973322dfb68436fb9a2f01506303779ddfef6901b8c1cc28ec8137e8e753b"
+      },
+      {
+        "name": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+        "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3"
+      },
+      {
+        "name": "DWSIM.Thermodynamics.nrtl.ipd",
+        "sha256": "372f12c83662fb5bbf2ed47be564c6117aafcc9e9b37dd2c5aa19af71f6b8268"
+      }
+    ],
+    "experimentalValidation": false,
+    "selection": "Actual native NRTL dictionary, prefer requested forward record; retain its exact direction. The calculation bridge writes mirrored opposite records for explicit multi-pair projects."
+  }
+}

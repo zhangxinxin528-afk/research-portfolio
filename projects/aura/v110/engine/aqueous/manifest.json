@@ -1,0 +1,33 @@
+{
+  "version": "3.8.6-17100",
+  "wasmSha256": "e8a3e9e2800e487e82926849cb77c01828ce00c888eb88f0fe0efb1cc1183e70",
+  "sourceZipSha256": "c783516449a5519bf5999021cc7eeb5566ce948e5c77635ef77659b6d8dbc45c",
+  "sourceUrl": "https://water.usgs.gov/water-resources/software/PHREEQC/iphreeqc-3.8.6-17100.zip",
+  "modifications": "Unmodified IPhreeqc source compiled with Emscripten; AURA C API typed-cell wrapper and browser interface added, 2026-10-03.",
+  "databases": {
+    "pitzer.dat": {
+      "sha256": "06ab2debc0cdb333598118df953165499c2f762a79de5f2df55dec6b78b02589",
+      "label": "Pitzer · concentrated aqueous salts",
+      "sourceUrl": "https://water.usgs.gov/water-resources/software/PHREEQC/iphreeqc-3.8.6-17100.zip",
+      "applicableRange": "Database record specific; no blanket temperature, pressure or composition accuracy qualification."
+    },
+    "sit.dat": {
+      "sha256": "d7cbc6d459fd144b617efcf4d4f18ae68c53acd4ae873df16a305b74efac4155",
+      "label": "SIT · aqueous ion interactions",
+      "sourceUrl": "https://water.usgs.gov/water-resources/software/PHREEQC/iphreeqc-3.8.6-17100.zip",
+      "applicableRange": "Database record specific; no blanket temperature, pressure or composition accuracy qualification."
+    },
+    "phreeqc.dat": {
+      "sha256": "59373961d648dfbf68a40744060c1d64f57ecbec98f4f5fb89f3a1b4213ccd10",
+      "label": "PHREEQC · ion association",
+      "sourceUrl": "https://water.usgs.gov/water-resources/software/PHREEQC/iphreeqc-3.8.6-17100.zip",
+      "applicableRange": "Database record specific; no blanket temperature, pressure or composition accuracy qualification."
+    },
+    "Amm.dat": {
+      "sha256": "eaa4cede7a907447156f4b5ff53880ac693b2c7de6765198eb048addb2dfcf83",
+      "label": "Ammonia · ion association",
+      "sourceUrl": "https://water.usgs.gov/water-resources/software/PHREEQC/iphreeqc-3.8.6-17100.zip",
+      "applicableRange": "Database record specific; no blanket temperature, pressure or composition accuracy qualification."
+    }
+  }
+}

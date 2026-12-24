@@ -1,0 +1,1876 @@
+{
+  "schemaVersion": 1,
+  "status": "EXACT_GRAPH_DECLARED_LICENSES",
+  "scope": "Current actual DLL/PDB source captures over an inherited 40-component baseline. All packaged document/resource hashes checked. No new full 40-component rebuild, physical accuracy approval or statement that every equation is unchanged.",
+  "sourceAvailability": "AVAILABLE: actual numerical source closure, public compiler-reference packages, runtime/license texts and own CAPE official-contract provenance.",
+  "entries": [
+    {
+      "component": "DWSIM and AURA browser adaptations",
+      "version": "10.2.9",
+      "provenance": "upstream:v10.2.9 and probes/browser-dotnet/src",
+      "assets": [
+        "_framework/DWSIM.Automation.DynamicRunner.n0sb7xsmrc.wasm",
+        "_framework/DWSIM.Automation.FluentAPI.i57uwxp37t.wasm",
+        "_framework/DWSIM.Automation.vmgxt8mp08.wasm",
+        "_framework/DWSIM.Drawing.SkiaSharp.d8bqsae22u.wasm",
+        "_framework/DWSIM.DrawingTools.Point.dc80t2c5up.wasm",
+        "_framework/DWSIM.DrawingTools.SkiaSharp.Extended.05gklw47t2.wasm",
+        "_framework/DWSIM.DynamicsManager.p6y6lpsh17.wasm",
+        "_framework/DWSIM.ExtensionMethods.ffjwkprq7k.wasm",
+        "_framework/DWSIM.FileStorage.1i0hsz1w0k.wasm",
+        "_framework/DWSIM.FlowsheetBase.63voz8uaov.wasm",
+        "_framework/DWSIM.FlowsheetSolver.38gc6bgwkm.wasm",
+        "_framework/DWSIM.GlobalSettings.sqtqwg3iik.wasm",
+        "_framework/DWSIM.Inspector.88c1v68zsj.wasm",
+        "_framework/DWSIM.Interfaces.si73ksztr0.wasm",
+        "_framework/DWSIM.Logging.0al8ms37hb.wasm",
+        "_framework/DWSIM.MathOps.9ws5okpc2h.wasm",
+        "_framework/DWSIM.MathOps.DotNumerics.rufkt8ejui.wasm",
+        "_framework/DWSIM.MathOps.Mapack.hrfoojlfzd.wasm",
+        "_framework/DWSIM.MathOps.RandomOps.a8a2nvgvhc.wasm",
+        "_framework/DWSIM.MathOps.SimpsonIntegrator.z5u8zlfs21.wasm",
+        "_framework/DWSIM.MathOps.SwarmOps.sv19sh6a50.wasm",
+        "_framework/DWSIM.Numerics.Ipopt.Core.ga58odd2lr.wasm",
+        "_framework/DWSIM.Numerics.Ipopt.Sparse.rvci0naklp.wasm",
+        "_framework/DWSIM.Numerics.Ipopt.h48h2beamv.wasm",
+        "_framework/DWSIM.SharedClasses.03jelzqhb4.wasm",
+        "_framework/DWSIM.SharedClassesCSharp.i3r1mk9bfw.wasm",
+        "_framework/DWSIM.Thermodynamics.oeraubee85.wasm",
+        "_framework/DWSIM.Thermodynamics.AdvancedEOS.GERG2008.2iwsst3ksc.wasm",
+        "_framework/DWSIM.Thermodynamics.AdvancedEOS.PCSAFT2.ivd3eazq7y.wasm",
+        "_framework/DWSIM.Thermodynamics.AdvancedEOS.PRSRKTDep.3vez66e222.wasm",
+        "_framework/DWSIM.Thermodynamics.CoolPropInterface.wiiezjb4ay.wasm",
+        "_framework/DWSIM.Thermodynamics.ReaktoroPropertyPackage.r9lgswoxd4.wasm",
+        "_framework/DWSIM.UI.Shared.Avalonia.0mc3zfogzu.wasm",
+        "_framework/DWSIM.UnitOperations.772797d571.wasm",
+        "_framework/DWSIM.XMLSerializer.g6s2q5oczn.wasm"
+      ],
+      "license": "GPL-3.0",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/LICENSE-DWSIM.txt",
+          "provenance": "upstream:LICENSE",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        },
+        {
+          "path": "notices/AURA-ENGINE-EXACT-SOURCES.zip",
+          "bytes": 12775488,
+          "sha256": "ab3901a5232a73cba6ac021b173dc68f069901c24a2fddc9d261e1a22a1f68a2",
+          "files": 1755
+        },
+        {
+          "path": "notices/AURA-ENGINE-COMPILE-REFERENCES.zip",
+          "bytes": 29099536,
+          "sha256": "f3e36e358b09ea8309e9ac13ddb6b09c3f7f9af7bbcbf8c316283c8faa0ab256",
+          "files": 104
+        }
+      ],
+      "sourceAvailability": "AVAILABLE: exact compiled documents/resources, portable component projects and exact public compiler references provided in adjacent source archives.",
+      "sourceSnapshotComplete": true,
+      "fullEngineSourceComplete": true
+    },
+    {
+      "component": "ReoGrid",
+      "version": "upstream pinned submodule",
+      "provenance": "upstream:external/ReoGrid",
+      "assets": [
+        "_framework/unvell.ReoGrid.5r7hhekpwo.wasm"
+      ],
+      "license": "MIT",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/REOGRID-LICENSE.txt",
+          "provenance": "upstream:external/ReoGrid/LICENSE",
+          "bytes": 1145,
+          "sha256": "31d55ecfc175e96c40baabc1ccd51860b718251128530f91ce79e722b5265e91"
+        },
+        {
+          "path": "notices/REOGRID-License.ANTLR 3.txt.txt",
+          "provenance": "upstream:external/ReoGrid/License.ANTLR 3.txt",
+          "bytes": 1647,
+          "sha256": "b081d9e17da41050f3907a1e9150addb5a025816eebc134b15c3643a9c496348"
+        },
+        {
+          "path": "notices/REOGRID-License.DotNetZipLib.txt.txt",
+          "provenance": "upstream:external/ReoGrid/License.DotNetZipLib.txt",
+          "bytes": 2672,
+          "sha256": "813a426b21fd999ac025d847e66e34f773ddfd0c4f1c78ab35a7895e08952d9a"
+        },
+        {
+          "path": "notices/REOGRID-License.FastColoredTextBox.txt.txt",
+          "provenance": "upstream:external/ReoGrid/License.FastColoredTextBox.txt",
+          "bytes": 562,
+          "sha256": "d4a627a8ac402fe72bd84bfb38e07bbc62f18609d05fbb31040b234c0d1b1e42"
+        },
+        {
+          "path": "notices/REOGRID-License.ReoScript.txt.txt",
+          "provenance": "upstream:external/ReoGrid/License.ReoScript.txt",
+          "bytes": 668,
+          "sha256": "16231cc1a9671705d9b5c3be1f55e5c9bf9b5f59a58934cea5dce539eb19af36"
+        },
+        {
+          "path": "notices/REOGRID-License.bzip2.txt.txt",
+          "provenance": "upstream:external/ReoGrid/License.bzip2.txt",
+          "bytes": 1171,
+          "sha256": "97e9ed2b78c2fb7013bda50cc5e7242a367c839e8fcc0ed945297309f5d5b3ac"
+        },
+        {
+          "path": "notices/REOGRID-License.zlib.txt.txt",
+          "provenance": "upstream:external/ReoGrid/License.zlib.txt",
+          "bytes": 3135,
+          "sha256": "9cdb098869d43bcb6f019b9b40f89413d71d55686df12ba85733be9e3b522456"
+        },
+        {
+          "path": "notices/AURA-ENGINE-EXACT-SOURCES.zip",
+          "bytes": 12775488,
+          "sha256": "ab3901a5232a73cba6ac021b173dc68f069901c24a2fddc9d261e1a22a1f68a2",
+          "files": 1755
+        },
+        {
+          "path": "notices/AURA-ENGINE-COMPILE-REFERENCES.zip",
+          "bytes": 29099536,
+          "sha256": "f3e36e358b09ea8309e9ac13ddb6b09c3f7f9af7bbcbf8c316283c8faa0ab256",
+          "files": 104
+        }
+      ],
+      "sourceAvailability": "AVAILABLE: exact compiled documents/resources, portable component projects and exact public compiler references provided in adjacent source archives.",
+      "sourceSnapshotComplete": true,
+      "fullEngineSourceComplete": true
+    },
+    {
+      "component": "Microsoft.NETCore.App.Runtime.Mono.browser-wasm",
+      "version": "10.0.12",
+      "provenance": "runtime-pack:resolved browser-wasm pack",
+      "assets": [
+        "_framework/dotnet.native.rw4kynp763.wasm",
+        "_framework/System.Private.CoreLib.1vy46s12u6.wasm",
+        "_framework/System.Runtime.InteropServices.JavaScript.9kq1vofond.wasm",
+        "_framework/Microsoft.CSharp.mp8lhr6rez.wasm",
+        "_framework/Microsoft.VisualBasic.0e5fchkecn.wasm",
+        "_framework/Microsoft.VisualBasic.Core.17wn27qal2.wasm",
+        "_framework/Microsoft.Win32.Primitives.9d566sle9e.wasm",
+        "_framework/Microsoft.Win32.Registry.52dy96yk8i.wasm",
+        "_framework/System.AppContext.jwujeh069z.wasm",
+        "_framework/System.Buffers.y0isk1x97h.wasm",
+        "_framework/System.Collections.Concurrent.x5koi7bzem.wasm",
+        "_framework/System.Collections.Immutable.diwg7advch.wasm",
+        "_framework/System.Collections.NonGeneric.4089xs440e.wasm",
+        "_framework/System.Collections.Specialized.hj81u7zblb.wasm",
+        "_framework/System.Collections.nvrdeoknr1.wasm",
+        "_framework/System.ComponentModel.Annotations.yatcnfjeuk.wasm",
+        "_framework/System.ComponentModel.DataAnnotations.led9l5awu3.wasm",
+        "_framework/System.ComponentModel.EventBasedAsync.hpvp6cf4de.wasm",
+        "_framework/System.ComponentModel.Primitives.v7cajwpaqo.wasm",
+        "_framework/System.ComponentModel.TypeConverter.xk1hnyt762.wasm",
+        "_framework/System.ComponentModel.rrnda1lucx.wasm",
+        "_framework/System.Configuration.bn9vghjcq8.wasm",
+        "_framework/System.Console.09ajpiafhz.wasm",
+        "_framework/System.Core.wc649o5mw9.wasm",
+        "_framework/System.Data.Common.s4cowzd9a9.wasm",
+        "_framework/System.Data.DataSetExtensions.5fm360ikxl.wasm",
+        "_framework/System.Data.fsu4j4t4jw.wasm",
+        "_framework/System.Diagnostics.Contracts.p74re5oxzn.wasm",
+        "_framework/System.Diagnostics.Debug.622sixg49n.wasm",
+        "_framework/System.Diagnostics.DiagnosticSource.2j35bc2g2b.wasm",
+        "_framework/System.Diagnostics.FileVersionInfo.7n0wdvltaa.wasm",
+        "_framework/System.Diagnostics.Process.8iffh49mew.wasm",
+        "_framework/System.Diagnostics.StackTrace.1yz88vico8.wasm",
+        "_framework/System.Diagnostics.TextWriterTraceListener.ua8iuh2vhj.wasm",
+        "_framework/System.Diagnostics.Tools.roy5445ugj.wasm",
+        "_framework/System.Diagnostics.TraceSource.6qx1ldzz7g.wasm",
+        "_framework/System.Diagnostics.Tracing.b4799zpaas.wasm",
+        "_framework/System.Drawing.8gcjjqj0pu.wasm",
+        "_framework/System.Drawing.Primitives.y2uveru2yk.wasm",
+        "_framework/System.Dynamic.Runtime.023zrvzh9x.wasm",
+        "_framework/System.Formats.Asn1.znpklkbgqv.wasm",
+        "_framework/System.Formats.Tar.5yybjepfi2.wasm",
+        "_framework/System.Globalization.Calendars.10g6hyjy3k.wasm",
+        "_framework/System.Globalization.Extensions.hrinfrismg.wasm",
+        "_framework/System.Globalization.uvs4rah8fk.wasm",
+        "_framework/System.IO.4j645gw40d.wasm",
+        "_framework/System.IO.Compression.2z7vdt6tfb.wasm",
+        "_framework/System.IO.Compression.Brotli.fv80xs79j3.wasm",
+        "_framework/System.IO.Compression.FileSystem.88jdddz3sw.wasm",
+        "_framework/System.IO.Compression.ZipFile.jkn9avr4vo.wasm",
+        "_framework/System.IO.FileSystem.AccessControl.yme0uhbu37.wasm",
+        "_framework/System.IO.FileSystem.DriveInfo.qas7wf73rs.wasm",
+        "_framework/System.IO.FileSystem.Primitives.d1jmhkzu0e.wasm",
+        "_framework/System.IO.FileSystem.Watcher.z570derp0d.wasm",
+        "_framework/System.IO.FileSystem.o6jtz51fup.wasm",
+        "_framework/System.IO.IsolatedStorage.hqyeyb5ipe.wasm",
+        "_framework/System.IO.MemoryMappedFiles.zhamjnusxd.wasm",
+        "_framework/System.IO.Pipelines.wrmw5vws31.wasm",
+        "_framework/System.IO.Pipes.AccessControl.qcancj8gj2.wasm",
+        "_framework/System.IO.Pipes.zhcyguvwkr.wasm",
+        "_framework/System.IO.UnmanagedMemoryStream.o8cpjnlard.wasm",
+        "_framework/System.Linq.AsyncEnumerable.hyc0b7okjw.wasm",
+        "_framework/System.Linq.Expressions.ldibvm0efj.wasm",
+        "_framework/System.Linq.Parallel.2buevezvch.wasm",
+        "_framework/System.Linq.Queryable.cvq43g1awj.wasm",
+        "_framework/System.Linq.lz6mvi0hm2.wasm",
+        "_framework/System.Memory.3jekerw0ga.wasm",
+        "_framework/System.Net.Http.Json.8k237kkwec.wasm",
+        "_framework/System.Net.Http.cityx2bvcl.wasm",
+        "_framework/System.Net.HttpListener.s1jreclykx.wasm",
+        "_framework/System.Net.Mail.cmlj4c0gto.wasm",
+        "_framework/System.Net.NameResolution.q3gf18q13l.wasm",
+        "_framework/System.Net.NetworkInformation.xaz5tjw7d0.wasm",
+        "_framework/System.Net.Ping.a40atim1h0.wasm",
+        "_framework/System.Net.Primitives.i88i20r8sr.wasm",
+        "_framework/System.Net.Quic.hx06eo5xkj.wasm",
+        "_framework/System.Net.Requests.hkjxlfe5f5.wasm",
+        "_framework/System.Net.Security.ch34yya69o.wasm",
+        "_framework/System.Net.ServerSentEvents.0u7o0jk3p1.wasm",
+        "_framework/System.Net.ServicePoint.xbhxnytx4l.wasm",
+        "_framework/System.Net.Sockets.hzgzlvkc9l.wasm",
+        "_framework/System.Net.WebClient.84i8nwzbgu.wasm",
+        "_framework/System.Net.WebHeaderCollection.326nl7s9g3.wasm",
+        "_framework/System.Net.WebProxy.oq3mgkkqef.wasm",
+        "_framework/System.Net.WebSockets.2cx1v74vg8.wasm",
+        "_framework/System.Net.WebSockets.Client.rafzkktw8j.wasm",
+        "_framework/System.Net.w1hpj3bo6r.wasm",
+        "_framework/System.Numerics.Vectors.oyv7biw9ux.wasm",
+        "_framework/System.Numerics.lyu36wqn19.wasm",
+        "_framework/System.ObjectModel.kxu80demuu.wasm",
+        "_framework/System.Private.DataContractSerialization.ao8k9iu77a.wasm",
+        "_framework/System.Private.Uri.itn0n2zjd0.wasm",
+        "_framework/System.Private.Xml.19nzpxrx8w.wasm",
+        "_framework/System.Private.Xml.Linq.tw5eq1hjvo.wasm",
+        "_framework/System.Reflection.DispatchProxy.7lajnj8s8c.wasm",
+        "_framework/System.Reflection.Emit.7liz9zln06.wasm",
+        "_framework/System.Reflection.Emit.ILGeneration.1ut3qgacw8.wasm",
+        "_framework/System.Reflection.Emit.Lightweight.d0gvllb1jj.wasm",
+        "_framework/System.Reflection.Extensions.zr5bhwfczd.wasm",
+        "_framework/System.Reflection.Metadata.ff6np6mz2j.wasm",
+        "_framework/System.Reflection.Primitives.igpmvwv78c.wasm",
+        "_framework/System.Reflection.TypeExtensions.qouojzlnp9.wasm",
+        "_framework/System.Reflection.mk3jyxvh13.wasm",
+        "_framework/System.Resources.Reader.41ppfyz2vc.wasm",
+        "_framework/System.Resources.ResourceManager.sfwvfmw1ea.wasm",
+        "_framework/System.Resources.Writer.3uvs9tp38z.wasm",
+        "_framework/System.Runtime.CompilerServices.Unsafe.puz1xm53oc.wasm",
+        "_framework/System.Runtime.CompilerServices.VisualC.9qdau315py.wasm",
+        "_framework/System.Runtime.Extensions.i7gntui96b.wasm",
+        "_framework/System.Runtime.Handles.00oxj4o6ov.wasm",
+        "_framework/System.Runtime.InteropServices.RuntimeInformation.my7qeqbhfh.wasm",
+        "_framework/System.Runtime.InteropServices.vqp80tnwc7.wasm",
+        "_framework/System.Runtime.Intrinsics.u0samjybfo.wasm",
+        "_framework/System.Runtime.Loader.n6zxw1b98a.wasm",
+        "_framework/System.Runtime.Numerics.o40sjhz59x.wasm",
+        "_framework/System.Runtime.Serialization.Formatters.1esvva4te3.wasm",
+        "_framework/System.Runtime.Serialization.Json.4n7u09advh.wasm",
+        "_framework/System.Runtime.Serialization.Primitives.xs2bo91wvk.wasm",
+        "_framework/System.Runtime.Serialization.Xml.ny21jmziti.wasm",
+        "_framework/System.Runtime.Serialization.qcxaur5wqs.wasm",
+        "_framework/System.Runtime.odq454d6j9.wasm",
+        "_framework/System.Security.AccessControl.8yfnzmqzaq.wasm",
+        "_framework/System.Security.Claims.8ogy0860de.wasm",
+        "_framework/System.Security.Cryptography.Algorithms.8zijp1svfw.wasm",
+        "_framework/System.Security.Cryptography.Cng.yxagtt77no.wasm",
+        "_framework/System.Security.Cryptography.Csp.uhfbvvau84.wasm",
+        "_framework/System.Security.Cryptography.Encoding.2ywrusvy8q.wasm",
+        "_framework/System.Security.Cryptography.OpenSsl.oa268u7i92.wasm",
+        "_framework/System.Security.Cryptography.Primitives.5uhvqe8puk.wasm",
+        "_framework/System.Security.Cryptography.X509Certificates.6i7pxilopt.wasm",
+        "_framework/System.Security.Cryptography.d0quqk1iyr.wasm",
+        "_framework/System.Security.Principal.Windows.gpqua4rz29.wasm",
+        "_framework/System.Security.Principal.i20kfklf3g.wasm",
+        "_framework/System.Security.SecureString.x2y8tzci3c.wasm",
+        "_framework/System.Security.e83vvh6sl2.wasm",
+        "_framework/System.ServiceModel.Web.poglliv2no.wasm",
+        "_framework/System.ServiceProcess.yro5uj2opo.wasm",
+        "_framework/System.Text.Encoding.CodePages.2wchx40i7z.wasm",
+        "_framework/System.Text.Encoding.Extensions.8utaw61kn5.wasm",
+        "_framework/System.Text.Encoding.cxdyfepnpj.wasm",
+        "_framework/System.Text.Encodings.Web.37ehbi7cye.wasm",
+        "_framework/System.Text.Json.ixiaa8hd3h.wasm",
+        "_framework/System.Text.RegularExpressions.2fhfmkk6vf.wasm",
+        "_framework/System.Threading.6pry74a050.wasm",
+        "_framework/System.Threading.AccessControl.76zfdfy8go.wasm",
+        "_framework/System.Threading.Channels.gpxnr01lmp.wasm",
+        "_framework/System.Threading.Overlapped.aqpl8tzdyc.wasm",
+        "_framework/System.Threading.Tasks.Dataflow.ytwttt7fzh.wasm",
+        "_framework/System.Threading.Tasks.Extensions.0deavcb00v.wasm",
+        "_framework/System.Threading.Tasks.Parallel.tjwtxugso0.wasm",
+        "_framework/System.Threading.Tasks.fu4qd5h3qy.wasm",
+        "_framework/System.Threading.Thread.klaua2by9m.wasm",
+        "_framework/System.Threading.ThreadPool.mkzm212njz.wasm",
+        "_framework/System.Threading.Timer.yp49llu5h2.wasm",
+        "_framework/System.Transactions.Local.vz6cgeh4w7.wasm",
+        "_framework/System.Transactions.ipwm3rsy66.wasm",
+        "_framework/System.ValueTuple.7ol6ljuhx8.wasm",
+        "_framework/System.Web.HttpUtility.itlvncjd96.wasm",
+        "_framework/System.Web.np8uzzakvl.wasm",
+        "_framework/System.Windows.18nzio44t3.wasm",
+        "_framework/System.Xml.45jprtg1pa.wasm",
+        "_framework/System.Xml.Linq.v9v8udncm1.wasm",
+        "_framework/System.Xml.ReaderWriter.a9mr08uzci.wasm",
+        "_framework/System.Xml.Serialization.03juoguwgc.wasm",
+        "_framework/System.Xml.XDocument.c9dhjnzqjb.wasm",
+        "_framework/System.Xml.XPath.XDocument.138b12i1pm.wasm",
+        "_framework/System.Xml.XPath.pvxm9341ce.wasm",
+        "_framework/System.Xml.XmlDocument.450wsyxvl0.wasm",
+        "_framework/System.Xml.XmlSerializer.y3t2n0tce7.wasm",
+        "_framework/System.gjriafnqmz.wasm",
+        "_framework/WindowsBase.8zsce9qxfb.wasm",
+        "_framework/mscorlib.8ptuc08eli.wasm",
+        "_framework/netstandard.eymp85mooh.wasm"
+      ],
+      "license": "MIT",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/LICENSE-DOTNET.txt",
+          "provenance": "runtime-pack:LICENSE.TXT",
+          "bytes": 1116,
+          "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+        },
+        {
+          "path": "notices/THIRD-PARTY-NOTICES-DOTNET.txt",
+          "provenance": "runtime-pack:THIRD-PARTY-NOTICES.TXT",
+          "bytes": 76623,
+          "sha256": "66f1d4e44973185519bb4aa8a9718eb22fc7af2cc532e3ae9cfc4c127ee7fc54"
+        }
+      ]
+    },
+    {
+      "component": "Avalonia.Controls.ColorPicker",
+      "version": "11.3.15",
+      "provenance": "nuget:avalonia.controls.colorpicker/11.3.15",
+      "assets": [
+        "_framework/Avalonia.Controls.ColorPicker.cfb5ha4go9.wasm"
+      ],
+      "license": "MIT",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://avaloniaui.net/?utm_source=nuget&utm_medium=referral&utm_content=project_homepage_link",
+      "copyright": "Copyright 2013-2026 © The AvaloniaUI Project",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/AvaloniaUI-Avalonia-8b8865cd39-NOTICE.md.txt",
+          "provenance": "https://raw.githubusercontent.com/AvaloniaUI/Avalonia/8b8865cd394a28e98705a69a28bc22f491b6d025/NOTICE.md",
+          "bytes": 18076,
+          "sha256": "0e1ecea8b94eaacec8ade631994149d678940d05163b21d6f4be3d5dccb0a08d",
+          "kind": "notice",
+          "sourceCommit": "8b8865cd394a28e98705a69a28bc22f491b6d025"
+        },
+        {
+          "path": "notices/AvaloniaUI-Avalonia-8b8865cd39-licence.md.txt",
+          "provenance": "https://raw.githubusercontent.com/AvaloniaUI/Avalonia/8b8865cd394a28e98705a69a28bc22f491b6d025/licence.md",
+          "bytes": 1096,
+          "sha256": "213814d306090074d234d760239ff0f67eb9b8d20eefb4d5631bb39dbe0b769b",
+          "kind": "license",
+          "sourceCommit": "8b8865cd394a28e98705a69a28bc22f491b6d025"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/Avalonia.Controls.ColorPicker-11.3.15-PACKAGE-METADATA.txt",
+        "provenance": "nuget:avalonia.controls.colorpicker/11.3.15/avalonia.controls.colorpicker.nuspec",
+        "bytes": 1892,
+        "sha256": "b23ec304e87720680b9a2209623ca9091670f9934cce1389e16273df8a982a4d"
+      },
+      "supplementalSource": {
+        "sourceRepository": "https://github.com/AvaloniaUI/Avalonia",
+        "sourceCommit": "8b8865cd394a28e98705a69a28bc22f491b6d025",
+        "versionEvidence": "NuGet repository commit"
+      }
+    },
+    {
+      "component": "Avalonia.Remote.Protocol",
+      "version": "11.3.15",
+      "provenance": "nuget:avalonia.remote.protocol/11.3.15",
+      "assets": [
+        "_framework/Avalonia.Remote.Protocol.t8vaqb4p7c.wasm"
+      ],
+      "license": "MIT",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://avaloniaui.net/?utm_source=nuget&utm_medium=referral&utm_content=project_homepage_link",
+      "copyright": "Copyright 2013-2026 © The AvaloniaUI Project",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/AvaloniaUI-Avalonia-8b8865cd39-NOTICE.md.txt",
+          "provenance": "https://raw.githubusercontent.com/AvaloniaUI/Avalonia/8b8865cd394a28e98705a69a28bc22f491b6d025/NOTICE.md",
+          "bytes": 18076,
+          "sha256": "0e1ecea8b94eaacec8ade631994149d678940d05163b21d6f4be3d5dccb0a08d",
+          "kind": "notice",
+          "sourceCommit": "8b8865cd394a28e98705a69a28bc22f491b6d025"
+        },
+        {
+          "path": "notices/AvaloniaUI-Avalonia-8b8865cd39-licence.md.txt",
+          "provenance": "https://raw.githubusercontent.com/AvaloniaUI/Avalonia/8b8865cd394a28e98705a69a28bc22f491b6d025/licence.md",
+          "bytes": 1096,
+          "sha256": "213814d306090074d234d760239ff0f67eb9b8d20eefb4d5631bb39dbe0b769b",
+          "kind": "license",
+          "sourceCommit": "8b8865cd394a28e98705a69a28bc22f491b6d025"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/Avalonia.Remote.Protocol-11.3.15-PACKAGE-METADATA.txt",
+        "provenance": "nuget:avalonia.remote.protocol/11.3.15/avalonia.remote.protocol.nuspec",
+        "bytes": 1383,
+        "sha256": "687a4a73e6c3835aeecfa3f61e32b75d0074062d7d6e06a4da82d0348495d876"
+      },
+      "supplementalSource": {
+        "sourceRepository": "https://github.com/AvaloniaUI/Avalonia",
+        "sourceCommit": "8b8865cd394a28e98705a69a28bc22f491b6d025",
+        "versionEvidence": "NuGet repository commit"
+      }
+    },
+    {
+      "component": "Avalonia",
+      "version": "11.3.15",
+      "provenance": "nuget:avalonia/11.3.15",
+      "assets": [
+        "_framework/Avalonia.43o1ieu65b.wasm",
+        "_framework/Avalonia.Base.98newdf777.wasm",
+        "_framework/Avalonia.Controls.ColorPicker.cfb5ha4go9.wasm",
+        "_framework/Avalonia.Controls.thuu9hziix.wasm",
+        "_framework/Avalonia.DesignerSupport.zmivtcmnrd.wasm",
+        "_framework/Avalonia.Dialogs.toiekkhpd8.wasm",
+        "_framework/Avalonia.Markup.1yks06gyoj.wasm",
+        "_framework/Avalonia.Markup.Xaml.wrfzcj55qp.wasm",
+        "_framework/Avalonia.Metal.0x1zuqjgc5.wasm",
+        "_framework/Avalonia.MicroCom.yk5m3drhq7.wasm",
+        "_framework/Avalonia.OpenGL.wh378waiaw.wasm",
+        "_framework/Avalonia.Vulkan.zp5mgp65p6.wasm"
+      ],
+      "license": "MIT",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://avaloniaui.net/?utm_source=nuget&utm_medium=referral&utm_content=project_homepage_link",
+      "copyright": "Copyright 2013-2026 © The AvaloniaUI Project",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/AvaloniaUI-Avalonia-8b8865cd39-NOTICE.md.txt",
+          "provenance": "https://raw.githubusercontent.com/AvaloniaUI/Avalonia/8b8865cd394a28e98705a69a28bc22f491b6d025/NOTICE.md",
+          "bytes": 18076,
+          "sha256": "0e1ecea8b94eaacec8ade631994149d678940d05163b21d6f4be3d5dccb0a08d",
+          "kind": "notice",
+          "sourceCommit": "8b8865cd394a28e98705a69a28bc22f491b6d025"
+        },
+        {
+          "path": "notices/AvaloniaUI-Avalonia-8b8865cd39-licence.md.txt",
+          "provenance": "https://raw.githubusercontent.com/AvaloniaUI/Avalonia/8b8865cd394a28e98705a69a28bc22f491b6d025/licence.md",
+          "bytes": 1096,
+          "sha256": "213814d306090074d234d760239ff0f67eb9b8d20eefb4d5631bb39dbe0b769b",
+          "kind": "license",
+          "sourceCommit": "8b8865cd394a28e98705a69a28bc22f491b6d025"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/Avalonia-11.3.15-PACKAGE-METADATA.txt",
+        "provenance": "nuget:avalonia/11.3.15/avalonia.nuspec",
+        "bytes": 2760,
+        "sha256": "eff93283483ec5c1b29cb9aed903c087d735e348a7e5c1abfeac0d8d6819fbcb"
+      },
+      "supplementalSource": {
+        "sourceRepository": "https://github.com/AvaloniaUI/Avalonia",
+        "sourceCommit": "8b8865cd394a28e98705a69a28bc22f491b6d025",
+        "versionEvidence": "NuGet repository commit"
+      }
+    },
+    {
+      "component": "DynamicLanguageRuntime",
+      "version": "1.3.5",
+      "provenance": "nuget:dynamiclanguageruntime/1.3.5",
+      "assets": [
+        "_framework/Microsoft.Dynamic.7eczd25ncg.wasm",
+        "_framework/Microsoft.Scripting.Metadata.k2msvjxm0a.wasm",
+        "_framework/Microsoft.Scripting.qqtmxsmxet.wasm"
+      ],
+      "license": "Apache-2.0",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://ironpython.net/",
+      "copyright": "",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/DynamicLanguageRuntime-1.3.5-LICENSE.txt",
+          "provenance": "nuget:dynamiclanguageruntime/1.3.5/LICENSE",
+          "bytes": 9264,
+          "sha256": "89e7985ccd6eb537b572634ec002c610eefaf6e71ae59fa0cff91afa31658d17"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/DynamicLanguageRuntime-1.3.5-PACKAGE-METADATA.txt",
+        "provenance": "nuget:dynamiclanguageruntime/1.3.5/dynamiclanguageruntime.nuspec",
+        "bytes": 1530,
+        "sha256": "951ba38a5f05d6adc705d46e4b2cc4a00b7d3bb4f3f25e18cc5c5d6a03132bc9"
+      }
+    },
+    {
+      "component": "FileHelpers",
+      "version": "3.5.1",
+      "provenance": "nuget:filehelpers/3.5.1",
+      "assets": [
+        "_framework/FileHelpers.dguzbjtkyh.wasm"
+      ],
+      "license": "MIT",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "http://www.filehelpers.net/",
+      "copyright": "Marcos Meli - Devoo",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/MarcosMeli-FileHelpers-913bde8285-LICENSE.txt.txt",
+          "provenance": "https://raw.githubusercontent.com/MarcosMeli/FileHelpers/913bde8285822ba0252d8d99e28304fe81079708/LICENSE.txt",
+          "bytes": 1106,
+          "sha256": "ff044a94148768b6cadbe816f715d2647be332abf7259bee1ab422fb685b61e8",
+          "kind": "license",
+          "sourceCommit": "913bde8285822ba0252d8d99e28304fe81079708"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/FileHelpers-3.5.1-PACKAGE-METADATA.txt",
+        "provenance": "nuget:filehelpers/3.5.1/filehelpers.nuspec",
+        "bytes": 1073,
+        "sha256": "9fee90f76ca90d7666402e33956bbb6c4ebfceea9d3726584e8dcc2291a2cb86"
+      },
+      "supplementalSource": {
+        "sourceRepository": "https://github.com/MarcosMeli/FileHelpers",
+        "sourceCommit": "913bde8285822ba0252d8d99e28304fe81079708",
+        "versionEvidence": "Official tag 3.5.1"
+      }
+    },
+    {
+      "component": "HtmlAgilityPack",
+      "version": "1.11.70",
+      "provenance": "nuget:htmlagilitypack/1.11.70",
+      "assets": [
+        "_framework/HtmlAgilityPack.b5d3q6qhbx.wasm"
+      ],
+      "license": "MIT",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "http://html-agility-pack.net/",
+      "copyright": "Copyright © ZZZ Projects Inc.",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/zzzprojects-html-agility-pack-97f984c7cf-LICENSE.txt",
+          "provenance": "https://raw.githubusercontent.com/zzzprojects/html-agility-pack/97f984c7cfa026760ed999290596fa9cf84232e9/LICENSE",
+          "bytes": 1045,
+          "sha256": "601b80e87b30b47c7b5389d3077fda67a37e7cb6b200405e4524217989c1fe92",
+          "kind": "license",
+          "sourceCommit": "97f984c7cfa026760ed999290596fa9cf84232e9"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/HtmlAgilityPack-1.11.70-PACKAGE-METADATA.txt",
+        "provenance": "nuget:htmlagilitypack/1.11.70/htmlagilitypack.nuspec",
+        "bytes": 3145,
+        "sha256": "d89feda94669cd73c999702ee336f852d09ead58c3bd39ae88e3af526ba28749"
+      },
+      "supplementalSource": {
+        "sourceRepository": "https://github.com/zzzprojects/html-agility-pack",
+        "sourceCommit": "97f984c7cfa026760ed999290596fa9cf84232e9",
+        "versionEvidence": "Official tag v1.11.70"
+      }
+    },
+    {
+      "component": "IronPython",
+      "version": "3.4.2",
+      "provenance": "nuget:ironpython/3.4.2",
+      "assets": [
+        "_framework/IronPython.2ne5iw0f65.wasm",
+        "_framework/IronPython.Modules.uwuvmwvzm9.wasm",
+        "_framework/IronPython.SQLite.l628wootvw.wasm",
+        "_framework/IronPython.Wpf.z7ha4rsfv2.wasm"
+      ],
+      "license": "Apache-2.0",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://ironpython.net/",
+      "copyright": "© IronPython Contributors",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/IronPython-3.4.2-LICENSE.txt",
+          "provenance": "nuget:ironpython/3.4.2/LICENSE",
+          "bytes": 9275,
+          "sha256": "ceeaa6a4e99fbc932679705d2cfbd8056368538aec145fb6084fb6e53d352b32"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/IronPython-3.4.2-PACKAGE-METADATA.txt",
+        "provenance": "nuget:ironpython/3.4.2/ironpython.nuspec",
+        "bytes": 2202,
+        "sha256": "4ce945abd65e3dc949820e9013970d993953bef798637f71e32e4a7f2e631c32"
+      }
+    },
+    {
+      "component": "LiteDB",
+      "version": "5.0.19",
+      "provenance": "nuget:litedb/5.0.19",
+      "assets": [
+        "_framework/LiteDB.yd9fs8z7db.wasm"
+      ],
+      "license": "MIT",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://www.litedb.org/",
+      "copyright": "MIT",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/LiteDB-5.0.19-LICENSE.txt",
+          "provenance": "nuget:litedb/5.0.19/LICENSE",
+          "bytes": 1086,
+          "sha256": "0f077c548c9f6f6181d59a6dc1ddca08f35968a9b38b7f45932932b0cb082081"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/LiteDB-5.0.19-PACKAGE-METADATA.txt",
+        "provenance": "nuget:litedb/5.0.19/litedb.nuspec",
+        "bytes": 1561,
+        "sha256": "3a9d8e2041ea1fe5652c7199b8d17516126ade131b0bf322fa5f66a02a762f91"
+      }
+    },
+    {
+      "component": "Mages",
+      "version": "2.0.2",
+      "provenance": "nuget:mages/2.0.2",
+      "assets": [
+        "_framework/Mages.Core.2cygmh6ykt.wasm"
+      ],
+      "license": "",
+      "licenseType": "",
+      "licenseUrl": "https://github.com/FlorianRappl/Mages/blob/main/LICENSE",
+      "projectUrl": "https://github.com/FlorianRappl/Mages",
+      "copyright": "Copyright 2024, Florian Rappl.",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/FlorianRappl-Mages-409185fdfc-LICENSE.txt",
+          "provenance": "https://raw.githubusercontent.com/FlorianRappl/Mages/409185fdfceb13a9f5444fd4ca5c0640889f2590/LICENSE",
+          "bytes": 1084,
+          "sha256": "840f76da454304790c676460f0d03d90a690bf81e111960c9903e58ac5e13002",
+          "kind": "license",
+          "sourceCommit": "409185fdfceb13a9f5444fd4ca5c0640889f2590"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/Mages-2.0.2-PACKAGE-METADATA.txt",
+        "provenance": "nuget:mages/2.0.2/mages.nuspec",
+        "bytes": 1044,
+        "sha256": "5eec5b83646fb59846f52a25152a4b7fe62e5d3d7050aa824dde416e6b139a1c"
+      },
+      "supplementalSource": {
+        "sourceRepository": "https://github.com/FlorianRappl/Mages",
+        "sourceCommit": "409185fdfceb13a9f5444fd4ca5c0640889f2590",
+        "versionEvidence": "Official tag v2.0.2"
+      }
+    },
+    {
+      "component": "MathNet.Numerics",
+      "version": "5.0.0",
+      "provenance": "nuget:mathnet.numerics/5.0.0",
+      "assets": [
+        "_framework/MathNet.Numerics.4iylnyy3ah.wasm"
+      ],
+      "license": "MIT",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://numerics.mathdotnet.com/",
+      "copyright": "Copyright Math.NET Project",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/mathnet-mathnet-numerics-4435308e1b-LICENSE.md.txt",
+          "provenance": "https://raw.githubusercontent.com/mathnet/mathnet-numerics/4435308e1b0efcb40dc483140059a4e3a2204044/LICENSE.md",
+          "bytes": 1057,
+          "sha256": "3f87fb0bec6467d87760555e3cb246646a51912b0e97f432c159ba6baf5738f2",
+          "kind": "license",
+          "sourceCommit": "4435308e1b0efcb40dc483140059a4e3a2204044"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/MathNet.Numerics-5.0.0-PACKAGE-METADATA.txt",
+        "provenance": "nuget:mathnet.numerics/5.0.0/mathnet.numerics.nuspec",
+        "bytes": 3456,
+        "sha256": "cff33be848d7e0e8066f96fee7980adad223c7eff6f586f1e8221ce07a95467d"
+      },
+      "supplementalSource": {
+        "sourceRepository": "https://github.com/mathnet/mathnet-numerics",
+        "sourceCommit": "4435308e1b0efcb40dc483140059a4e3a2204044",
+        "versionEvidence": "Official tag v5.0.0"
+      }
+    },
+    {
+      "component": "MicroCom.Runtime",
+      "version": "0.11.0",
+      "provenance": "nuget:microcom.runtime/0.11.0",
+      "assets": [
+        "_framework/MicroCom.Runtime.8lt3mh4b1t.wasm"
+      ],
+      "license": "MIT",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "",
+      "copyright": "Copyright 2021 © Nikita Tsukanov",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/MicroCom-7e773759cf-LICENSE.txt",
+          "provenance": "https://raw.githubusercontent.com/kekekeks/MicroCom/7e773759cfc1012a5d080d4129c4718a662884b0/LICENSE",
+          "bytes": 1072,
+          "sha256": "6ee769c9ac4dac9abb16b98b1341e9528ff9f4ab685481410d3376d14148f3a9",
+          "kind": "license",
+          "sourceCommit": "7e773759cfc1012a5d080d4129c4718a662884b0"
+        },
+        {
+          "path": "notices/MicroCom-7e773759cf-VERSION-PROVENANCE.txt",
+          "provenance": "https://raw.githubusercontent.com/kekekeks/MicroCom/7e773759cfc1012a5d080d4129c4718a662884b0/Directory.Build.props",
+          "bytes": 666,
+          "sha256": "8b793602c5dd90ff2f9335138929f2e2657a737189fa36315b36e8a789231a1b",
+          "kind": "metadata",
+          "sourceCommit": "7e773759cfc1012a5d080d4129c4718a662884b0"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/MicroCom.Runtime-0.11.0-PACKAGE-METADATA.txt",
+        "provenance": "nuget:microcom.runtime/0.11.0/microcom.runtime.nuspec",
+        "bytes": 783,
+        "sha256": "74072c279aeaa6d5ab52dc8833a446f9f0f6cc8e6ecccd52684b732e0f88c495"
+      },
+      "supplementalSource": {
+        "sourceRepository": "https://github.com/kekekeks/MicroCom",
+        "sourceCommit": "7e773759cfc1012a5d080d4129c4718a662884b0",
+        "versionEvidence": "Official Directory.Build.props at this commit declares Version 0.11.0 and MIT; exact binary reproduction not performed."
+      }
+    },
+    {
+      "component": "Microsoft.Extensions.Configuration.Abstractions",
+      "version": "3.1.0",
+      "provenance": "nuget:microsoft.extensions.configuration.abstractions/3.1.0",
+      "assets": [
+        "_framework/Microsoft.Extensions.Configuration.Abstractions.oub0d0ahqx.wasm"
+      ],
+      "license": "Apache-2.0",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://asp.net/",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/dotnet-extensions-4e1be2fb54-LICENSE.txt.txt",
+          "provenance": "https://raw.githubusercontent.com/dotnet/extensions/4e1be2fb546751c773968d7b40ff7f4b62887153/LICENSE.txt",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "kind": "license",
+          "sourceCommit": "4e1be2fb546751c773968d7b40ff7f4b62887153"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/Microsoft.Extensions.Configuration.Abstractions-3.1.0-PACKAGE-METADATA.txt",
+        "provenance": "nuget:microsoft.extensions.configuration.abstractions/3.1.0/microsoft.extensions.configuration.abstractions.nuspec",
+        "bytes": 1579,
+        "sha256": "4535d6100b37563bd1659317b3769a206fa91657f3440aa24387efe202e03c27"
+      },
+      "supplementalSource": {
+        "sourceRepository": "https://github.com/dotnet/extensions",
+        "sourceCommit": "4e1be2fb546751c773968d7b40ff7f4b62887153",
+        "versionEvidence": "NuGet repository commit (aspnet/Extensions redirects to dotnet/extensions)"
+      }
+    },
+    {
+      "component": "Microsoft.Extensions.Configuration.FileExtensions",
+      "version": "3.1.0",
+      "provenance": "nuget:microsoft.extensions.configuration.fileextensions/3.1.0",
+      "assets": [
+        "_framework/Microsoft.Extensions.Configuration.FileExtensions.5t61ktbg93.wasm"
+      ],
+      "license": "Apache-2.0",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://asp.net/",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/dotnet-extensions-4e1be2fb54-LICENSE.txt.txt",
+          "provenance": "https://raw.githubusercontent.com/dotnet/extensions/4e1be2fb546751c773968d7b40ff7f4b62887153/LICENSE.txt",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "kind": "license",
+          "sourceCommit": "4e1be2fb546751c773968d7b40ff7f4b62887153"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/Microsoft.Extensions.Configuration.FileExtensions-3.1.0-PACKAGE-METADATA.txt",
+        "provenance": "nuget:microsoft.extensions.configuration.fileextensions/3.1.0/microsoft.extensions.configuration.fileextensions.nuspec",
+        "bytes": 1571,
+        "sha256": "1b217a683365dacdd7726c42e02dbdcbaa60de33a5e9c859a4206114d69b5ead"
+      },
+      "supplementalSource": {
+        "sourceRepository": "https://github.com/dotnet/extensions",
+        "sourceCommit": "4e1be2fb546751c773968d7b40ff7f4b62887153",
+        "versionEvidence": "NuGet repository commit (aspnet/Extensions redirects to dotnet/extensions)"
+      }
+    },
+    {
+      "component": "Microsoft.Extensions.Configuration.Json",
+      "version": "3.1.0",
+      "provenance": "nuget:microsoft.extensions.configuration.json/3.1.0",
+      "assets": [
+        "_framework/Microsoft.Extensions.Configuration.Json.t8okemywrt.wasm"
+      ],
+      "license": "Apache-2.0",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://asp.net/",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/dotnet-extensions-4e1be2fb54-LICENSE.txt.txt",
+          "provenance": "https://raw.githubusercontent.com/dotnet/extensions/4e1be2fb546751c773968d7b40ff7f4b62887153/LICENSE.txt",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "kind": "license",
+          "sourceCommit": "4e1be2fb546751c773968d7b40ff7f4b62887153"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/Microsoft.Extensions.Configuration.Json-3.1.0-PACKAGE-METADATA.txt",
+        "provenance": "nuget:microsoft.extensions.configuration.json/3.1.0/microsoft.extensions.configuration.json.nuspec",
+        "bytes": 1745,
+        "sha256": "4f6abb3c96aeb3b5fc8bcb0201de96d2f4603baba183bba04fcfde3bdfac226a"
+      },
+      "supplementalSource": {
+        "sourceRepository": "https://github.com/dotnet/extensions",
+        "sourceCommit": "4e1be2fb546751c773968d7b40ff7f4b62887153",
+        "versionEvidence": "NuGet repository commit (aspnet/Extensions redirects to dotnet/extensions)"
+      }
+    },
+    {
+      "component": "Microsoft.Extensions.Configuration",
+      "version": "3.1.0",
+      "provenance": "nuget:microsoft.extensions.configuration/3.1.0",
+      "assets": [
+        "_framework/Microsoft.Extensions.Configuration.4ykz3w87qv.wasm"
+      ],
+      "license": "Apache-2.0",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://asp.net/",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/dotnet-extensions-4e1be2fb54-LICENSE.txt.txt",
+          "provenance": "https://raw.githubusercontent.com/dotnet/extensions/4e1be2fb546751c773968d7b40ff7f4b62887153/LICENSE.txt",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "kind": "license",
+          "sourceCommit": "4e1be2fb546751c773968d7b40ff7f4b62887153"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/Microsoft.Extensions.Configuration-3.1.0-PACKAGE-METADATA.txt",
+        "provenance": "nuget:microsoft.extensions.configuration/3.1.0/microsoft.extensions.configuration.nuspec",
+        "bytes": 1380,
+        "sha256": "e36840247365fde8c57dc7391fe3f9fad8fd08f16b2e0872d7781a9f79e8b0f6"
+      },
+      "supplementalSource": {
+        "sourceRepository": "https://github.com/dotnet/extensions",
+        "sourceCommit": "4e1be2fb546751c773968d7b40ff7f4b62887153",
+        "versionEvidence": "NuGet repository commit (aspnet/Extensions redirects to dotnet/extensions)"
+      }
+    },
+    {
+      "component": "Microsoft.Extensions.FileProviders.Abstractions",
+      "version": "3.1.0",
+      "provenance": "nuget:microsoft.extensions.fileproviders.abstractions/3.1.0",
+      "assets": [
+        "_framework/Microsoft.Extensions.FileProviders.Abstractions.71snqa8zs1.wasm"
+      ],
+      "license": "Apache-2.0",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://asp.net/",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/dotnet-extensions-4e1be2fb54-LICENSE.txt.txt",
+          "provenance": "https://raw.githubusercontent.com/dotnet/extensions/4e1be2fb546751c773968d7b40ff7f4b62887153/LICENSE.txt",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "kind": "license",
+          "sourceCommit": "4e1be2fb546751c773968d7b40ff7f4b62887153"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/Microsoft.Extensions.FileProviders.Abstractions-3.1.0-PACKAGE-METADATA.txt",
+        "provenance": "nuget:microsoft.extensions.fileproviders.abstractions/3.1.0/microsoft.extensions.fileproviders.abstractions.nuspec",
+        "bytes": 1439,
+        "sha256": "6faf337f863bfd6701fb6a616f07371a543f02b2b471171d1cc88d398ab06ac6"
+      },
+      "supplementalSource": {
+        "sourceRepository": "https://github.com/dotnet/extensions",
+        "sourceCommit": "4e1be2fb546751c773968d7b40ff7f4b62887153",
+        "versionEvidence": "NuGet repository commit (aspnet/Extensions redirects to dotnet/extensions)"
+      }
+    },
+    {
+      "component": "Microsoft.Extensions.FileProviders.Physical",
+      "version": "3.1.0",
+      "provenance": "nuget:microsoft.extensions.fileproviders.physical/3.1.0",
+      "assets": [
+        "_framework/Microsoft.Extensions.FileProviders.Physical.8koit5unet.wasm"
+      ],
+      "license": "Apache-2.0",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://asp.net/",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/dotnet-extensions-4e1be2fb54-LICENSE.txt.txt",
+          "provenance": "https://raw.githubusercontent.com/dotnet/extensions/4e1be2fb546751c773968d7b40ff7f4b62887153/LICENSE.txt",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "kind": "license",
+          "sourceCommit": "4e1be2fb546751c773968d7b40ff7f4b62887153"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/Microsoft.Extensions.FileProviders.Physical-3.1.0-PACKAGE-METADATA.txt",
+        "provenance": "nuget:microsoft.extensions.fileproviders.physical/3.1.0/microsoft.extensions.fileproviders.physical.nuspec",
+        "bytes": 1550,
+        "sha256": "46c012ecdf857256ded7d0d5921b2618e5f8db2b7eb48bc1276086dcad39cd33"
+      },
+      "supplementalSource": {
+        "sourceRepository": "https://github.com/dotnet/extensions",
+        "sourceCommit": "4e1be2fb546751c773968d7b40ff7f4b62887153",
+        "versionEvidence": "NuGet repository commit (aspnet/Extensions redirects to dotnet/extensions)"
+      }
+    },
+    {
+      "component": "Microsoft.Extensions.FileSystemGlobbing",
+      "version": "3.1.0",
+      "provenance": "nuget:microsoft.extensions.filesystemglobbing/3.1.0",
+      "assets": [
+        "_framework/Microsoft.Extensions.FileSystemGlobbing.dec1g1mntd.wasm"
+      ],
+      "license": "Apache-2.0",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://asp.net/",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/dotnet-extensions-4e1be2fb54-LICENSE.txt.txt",
+          "provenance": "https://raw.githubusercontent.com/dotnet/extensions/4e1be2fb546751c773968d7b40ff7f4b62887153/LICENSE.txt",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "kind": "license",
+          "sourceCommit": "4e1be2fb546751c773968d7b40ff7f4b62887153"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/Microsoft.Extensions.FileSystemGlobbing-3.1.0-PACKAGE-METADATA.txt",
+        "provenance": "nuget:microsoft.extensions.filesystemglobbing/3.1.0/microsoft.extensions.filesystemglobbing.nuspec",
+        "bytes": 1014,
+        "sha256": "199b92fc5a5211050c2725139443c754f1f55eb7444013da3a891c676c6ebd13"
+      },
+      "supplementalSource": {
+        "sourceRepository": "https://github.com/dotnet/extensions",
+        "sourceCommit": "4e1be2fb546751c773968d7b40ff7f4b62887153",
+        "versionEvidence": "NuGet repository commit (aspnet/Extensions redirects to dotnet/extensions)"
+      }
+    },
+    {
+      "component": "Microsoft.Extensions.Primitives",
+      "version": "3.1.0",
+      "provenance": "nuget:microsoft.extensions.primitives/3.1.0",
+      "assets": [
+        "_framework/Microsoft.Extensions.Primitives.a92udyifqi.wasm"
+      ],
+      "license": "Apache-2.0",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://asp.net/",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/dotnet-extensions-4e1be2fb54-LICENSE.txt.txt",
+          "provenance": "https://raw.githubusercontent.com/dotnet/extensions/4e1be2fb546751c773968d7b40ff7f4b62887153/LICENSE.txt",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "kind": "license",
+          "sourceCommit": "4e1be2fb546751c773968d7b40ff7f4b62887153"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/Microsoft.Extensions.Primitives-3.1.0-PACKAGE-METADATA.txt",
+        "provenance": "nuget:microsoft.extensions.primitives/3.1.0/microsoft.extensions.primitives.nuspec",
+        "bytes": 1391,
+        "sha256": "8f607408045804059f0044f492353007dc50937b473a696be52b2b90ab729c7f"
+      },
+      "supplementalSource": {
+        "sourceRepository": "https://github.com/dotnet/extensions",
+        "sourceCommit": "4e1be2fb546751c773968d7b40ff7f4b62887153",
+        "versionEvidence": "NuGet repository commit (aspnet/Extensions redirects to dotnet/extensions)"
+      }
+    },
+    {
+      "component": "Microsoft.Win32.SystemEvents",
+      "version": "7.0.0",
+      "provenance": "nuget:microsoft.win32.systemevents/7.0.0",
+      "assets": [
+        "_framework/Microsoft.Win32.SystemEvents.2676fiwvz2.wasm"
+      ],
+      "license": "MIT",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://dot.net/",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/Microsoft.Win32.SystemEvents-7.0.0-LICENSE.TXT.txt",
+          "provenance": "nuget:microsoft.win32.systemevents/7.0.0/LICENSE.TXT",
+          "bytes": 1139,
+          "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b"
+        },
+        {
+          "path": "notices/Microsoft.Win32.SystemEvents-7.0.0-THIRD-PARTY-NOTICES.TXT.txt",
+          "provenance": "nuget:microsoft.win32.systemevents/7.0.0/THIRD-PARTY-NOTICES.TXT",
+          "bytes": 63076,
+          "sha256": "e5263d73f2fcb1ee8fa2d4e5439cc0052d02f8a4910816977b8834359e3fe689"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/Microsoft.Win32.SystemEvents-7.0.0-PACKAGE-METADATA.txt",
+        "provenance": "nuget:microsoft.win32.systemevents/7.0.0/microsoft.win32.systemevents.nuspec",
+        "bytes": 1132,
+        "sha256": "ec423052d16a901637bade53d02380214d2bde0cc484bca20fa94c8eb34e4460"
+      }
+    },
+    {
+      "component": "Mono.Unix",
+      "version": "7.1.0-final.1.21458.1",
+      "provenance": "nuget:mono.unix/7.1.0-final.1.21458.1",
+      "assets": [
+        "_framework/Mono.Unix.s0h290hkub.wasm"
+      ],
+      "license": "MIT",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/mono/mono.posix",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/mono-mono.posix-58686c26e7-LICENSE.txt",
+          "provenance": "https://raw.githubusercontent.com/mono/mono.posix/58686c26e7f5b6234a87ccd05ca0448015933564/LICENSE",
+          "bytes": 1101,
+          "sha256": "7059ffc1a74528b3d0b1e11ebd9d5cebcf9b3ce8f4ae3491002f60f8ae5bef3a",
+          "kind": "license",
+          "sourceCommit": "58686c26e7f5b6234a87ccd05ca0448015933564"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/Mono.Unix-7.1.0-final.1.21458.1-PACKAGE-METADATA.txt",
+        "provenance": "nuget:mono.unix/7.1.0-final.1.21458.1/mono.unix.nuspec",
+        "bytes": 1287,
+        "sha256": "53d7015f03c8271a0bdd5460e5b805f182eb445b996b6948eeebc51220525afd"
+      },
+      "supplementalSource": {
+        "sourceRepository": "https://github.com/mono/mono.posix",
+        "sourceCommit": "58686c26e7f5b6234a87ccd05ca0448015933564",
+        "versionEvidence": "NuGet repository commit"
+      }
+    },
+    {
+      "component": "Newtonsoft.Json",
+      "version": "13.0.3",
+      "provenance": "nuget:newtonsoft.json/13.0.3",
+      "assets": [
+        "_framework/Newtonsoft.Json.qkbufwhni2.wasm"
+      ],
+      "license": "MIT",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://www.newtonsoft.com/json",
+      "copyright": "Copyright © James Newton-King 2008",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/Newtonsoft.Json-13.0.3-LICENSE.md.txt",
+          "provenance": "nuget:newtonsoft.json/13.0.3/LICENSE.md",
+          "bytes": 1104,
+          "sha256": "b98a397897ff55f76cddc380041507a95a896b2946e0188703bf0496793d6516"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/Newtonsoft.Json-13.0.3-PACKAGE-METADATA.txt",
+        "provenance": "nuget:newtonsoft.json/13.0.3/newtonsoft.json.nuspec",
+        "bytes": 2413,
+        "sha256": "64aeffca22289eeb3bd32cbe72722ac878d2eadcee9f8885f17daa2e8357c518"
+      }
+    },
+    {
+      "component": "NLog",
+      "version": "5.3.4",
+      "provenance": "nuget:nlog/5.3.4",
+      "assets": [
+        "_framework/NLog.hoveyhyimu.wasm"
+      ],
+      "license": "BSD-3-Clause",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/BSD-3-Clause",
+      "projectUrl": "https://nlog-project.org/",
+      "copyright": "Copyright (c) 2004-2024 NLog Project - https://nlog-project.org/",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/NLog-NLog-73d83d3161-LICENSE.txt.txt",
+          "provenance": "https://raw.githubusercontent.com/NLog/NLog/73d83d3161d31288ca5c554cc50d27b6bed5f28b/LICENSE.txt",
+          "bytes": 1553,
+          "sha256": "0bf6ba2a9fc4e8b4b2fccbd712a9bf118989a60b8a1767551c23150f4154b08c",
+          "kind": "license",
+          "sourceCommit": "73d83d3161d31288ca5c554cc50d27b6bed5f28b"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/NLog-5.3.4-PACKAGE-METADATA.txt",
+        "provenance": "nuget:nlog/5.3.4/nlog.nuspec",
+        "bytes": 6564,
+        "sha256": "319e47b6e90652a4cff7a7d9332687efa5d6d0fe49c95e38635e1f2a79cbcabf"
+      },
+      "supplementalSource": {
+        "sourceRepository": "https://github.com/NLog/NLog",
+        "sourceCommit": "73d83d3161d31288ca5c554cc50d27b6bed5f28b",
+        "versionEvidence": "NuGet repository commit"
+      }
+    },
+    {
+      "component": "OxyPlot.Core",
+      "version": "2.0.0",
+      "provenance": "nuget:oxyplot.core/2.0.0",
+      "assets": [
+        "_framework/OxyPlot.6hquv1mejs.wasm"
+      ],
+      "license": "MIT",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://oxyplot.github.io/",
+      "copyright": "Copyright (c) 2014 OxyPlot contributors",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/oxyplot-oxyplot-95708e4453-LICENSE.txt",
+          "provenance": "https://raw.githubusercontent.com/oxyplot/oxyplot/95708e44538c735896099c59295faa18ac8c31b6/LICENSE",
+          "bytes": 1077,
+          "sha256": "ce3585713f5184ab928fdf7dd72f13b8c373d0133e0bbf68f9590aa2a70a6e86",
+          "kind": "license",
+          "sourceCommit": "95708e44538c735896099c59295faa18ac8c31b6"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/OxyPlot.Core-2.0.0-PACKAGE-METADATA.txt",
+        "provenance": "nuget:oxyplot.core/2.0.0/oxyplot.core.nuspec",
+        "bytes": 1241,
+        "sha256": "3f8bd624c9b28d70c4bbb796238c09d6a8275638b045602f2fecade51ed5b117"
+      },
+      "supplementalSource": {
+        "sourceRepository": "https://github.com/oxyplot/oxyplot",
+        "sourceCommit": "95708e44538c735896099c59295faa18ac8c31b6",
+        "versionEvidence": "Official tag v2.0.0"
+      }
+    },
+    {
+      "component": "pythonnet",
+      "version": "3.1.0",
+      "provenance": "nuget:pythonnet/3.1.0",
+      "assets": [
+        "_framework/Python.Runtime.7ffr6r5uxb.wasm"
+      ],
+      "license": "LICENSE",
+      "licenseType": "file",
+      "licenseUrl": "https://aka.ms/deprecateLicenseUrl",
+      "projectUrl": "https://pythonnet.github.io/",
+      "copyright": "",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/pythonnet-3.1.0-LICENSE.txt",
+          "provenance": "nuget:pythonnet/3.1.0/LICENSE",
+          "bytes": 1104,
+          "sha256": "e1dc3a6ff017a6800dc27a7220500f512b95fbcd996d38ebbbff85c693245369"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/pythonnet-3.1.0-PACKAGE-METADATA.txt",
+        "provenance": "nuget:pythonnet/3.1.0/pythonnet.nuspec",
+        "bytes": 1026,
+        "sha256": "ca1c77f80786de5f7c2ce07cbcce70a27e10607ed9b1a5c05fe173f31b02ff33"
+      }
+    },
+    {
+      "component": "SharpZipLib",
+      "version": "1.4.2",
+      "provenance": "nuget:sharpziplib/1.4.2",
+      "assets": [
+        "_framework/ICSharpCode.SharpZipLib.f8y4cl7s67.wasm"
+      ],
+      "license": "MIT",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/icsharpcode/SharpZipLib",
+      "copyright": "Copyright © 2000-2022 SharpZipLib Contributors",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/icsharpcode-SharpZipLib-33f64eb0f2-LICENSE.txt.txt",
+          "provenance": "https://raw.githubusercontent.com/icsharpcode/SharpZipLib/33f64eb0f28cdd2b084cb822fcc224c7c5aba553/LICENSE.txt",
+          "bytes": 1072,
+          "sha256": "d7fbbc16f871bf24fa5624c7eaf945054b778985f32676dcacba41fddca61133",
+          "kind": "license",
+          "sourceCommit": "33f64eb0f28cdd2b084cb822fcc224c7c5aba553"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/SharpZipLib-1.4.2-PACKAGE-METADATA.txt",
+        "provenance": "nuget:sharpziplib/1.4.2/sharpziplib.nuspec",
+        "bytes": 1569,
+        "sha256": "bcbd41de9f4c1ea78144211b4b4a0a5adc1945c63caa9d6df76687d885f03628"
+      },
+      "supplementalSource": {
+        "sourceRepository": "https://github.com/icsharpcode/SharpZipLib",
+        "sourceCommit": "33f64eb0f28cdd2b084cb822fcc224c7c5aba553",
+        "versionEvidence": "NuGet repository commit"
+      }
+    },
+    {
+      "component": "SkiaSharp",
+      "version": "2.88.9",
+      "provenance": "nuget:skiasharp/2.88.9",
+      "assets": [
+        "_framework/SkiaSharp.8dph0bad52.wasm"
+      ],
+      "license": "MIT",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/SkiaSharp-2.88.9-LICENSE.txt.txt",
+          "provenance": "nuget:skiasharp/2.88.9/LICENSE.txt",
+          "bytes": 1129,
+          "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+        },
+        {
+          "path": "notices/SkiaSharp-2.88.9-THIRD-PARTY-NOTICES.txt.txt",
+          "provenance": "nuget:skiasharp/2.88.9/THIRD-PARTY-NOTICES.txt",
+          "bytes": 139775,
+          "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/SkiaSharp-2.88.9-PACKAGE-METADATA.txt",
+        "provenance": "nuget:skiasharp/2.88.9/skiasharp.nuspec",
+        "bytes": 5217,
+        "sha256": "5b5058e678f44bbef1aee6d9e13f32f0abd33e634f80fcdc87cd27666a4d01a8"
+      }
+    },
+    {
+      "component": "System.CodeDom",
+      "version": "8.0.0",
+      "provenance": "nuget:system.codedom/8.0.0",
+      "assets": [
+        "_framework/System.CodeDom.rte4h12j34.wasm"
+      ],
+      "license": "MIT",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://dot.net/",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/System.CodeDom-8.0.0-LICENSE.TXT.txt",
+          "provenance": "nuget:system.codedom/8.0.0/LICENSE.TXT",
+          "bytes": 1139,
+          "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b"
+        },
+        {
+          "path": "notices/System.CodeDom-8.0.0-THIRD-PARTY-NOTICES.TXT.txt",
+          "provenance": "nuget:system.codedom/8.0.0/THIRD-PARTY-NOTICES.TXT",
+          "bytes": 68911,
+          "sha256": "19c19dcac9f3ee6302cfbc6745bb8e79f08efc4c933eb8dc5509bf14b88347ec"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/System.CodeDom-8.0.0-PACKAGE-METADATA.txt",
+        "provenance": "nuget:system.codedom/8.0.0/system.codedom.nuspec",
+        "bytes": 1365,
+        "sha256": "61786f8eec132d12abb7e789ebba472bc0d0f0874ad7924e799d02d4563b2827"
+      }
+    },
+    {
+      "component": "System.Configuration.ConfigurationManager",
+      "version": "7.0.0",
+      "provenance": "nuget:system.configuration.configurationmanager/7.0.0",
+      "assets": [
+        "_framework/System.Configuration.ConfigurationManager.gn4n0t832n.wasm"
+      ],
+      "license": "MIT",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://dot.net/",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/System.Configuration.ConfigurationManager-7.0.0-LICENSE.TXT.txt",
+          "provenance": "nuget:system.configuration.configurationmanager/7.0.0/LICENSE.TXT",
+          "bytes": 1139,
+          "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b"
+        },
+        {
+          "path": "notices/System.Configuration.ConfigurationManager-7.0.0-THIRD-PARTY-NOTICES.TXT.txt",
+          "provenance": "nuget:system.configuration.configurationmanager/7.0.0/THIRD-PARTY-NOTICES.TXT",
+          "bytes": 63076,
+          "sha256": "e5263d73f2fcb1ee8fa2d4e5439cc0052d02f8a4910816977b8834359e3fe689"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/System.Configuration.ConfigurationManager-7.0.0-PACKAGE-METADATA.txt",
+        "provenance": "nuget:system.configuration.configurationmanager/7.0.0/system.configuration.configurationmanager.nuspec",
+        "bytes": 2244,
+        "sha256": "cb518212c6d1404c2bcc2633711aad5b9c4d081d0abf4220cd7008606dcbfd8e"
+      }
+    },
+    {
+      "component": "System.Diagnostics.EventLog",
+      "version": "7.0.0",
+      "provenance": "nuget:system.diagnostics.eventlog/7.0.0",
+      "assets": [
+        "_framework/System.Diagnostics.EventLog.rpisvjb42g.wasm"
+      ],
+      "license": "MIT",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://dot.net/",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/System.Diagnostics.EventLog-7.0.0-LICENSE.TXT.txt",
+          "provenance": "nuget:system.diagnostics.eventlog/7.0.0/LICENSE.TXT",
+          "bytes": 1139,
+          "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b"
+        },
+        {
+          "path": "notices/System.Diagnostics.EventLog-7.0.0-THIRD-PARTY-NOTICES.TXT.txt",
+          "provenance": "nuget:system.diagnostics.eventlog/7.0.0/THIRD-PARTY-NOTICES.TXT",
+          "bytes": 63076,
+          "sha256": "e5263d73f2fcb1ee8fa2d4e5439cc0052d02f8a4910816977b8834359e3fe689"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/System.Diagnostics.EventLog-7.0.0-PACKAGE-METADATA.txt",
+        "provenance": "nuget:system.diagnostics.eventlog/7.0.0/system.diagnostics.eventlog.nuspec",
+        "bytes": 1429,
+        "sha256": "861e6265f0d617acd0a55f672a871cf5b73483ff49460c26e661c8d67025c5a2"
+      }
+    },
+    {
+      "component": "System.Drawing.Common",
+      "version": "7.0.0",
+      "provenance": "nuget:system.drawing.common/7.0.0",
+      "assets": [
+        "_framework/System.Drawing.Common.z1ejckou3j.wasm"
+      ],
+      "license": "MIT",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://dot.net/",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/System.Drawing.Common-7.0.0-LICENSE.TXT.txt",
+          "provenance": "nuget:system.drawing.common/7.0.0/LICENSE.TXT",
+          "bytes": 1139,
+          "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b"
+        },
+        {
+          "path": "notices/System.Drawing.Common-7.0.0-THIRD-PARTY-NOTICES.TXT.txt",
+          "provenance": "nuget:system.drawing.common/7.0.0/THIRD-PARTY-NOTICES.TXT",
+          "bytes": 63076,
+          "sha256": "e5263d73f2fcb1ee8fa2d4e5439cc0052d02f8a4910816977b8834359e3fe689"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/System.Drawing.Common-7.0.0-PACKAGE-METADATA.txt",
+        "provenance": "nuget:system.drawing.common/7.0.0/system.drawing.common.nuspec",
+        "bytes": 1622,
+        "sha256": "a2bfa775d485a86139206310e81e0f639d1ac2347d7cd6c95196f3d4b27a15e1"
+      }
+    },
+    {
+      "component": "System.Security.Cryptography.Pkcs",
+      "version": "4.7.0",
+      "provenance": "nuget:system.security.cryptography.pkcs/4.7.0",
+      "assets": [
+        "_framework/System.Security.Cryptography.Pkcs.hy613qybkc.wasm"
+      ],
+      "license": "MIT",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/dotnet/corefx",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/System.Security.Cryptography.Pkcs-4.7.0-LICENSE.TXT.txt",
+          "provenance": "nuget:system.security.cryptography.pkcs/4.7.0/LICENSE.TXT",
+          "bytes": 1139,
+          "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b"
+        },
+        {
+          "path": "notices/System.Security.Cryptography.Pkcs-4.7.0-THIRD-PARTY-NOTICES.TXT.txt",
+          "provenance": "nuget:system.security.cryptography.pkcs/4.7.0/THIRD-PARTY-NOTICES.TXT",
+          "bytes": 18886,
+          "sha256": "388c07f579998286e5df706a2e68bf6e01100187ccb0ff0310e26c3383f7b2b2"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/System.Security.Cryptography.Pkcs-4.7.0-PACKAGE-METADATA.txt",
+        "provenance": "nuget:system.security.cryptography.pkcs/4.7.0/system.security.cryptography.pkcs.nuspec",
+        "bytes": 4362,
+        "sha256": "3555bfccd9f55460f8bc9654899d4ae4868a774936ccac5a0498e197a8d36724"
+      }
+    },
+    {
+      "component": "System.Security.Cryptography.ProtectedData",
+      "version": "7.0.0",
+      "provenance": "nuget:system.security.cryptography.protecteddata/7.0.0",
+      "assets": [
+        "_framework/System.Security.Cryptography.ProtectedData.v3ztiga7kx.wasm"
+      ],
+      "license": "MIT",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://dot.net/",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/System.Security.Cryptography.ProtectedData-7.0.0-LICENSE.TXT.txt",
+          "provenance": "nuget:system.security.cryptography.protecteddata/7.0.0/LICENSE.TXT",
+          "bytes": 1139,
+          "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b"
+        },
+        {
+          "path": "notices/System.Security.Cryptography.ProtectedData-7.0.0-THIRD-PARTY-NOTICES.TXT.txt",
+          "provenance": "nuget:system.security.cryptography.protecteddata/7.0.0/THIRD-PARTY-NOTICES.TXT",
+          "bytes": 63076,
+          "sha256": "e5263d73f2fcb1ee8fa2d4e5439cc0052d02f8a4910816977b8834359e3fe689"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/System.Security.Cryptography.ProtectedData-7.0.0-PACKAGE-METADATA.txt",
+        "provenance": "nuget:system.security.cryptography.protecteddata/7.0.0/system.security.cryptography.protecteddata.nuspec",
+        "bytes": 1355,
+        "sha256": "0c6af5e188754b49017380e4441ec700c2d0facce3adf5ba591b0f1e47e7528c"
+      }
+    },
+    {
+      "component": "System.Security.Permissions",
+      "version": "7.0.0",
+      "provenance": "nuget:system.security.permissions/7.0.0",
+      "assets": [
+        "_framework/System.Security.Permissions.96gzfppzlr.wasm"
+      ],
+      "license": "MIT",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://dot.net/",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/System.Security.Permissions-7.0.0-LICENSE.TXT.txt",
+          "provenance": "nuget:system.security.permissions/7.0.0/LICENSE.TXT",
+          "bytes": 1139,
+          "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b"
+        },
+        {
+          "path": "notices/System.Security.Permissions-7.0.0-THIRD-PARTY-NOTICES.TXT.txt",
+          "provenance": "nuget:system.security.permissions/7.0.0/THIRD-PARTY-NOTICES.TXT",
+          "bytes": 63076,
+          "sha256": "e5263d73f2fcb1ee8fa2d4e5439cc0052d02f8a4910816977b8834359e3fe689"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/System.Security.Permissions-7.0.0-PACKAGE-METADATA.txt",
+        "provenance": "nuget:system.security.permissions/7.0.0/system.security.permissions.nuspec",
+        "bytes": 2277,
+        "sha256": "6d402bc07e070e60cf084e258f13c4198ec53fe6a0b467dca4fce5c32b6ca993"
+      }
+    },
+    {
+      "component": "System.Windows.Extensions",
+      "version": "7.0.0",
+      "provenance": "nuget:system.windows.extensions/7.0.0",
+      "assets": [
+        "_framework/System.Windows.Extensions.jpfob5x153.wasm"
+      ],
+      "license": "MIT",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://dot.net/",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/System.Windows.Extensions-7.0.0-LICENSE.TXT.txt",
+          "provenance": "nuget:system.windows.extensions/7.0.0/LICENSE.TXT",
+          "bytes": 1139,
+          "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b"
+        },
+        {
+          "path": "notices/System.Windows.Extensions-7.0.0-THIRD-PARTY-NOTICES.TXT.txt",
+          "provenance": "nuget:system.windows.extensions/7.0.0/THIRD-PARTY-NOTICES.TXT",
+          "bytes": 63076,
+          "sha256": "e5263d73f2fcb1ee8fa2d4e5439cc0052d02f8a4910816977b8834359e3fe689"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/System.Windows.Extensions-7.0.0-PACKAGE-METADATA.txt",
+        "provenance": "nuget:system.windows.extensions/7.0.0/system.windows.extensions.nuspec",
+        "bytes": 1330,
+        "sha256": "0adb4497be709a447af47d691bf26fac1edfa0a9fb2122579c8056e75d70b0ca"
+      }
+    },
+    {
+      "component": "System.Xml.XPath.XmlDocument",
+      "version": "4.3.0",
+      "provenance": "nuget:system.xml.xpath.xmldocument/4.3.0",
+      "assets": [
+        "_framework/System.Xml.XPath.XmlDocument.ix4zj6z4xu.wasm"
+      ],
+      "license": "",
+      "licenseType": "",
+      "licenseUrl": "http://go.microsoft.com/fwlink/?LinkId=329770",
+      "projectUrl": "https://dot.net/",
+      "copyright": "© Microsoft Corporation.  All rights reserved.",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/System.Xml.XPath.XmlDocument-4.3.0-ThirdPartyNotices.txt.txt",
+          "provenance": "nuget:system.xml.xpath.xmldocument/4.3.0/ThirdPartyNotices.txt",
+          "bytes": 1617,
+          "sha256": "0684b2349427ee28e392ae8914645832e59731dba8a38a984f72b3fb8769c76b"
+        },
+        {
+          "path": "notices/System.Xml.XPath.XmlDocument-4.3.0-dotnet_library_license.txt.txt",
+          "provenance": "nuget:system.xml.xpath.xmldocument/4.3.0/dotnet_library_license.txt",
+          "bytes": 9451,
+          "sha256": "f1db688d8481c91a452fabcea5060a23da9ea5088329b58c478a040e2e426297"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/System.Xml.XPath.XmlDocument-4.3.0-PACKAGE-METADATA.txt",
+        "provenance": "nuget:system.xml.xpath.xmldocument/4.3.0/system.xml.xpath.xmldocument.nuspec",
+        "bytes": 2789,
+        "sha256": "2a5d4e44cb02f2a85de3c8a791ba84a8354a4a9471cb7b8be10bcc82236c4962"
+      }
+    },
+    {
+      "component": "XMLUnit.Core",
+      "version": "2.9.1",
+      "provenance": "nuget:xmlunit.core/2.9.1",
+      "assets": [
+        "_framework/xmlunit-core.hqc5wrah2i.wasm"
+      ],
+      "license": "Apache-2.0",
+      "licenseType": "expression",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://www.xmlunit.org/",
+      "copyright": "",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/xmlunit-xmlunit.net-24b7232865-LICENSE.txt",
+          "provenance": "https://raw.githubusercontent.com/xmlunit/xmlunit.net/24b72328655351c95d3973dfecd09b3d8698d262/LICENSE",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "kind": "license",
+          "sourceCommit": "24b72328655351c95d3973dfecd09b3d8698d262"
+        }
+      ],
+      "metadataNotice": {
+        "path": "notices/XMLUnit.Core-2.9.1-PACKAGE-METADATA.txt",
+        "provenance": "nuget:xmlunit.core/2.9.1/xmlunit.core.nuspec",
+        "bytes": 1166,
+        "sha256": "898b8bdacbbaf4c294deb103e2a69f11e6c97d77f63d6cfda59be036aab620bb"
+      },
+      "supplementalSource": {
+        "sourceRepository": "https://github.com/xmlunit/xmlunit.net",
+        "sourceCommit": "24b72328655351c95d3973dfecd09b3d8698d262",
+        "versionEvidence": "Official tag v2.9.1"
+      }
+    },
+    {
+      "component": "Embedded thermodynamic databases",
+      "version": "upstream v10.2.9 resources",
+      "provenance": "upstream:engine/DWSIM.Thermodynamics/Assets/Databases",
+      "assets": [
+        "_framework/DWSIM.Thermodynamics.oeraubee85.wasm",
+        "_framework/DWSIM.Thermodynamics.AdvancedEOS.GERG2008.2iwsst3ksc.wasm",
+        "_framework/DWSIM.Thermodynamics.AdvancedEOS.PCSAFT2.ivd3eazq7y.wasm",
+        "_framework/DWSIM.Thermodynamics.AdvancedEOS.PRSRKTDep.3vez66e222.wasm",
+        "_framework/DWSIM.Thermodynamics.CoolPropInterface.wiiezjb4ay.wasm",
+        "_framework/DWSIM.Thermodynamics.ReaktoroPropertyPackage.r9lgswoxd4.wasm"
+      ],
+      "notices": [
+        {
+          "path": "notices/THERMO-DATABASES-Artistic_license_2_0.txt.txt",
+          "provenance": "upstream:engine/DWSIM.Thermodynamics/Assets/Databases/Artistic_license_2_0.txt",
+          "bytes": 8645,
+          "sha256": "c4f90118c37e801e79edf5dc66948820ca1444cb2e715987354c148669192ac8"
+        },
+        {
+          "path": "notices/database-provenance.json",
+          "provenance": "compiled-resource-source-provenance-review",
+          "bytes": 67690,
+          "sha256": "76dd57bae2563dc204d1e7b71398e077f53a77cf4d3251f41311650257be0df2"
+        },
+        {
+          "path": "notices/FoodProp-e8d66e5fee-LICENSE-original.txt",
+          "provenance": "https://raw.githubusercontent.com/Spogis/DWSIMFoodProp/e8d66e5fee2ebcbe43ef01f4457594379d368c54/LICENSE",
+          "bytes": 35129,
+          "sha256": "605e9047a563c5c8396ffb18232aa4304ec56586aee537c45064c6fb425e44ad"
+        },
+        {
+          "path": "notices/CoolProp-v6.0.0-LICENSE-original.txt",
+          "provenance": "https://raw.githubusercontent.com/CoolProp/CoolProp/df13df7756aa9352c56ef6f8d631365be590533c/LICENSE",
+          "bytes": 1089,
+          "sha256": "c597699e999753ceb61f620410c8e3690d55be191391102233f07c839981d145"
+        }
+      ],
+      "review": "Exact current source-resource mapping and declared upstream licenses retained; see explicit dataSourceLimitations. Historical vendor build extras absent from this shipped graph are not included.",
+      "dataSourceLimitations": [
+        "ChemSep pure-component XML explicitly declares Artistic-2.0. Historic ChemSep IPD tables retain author and DECHEMA source headers; a separate historic grant is not newly proved here.",
+        "NRTL and PR constructors actively load historical parameter tables; UNIFAC actively loads its group interaction table. Their presence is not classified as unused.",
+        "ChEDL records exactly retain the DWSIM release export; underlying historical generator package versions and individual measurement provenance are not all recorded.",
+        "No new independent validation of all data records or parameter temperature ranges is claimed."
+      ]
+    },
+    {
+      "component": "Aura.Numerics",
+      "version": "current-v34",
+      "provenance": "Actual compiled browser assets and 14 matching portable-PDB source documents",
+      "assets": [
+        "_framework/Aura.Numerics.hblgj7wsvm.wasm"
+      ],
+      "license": "GPL-3.0",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/LICENSE-AURA-ADAPTATIONS-GPL3.txt",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "bytes": 35149,
+          "provenance": "AURA authored adaptations: retained GPL3 license declaration"
+        },
+        {
+          "path": "notices/AURA-ENGINE-EXACT-SOURCES.zip",
+          "bytes": 12775488,
+          "sha256": "ab3901a5232a73cba6ac021b173dc68f069901c24a2fddc9d261e1a22a1f68a2",
+          "files": 1755
+        },
+        {
+          "path": "notices/AURA-ENGINE-COMPILE-REFERENCES.zip",
+          "bytes": 29099536,
+          "sha256": "f3e36e358b09ea8309e9ac13ddb6b09c3f7f9af7bbcbf8c316283c8faa0ab256",
+          "files": 104
+        }
+      ],
+      "sourceAvailability": "AVAILABLE: exact compiled documents/resources, portable component projects and exact public compiler references provided in adjacent source archives.",
+      "sourceSnapshotComplete": true,
+      "fullEngineSourceComplete": true,
+      "compiledAsset": {
+        "path": "_framework/Aura.Numerics.hblgj7wsvm.wasm",
+        "sha256": "964fd6e560791bc7ff43eb463eafff217b9ee474a5224a04af77b31e1f60f0b3",
+        "bytes": 20245,
+        "originalDllSha256": "adb73183474cd336dfe4df5a15a8ecb46a1699379e98c62378428b0babc26744"
+      }
+    },
+    {
+      "component": "AuraUnifacBrowser",
+      "version": "current-v34",
+      "provenance": "Actual compiled browser assets and 14 matching portable-PDB source documents",
+      "assets": [
+        "_framework/AuraUnifacBrowser.72dbf9fbd1.wasm"
+      ],
+      "license": "GPL-3.0",
+      "licenseTextAvailable": true,
+      "notices": [
+        {
+          "path": "notices/LICENSE-AURA-ADAPTATIONS-GPL3.txt",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "bytes": 35149,
+          "provenance": "AURA authored adaptations: retained GPL3 license declaration"
+        },
+        {
+          "path": "notices/AURA-ENGINE-EXACT-SOURCES.zip",
+          "bytes": 12775488,
+          "sha256": "ab3901a5232a73cba6ac021b173dc68f069901c24a2fddc9d261e1a22a1f68a2",
+          "files": 1755
+        },
+        {
+          "path": "notices/AURA-ENGINE-COMPILE-REFERENCES.zip",
+          "bytes": 29099536,
+          "sha256": "f3e36e358b09ea8309e9ac13ddb6b09c3f7f9af7bbcbf8c316283c8faa0ab256",
+          "files": 104
+        }
+      ],
+      "sourceAvailability": "AVAILABLE: exact compiled documents/resources, portable component projects and exact public compiler references provided in adjacent source archives.",
+      "sourceSnapshotComplete": true,
+      "fullEngineSourceComplete": true,
+      "compiledAsset": {
+        "path": "_framework/AuraUnifacBrowser.72dbf9fbd1.wasm",
+        "sha256": "dbd9ff3cd51a4db4b135229a2853b8ff8bf514ba9654b4d52d214b7a24964007",
+        "bytes": 3396889,
+        "originalDllSha256": "58f5fc3423304bf77edb6e659bdf635c4716655083cf933cbae60d6f556dc44d"
+      }
+    },
+    {
+      "component": "CapeOpen",
+      "implementation": "AURA independent managed compatibility",
+      "version": "1.0.0.0 (AURA file-version0.1)",
+      "provenance": "Own runtime built from the exact included source; public standard declarations and unmodified official CO-LaN type-library package retained.",
+      "license": "GPL-3.0 (own implementation); original CO-LaN software retains notice in source archive",
+      "licenseTextAvailable": true,
+      "assets": [
+        "_framework/CapeOpen.1ehjn9qh75.wasm"
+      ],
+      "compiledAsset": {
+        "path": "_framework/CapeOpen.1ehjn9qh75.wasm",
+        "sha256": "0ea57e7c3c37ead1a3fd8457c3f5a910964370b5a11686044863447a621c5817",
+        "bytes": 52501,
+        "originalDllSha256": "68fa12594a6dfa57c31ffab88c473eb4638bad4471c17fe36ab4ab483108c1e8"
+      },
+      "notices": [
+        {
+          "path": "notices/LICENSE-AURA-CAPE-GPL3.txt",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        },
+        {
+          "path": "notices/NOTICE-AURA-CAPE.txt",
+          "bytes": 654,
+          "sha256": "81d33a2ae3dc3ac093bbb6c86370227db0d3e089337014f86e1b10b40cceb409"
+        },
+        {
+          "path": "notices/AURA-CAPE-BRIDGE-SOURCES.zip",
+          "bytes": 1151606,
+          "sha256": "fee639506709d18829315b44f8ada8fdef712324a4f563f0ff69fc747431cbfb"
+        }
+      ],
+      "sourceAvailability": "AVAILABLE: exact AURA CAPE source and build projects; no original EPA implementation dependency.",
+      "sourceSnapshotComplete": true,
+      "fullEngineSourceComplete": false,
+      "publicSignedCompatibility": true,
+      "originalVendorPrivateSignature": false
+    },
+    {
+      "component": "Interop.CAPEOPEN110",
+      "implementation": "AURA independent managed compatibility",
+      "version": "1.1.0.0 (AURA file-version0.1)",
+      "provenance": "Own runtime built from the exact included source; public standard declarations and unmodified official CO-LaN type-library package retained.",
+      "license": "GPL-3.0 (own implementation); original CO-LaN software retains notice in source archive",
+      "licenseTextAvailable": true,
+      "assets": [
+        "_framework/Interop.CAPEOPEN110.yonpbfanyl.wasm"
+      ],
+      "compiledAsset": {
+        "path": "_framework/Interop.CAPEOPEN110.yonpbfanyl.wasm",
+        "sha256": "13de8080442a72c49bee99b272c8dd5d80bd7f3d62d88261328c286b4bc6e887",
+        "bytes": 5397,
+        "originalDllSha256": "e6025b9b06fc06e04cdee8fbca87ef2417af1e76c47ff839eb4e32e0b204391b"
+      },
+      "notices": [
+        {
+          "path": "notices/LICENSE-AURA-CAPE-GPL3.txt",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        },
+        {
+          "path": "notices/NOTICE-AURA-CAPE.txt",
+          "bytes": 654,
+          "sha256": "81d33a2ae3dc3ac093bbb6c86370227db0d3e089337014f86e1b10b40cceb409"
+        },
+        {
+          "path": "notices/AURA-CAPE-BRIDGE-SOURCES.zip",
+          "bytes": 1151606,
+          "sha256": "fee639506709d18829315b44f8ada8fdef712324a4f563f0ff69fc747431cbfb"
+        }
+      ],
+      "sourceAvailability": "AVAILABLE: exact AURA CAPE source and build projects; no original EPA implementation dependency.",
+      "sourceSnapshotComplete": true,
+      "fullEngineSourceComplete": false,
+      "publicSignedCompatibility": false,
+      "originalVendorPrivateSignature": false
+    }
+  ],
+  "excludedResources": [
+    {
+      "component": "Upstream drawing fonts",
+      "evidence": "Compiled Drawing assembly-manifest.json embeddedResources contains no ttf/otf font resources."
+    }
+  ],
+  "unassociatedAssets": [],
+  "releaseReady": false,
+  "correspondingSourceComplete": true,
+  "dataSourceLimitations": [
+    "ChemSep pure-component XML explicitly declares Artistic-2.0. Historic ChemSep IPD tables retain author and DECHEMA source headers; a separate historic grant is not newly proved here.",
+    "NRTL and PR constructors actively load historical parameter tables; UNIFAC actively loads its group interaction table. Their presence is not classified as unused.",
+    "ChEDL records exactly retain the DWSIM release export; underlying historical generator package versions and individual measurement provenance are not all recorded.",
+    "No new independent validation of all data records or parameter temperature ranges is claimed."
+  ],
+  "preparationAssociationCorrections": [],
+  "currentPairedOverlays": [
+    {
+      "name": "AuraUnifacBrowser",
+      "previousDllSha256": "514dc2203e82c0c7acda068364015adc2d7a72d505caad7c7d7521a9ada773b7",
+      "actualDllSha256": "58f5fc3423304bf77edb6e659bdf635c4716655083cf933cbae60d6f556dc44d",
+      "pairingReport": "source/aura-solver-stability/20261026-v110/normalized-source-pairs.json"
+    },
+    {
+      "name": "DWSIM.Thermodynamics",
+      "previousDllSha256": "0894d696a9d24a64e29402af828b333d8d8de6f6276169f7182eec304ece492a",
+      "actualDllSha256": "efea00ca34d09426cc0898a34b53f1fcdd84c1817eb828018186bc2f890d5aa8",
+      "pairingReport": "source/aura-solver-stability/20261026-v110/normalized-source-pairs.json"
+    },
+    {
+      "name": "DWSIM.UnitOperations",
+      "previousDllSha256": "c1593c066c8c863f702ca4cab7fa3fdf2510893e6dc4e56a8396304d615a8c9e",
+      "actualDllSha256": "cd6f08cf6e6bb0c407e7433b25885b6774cb0e7d1efe0fe22bc659d7106f0095",
+      "pairingReport": "source/aura-solver-stability/20261026-v110/normalized-source-pairs.json"
+    }
+  ],
+  "newFullComponentRebuildVerified": false
+}

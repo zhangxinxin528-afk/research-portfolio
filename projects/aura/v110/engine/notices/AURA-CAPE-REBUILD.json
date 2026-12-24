@@ -1,0 +1,30 @@
+{
+  "regeneratedExact": {
+    "CapeOpen.Contracts.g.cs": "663a60b1f369d8a2801519a5e873b132302d4b5f77f44f1cfcb16d0b504976b3",
+    "CapeOpen.Errors.g.cs": "419eab6f9e4fb180719d7add21964f22b4f94baa2f7771f579a77bdabfaff490",
+    "Interop.Contracts.g.cs": "f2a72a385b873e55e3bab5703d303762bdde56fbf1259dd7e1afd7ccef40bbb8"
+  },
+  "sourceZipSha256": "fee639506709d18829315b44f8ada8fdef712324a4f563f0ff69fc747431cbfb",
+  "status": "PASS_GENERATED_SOURCE_REBUILD",
+  "originalEPAImplementationRequired": false,
+  "actualCanonicalRebuild": [
+    {
+      "canonicalBodiesChanged": 0,
+      "name": "CapeOpen",
+      "canonicalProofSha256": "5cdb7df9a5ea0a0cce6a24a7c5b1bd6b62abedd0f50c37fbb7cc789db833d730",
+      "methods": 559,
+      "rebuiltDllSha256": "458014bf20dde513aa869f11cfc891e83192c811748a30e6b61c9c02ced1527f",
+      "removed": 0,
+      "added": 0
+    },
+    {
+      "canonicalBodiesChanged": 0,
+      "name": "Interop.CAPEOPEN110",
+      "canonicalProofSha256": "38b27b0edb7be50ecd0d744b51b99d35af883d79bb14738ef3ae71d2de6f2e6d",
+      "methods": 5,
+      "rebuiltDllSha256": "16c9a648120797465d3665d710f83b73eadeb2db16244111537bfede92669216",
+      "removed": 0,
+      "added": 0
+    }
+  ]
+}

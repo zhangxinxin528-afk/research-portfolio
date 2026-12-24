@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>XMLUnit.Core</id>
+    <version>2.9.1</version>
+    <title>XMLUnit Core</title>
+    <authors>XMLUnit Contributors</authors>
+    <owners>XMLUnit Contributors</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <projectUrl>https://www.xmlunit.org/</projectUrl>
+    <description>XMLUnit provides you with the tools to verify the XML you emit is the one you want to create.
+    It provides helpers to validate against an XML Schema, assert the values of XPath queries or compare XML documents against expected outcomes.</description>
+    <summary>Core Classes of XMLUnit.NET</summary>
+    <tags>xmlunit xml unit-testing test xmldiff</tags>
+    <frameworkAssemblies>
+      <frameworkAssembly assemblyName="System.Xml" targetFramework="" />
+      <frameworkAssembly assemblyName="System.Xml.Linq" targetFramework="" />
+    </frameworkAssemblies>
+  </metadata>
+</package>

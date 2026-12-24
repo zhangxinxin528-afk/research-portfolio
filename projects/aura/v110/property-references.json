@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 1,
+  "host": "native-dotnet",
+  "scope": "Independent original-native property comparison, explicit pure phase composition; no flowsheet or browser acceptance. Alcohol pressure is a native vapor-pressure correlation, not an independent measured pressure or PR coexistence solution.",
+  "accuracyAcceptance": "NOT_CLASSIFIED_NO_THRESHOLD_SPECIFIED",
+  "experimentalAccuracyEstablished": false,
+  "sourceSummarySha256": "a04dc88f34597c7f74433d15ca6331c9bbd89e450d01604863a0ca3e99cb900d",
+  "sources": [
+    {
+      "id": "methanol-calorimetry",
+      "kind": "experimental-compilation",
+      "doi": "10.1016/S0021-9614(73)80107-7",
+      "citation": "Counsell and Lee, J. Chem. Thermodynamics 5 (1973), 583-589",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?Name=methanol&cTC=on&cTG=on&cTP=on",
+      "locator": "Enthalpy of vaporization: Counsell and Lee, 1973 rows",
+      "method": "Calorimetric method (NIST method C)",
+      "uncertainty": "Reported +/- 0.1 kJ/mol; coverage factor not stated on WebBook. Original paper not retrieved.",
+      "allowedUse": "Compare saturated vapor-minus-liquid molar enthalpy. NIST-transcribed measurements, not independently checked original tables."
+    },
+    {
+      "id": "ethanol-calorimetry",
+      "kind": "experimental-compilation",
+      "doi": "10.1016/0021-9614(70)90007-8",
+      "citation": "Counsell, Fenwick and Lees, J. Chem. Thermodynamics 2 (1970), 367-372",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?Name=ethanol&cTC=on&cTG=on&cTP=on",
+      "locator": "Enthalpy of vaporization: Counsell, Fenwick, et al., 1970 rows",
+      "method": "Calorimetric method (NIST method C)",
+      "uncertainty": "Reported +/- 0.1 kJ/mol; coverage factor not stated on WebBook. Original paper not retrieved.",
+      "allowedUse": "Compare saturated vapor-minus-liquid molar enthalpy. Do not use Antoine-derived enthalpy records as experimental evidence."
+    },
+    {
+      "id": "iapws-if97",
+      "kind": "reference-formulation",
+      "url": "https://iapws.org/public/documents/UWTF-/IF97-Rev.pdf",
+      "locator": "Tables 5, 15 and 35; enthalpy convention section 5.1",
+      "method": "IAPWS-IF97 calculated verification values",
+      "uncertainty": "Printed precision is not experimental uncertainty.",
+      "allowedUse": "Reference-formulation comparison, never experimental validation."
+    }
+  ],
+  "comparisons": [
+    {
+      "datasetId": "methanol-latent-heat",
+      "sourceId": "methanol-calorimetry",
+      "sourceKind": "experimental-compilation",
+      "property": "enthalpyOfVaporization",
+      "unit": "kJ/mol",
+      "conditions": {
+        "compound": "Methanol",
+        "temperatureK": 306,
+        "pressurePa": 25055.439628777898,
+        "phase": "saturated-liquid-and-vapor",
+        "method": "DWSIM PR phase enthalpies at native pure-compound vapor-pressure correlation"
+      },
+      "reference": 37,
+      "nativePrediction": 40.04722856460891,
+      "signedError": 3.0472285646089077,
+      "absoluteError": 3.0472285646089077,
+      "relativeErrorPercent": 8.23575287732137,
+      "reportedUncertainty": 0.1,
+      "errorOverReportedUncertainty": 30.472285646089077,
+      "accuracyAcceptance": "NOT_CLASSIFIED_NO_THRESHOLD_SPECIFIED"
+    },
+    {
+      "datasetId": "methanol-latent-heat",
+      "sourceId": "methanol-calorimetry",
+      "sourceKind": "experimental-compilation",
+      "property": "enthalpyOfVaporization",
+      "unit": "kJ/mol",
+      "conditions": {
+        "compound": "Methanol",
+        "temperatureK": 321,
+        "pressurePa": 50414.14824719475,
+        "phase": "saturated-liquid-and-vapor",
+        "method": "DWSIM PR phase enthalpies at native pure-compound vapor-pressure correlation"
+      },
+      "reference": 36.2,
+      "nativePrediction": 38.971427219512094,
+      "signedError": 2.7714272195120913,
+      "absoluteError": 2.7714272195120913,
+      "relativeErrorPercent": 7.655876296994727,
+      "reportedUncertainty": 0.1,
+      "errorOverReportedUncertainty": 27.714272195120913,
+      "accuracyAcceptance": "NOT_CLASSIFIED_NO_THRESHOLD_SPECIFIED"
+    },
+    {
+      "datasetId": "methanol-latent-heat",
+      "sourceId": "methanol-calorimetry",
+      "sourceKind": "experimental-compilation",
+      "property": "enthalpyOfVaporization",
+      "unit": "kJ/mol",
+      "conditions": {
+        "compound": "Methanol",
+        "temperatureK": 338,
+        "pressurePa": 102309.46374504667,
+        "phase": "saturated-liquid-and-vapor",
+        "method": "DWSIM PR phase enthalpies at native pure-compound vapor-pressure correlation"
+      },
+      "reference": 35.2,
+      "nativePrediction": 37.70300874756304,
+      "signedError": 2.5030087475630367,
+      "absoluteError": 2.5030087475630367,
+      "relativeErrorPercent": 7.110820305576808,
+      "reportedUncertainty": 0.1,
+      "errorOverReportedUncertainty": 25.030087475630367,
+      "accuracyAcceptance": "NOT_CLASSIFIED_NO_THRESHOLD_SPECIFIED"
+    },
+    {
+      "datasetId": "ethanol-latent-heat",
+      "sourceId": "ethanol-calorimetry",
+      "sourceKind": "experimental-compilation",
+      "property": "enthalpyOfVaporization",
+      "unit": "kJ/mol",
+      "conditions": {
+        "compound": "Ethanol",
+        "temperatureK": 320,
+        "pressurePa": 25211.51009171359,
+        "phase": "saturated-liquid-and-vapor",
+        "method": "DWSIM PR phase enthalpies at native pure-compound vapor-pressure correlation"
+      },
+      "reference": 41,
+      "nativePrediction": 41.84624276422392,
+      "signedError": 0.8462427642239234,
+      "absoluteError": 0.8462427642239234,
+      "relativeErrorPercent": 2.0640067420095694,
+      "reportedUncertainty": 0.1,
+      "errorOverReportedUncertainty": 8.462427642239234,
+      "accuracyAcceptance": "NOT_CLASSIFIED_NO_THRESHOLD_SPECIFIED"
+    },
+    {
+      "datasetId": "ethanol-latent-heat",
+      "sourceId": "ethanol-calorimetry",
+      "sourceKind": "experimental-compilation",
+      "property": "enthalpyOfVaporization",
+      "unit": "kJ/mol",
+      "conditions": {
+        "compound": "Ethanol",
+        "temperatureK": 335,
+        "pressurePa": 50520.34387878609,
+        "phase": "saturated-liquid-and-vapor",
+        "method": "DWSIM PR phase enthalpies at native pure-compound vapor-pressure correlation"
+      },
+      "reference": 40,
+      "nativePrediction": 40.62975979422297,
+      "signedError": 0.62975979422297,
+      "absoluteError": 0.62975979422297,
+      "relativeErrorPercent": 1.574399485557425,
+      "reportedUncertainty": 0.1,
+      "errorOverReportedUncertainty": 6.2975979422297,
+      "accuracyAcceptance": "NOT_CLASSIFIED_NO_THRESHOLD_SPECIFIED"
+    },
+    {
+      "datasetId": "ethanol-latent-heat",
+      "sourceId": "ethanol-calorimetry",
+      "sourceKind": "experimental-compilation",
+      "property": "enthalpyOfVaporization",
+      "unit": "kJ/mol",
+      "conditions": {
+        "compound": "Ethanol",
+        "temperatureK": 351,
+        "pressurePa": 98177.05042980402,
+        "phase": "saturated-liquid-and-vapor",
+        "method": "DWSIM PR phase enthalpies at native pure-compound vapor-pressure correlation"
+      },
+      "reference": 38.7,
+      "nativePrediction": 39.27403198928326,
+      "signedError": 0.5740319892832559,
+      "absoluteError": 0.5740319892832559,
+      "relativeErrorPercent": 1.483286794013581,
+      "reportedUncertainty": 0.1,
+      "errorOverReportedUncertainty": 5.740319892832559,
+      "accuracyAcceptance": "NOT_CLASSIFIED_NO_THRESHOLD_SPECIFIED"
+    },
+    {
+      "datasetId": "water-if97-state-points",
+      "sourceId": "iapws-if97",
+      "sourceKind": "reference-formulation",
+      "property": "density",
+      "unit": "kg/m3",
+      "conditions": {
+        "compound": "Water",
+        "temperatureK": 300,
+        "pressurePa": 3000000,
+        "phase": "liquid",
+        "method": "DWSIM SteamTables / IAPWS-IF97"
+      },
+      "reference": 997.8529397865201,
+      "nativePrediction": 997.852940098482,
+      "signedError": 3.119619123026496e-7,
+      "absoluteError": 3.119619123026496e-7,
+      "relativeErrorPercent": 3.1263315451011293e-8,
+      "reportedUncertainty": null,
+      "errorOverReportedUncertainty": null,
+      "accuracyAcceptance": "NOT_CLASSIFIED_NO_THRESHOLD_SPECIFIED"
+    },
+    {
+      "datasetId": "water-if97-state-points",
+      "sourceId": "iapws-if97",
+      "sourceKind": "reference-formulation",
+      "property": "density",
+      "unit": "kg/m3",
+      "conditions": {
+        "compound": "Water",
+        "temperatureK": 500,
+        "pressurePa": 3000000,
+        "phase": "liquid",
+        "method": "DWSIM SteamTables / IAPWS-IF97"
+      },
+      "reference": 831.6575433834157,
+      "nativePrediction": 831.657541046773,
+      "signedError": -0.0000023366427512883092,
+      "absoluteError": 0.0000023366427512883092,
+      "relativeErrorPercent": -2.8096213037185863e-7,
+      "reportedUncertainty": null,
+      "errorOverReportedUncertainty": null,
+      "accuracyAcceptance": "NOT_CLASSIFIED_NO_THRESHOLD_SPECIFIED"
+    },
+    {
+      "datasetId": "water-if97-state-points",
+      "sourceId": "iapws-if97",
+      "sourceKind": "reference-formulation",
+      "property": "density",
+      "unit": "kg/m3",
+      "conditions": {
+        "compound": "Water",
+        "temperatureK": 300,
+        "pressurePa": 3500,
+        "phase": "vapor",
+        "method": "DWSIM SteamTables / IAPWS-IF97"
+      },
+      "reference": 0.02532197742583189,
+      "nativePrediction": 0.02532197740161817,
+      "signedError": -2.4213717836341075e-11,
+      "absoluteError": 2.4213717836341075e-11,
+      "relativeErrorPercent": -9.56233292098261e-8,
+      "reportedUncertainty": null,
+      "errorOverReportedUncertainty": null,
+      "accuracyAcceptance": "NOT_CLASSIFIED_NO_THRESHOLD_SPECIFIED"
+    },
+    {
+      "datasetId": "water-if97-state-points",
+      "sourceId": "iapws-if97",
+      "sourceKind": "reference-formulation",
+      "property": "density",
+      "unit": "kg/m3",
+      "conditions": {
+        "compound": "Water",
+        "temperatureK": 700,
+        "pressurePa": 3500,
+        "phase": "vapor",
+        "method": "DWSIM SteamTables / IAPWS-IF97"
+      },
+      "reference": 0.010834049577767945,
+      "nativePrediction": 0.010834049575723283,
+      "signedError": -2.0446613152591553e-12,
+      "absoluteError": 2.0446613152591553e-12,
+      "relativeErrorPercent": -1.8872549000097903e-8,
+      "reportedUncertainty": null,
+      "errorOverReportedUncertainty": null,
+      "accuracyAcceptance": "NOT_CLASSIFIED_NO_THRESHOLD_SPECIFIED"
+    },
+    {
+      "datasetId": "water-if97-saturation-pressure",
+      "sourceId": "iapws-if97",
+      "sourceKind": "reference-formulation",
+      "property": "saturationPressure",
+      "unit": "Pa",
+      "conditions": {
+        "compound": "Water",
+        "temperatureK": 300,
+        "phase": "vapor-liquid-coexistence",
+        "method": "DWSIM SteamTables / IAPWS-IF97"
+      },
+      "reference": 3536.58941,
+      "nativePrediction": 3536.589413013011,
+      "signedError": 0.0000030130108825687785,
+      "absoluteError": 0.0000030130108825687785,
+      "relativeErrorPercent": 8.519538270541783e-8,
+      "reportedUncertainty": null,
+      "errorOverReportedUncertainty": null,
+      "accuracyAcceptance": "NOT_CLASSIFIED_NO_THRESHOLD_SPECIFIED"
+    },
+    {
+      "datasetId": "water-if97-saturation-pressure",
+      "sourceId": "iapws-if97",
+      "sourceKind": "reference-formulation",
+      "property": "saturationPressure",
+      "unit": "Pa",
+      "conditions": {
+        "compound": "Water",
+        "temperatureK": 500,
+        "phase": "vapor-liquid-coexistence",
+        "method": "DWSIM SteamTables / IAPWS-IF97"
+      },
+      "reference": 2638897.76,
+      "nativePrediction": 2638897.7562732217,
+      "signedError": -0.0037267780862748623,
+      "absoluteError": 0.0037267780862748623,
+      "relativeErrorPercent": -1.4122480009512996e-7,
+      "reportedUncertainty": null,
+      "errorOverReportedUncertainty": null,
+      "accuracyAcceptance": "NOT_CLASSIFIED_NO_THRESHOLD_SPECIFIED"
+    },
+    {
+      "datasetId": "water-if97-saturation-pressure",
+      "sourceId": "iapws-if97",
+      "sourceKind": "reference-formulation",
+      "property": "saturationPressure",
+      "unit": "Pa",
+      "conditions": {
+        "compound": "Water",
+        "temperatureK": 600,
+        "phase": "vapor-liquid-coexistence",
+        "method": "DWSIM SteamTables / IAPWS-IF97"
+      },
+      "reference": 12344314.6,
+      "nativePrediction": 12344314.578376647,
+      "signedError": -0.02162335254251957,
+      "absoluteError": 0.02162335254251957,
+      "relativeErrorPercent": -1.75168514763222e-7,
+      "reportedUncertainty": null,
+      "errorOverReportedUncertainty": null,
+      "accuracyAcceptance": "NOT_CLASSIFIED_NO_THRESHOLD_SPECIFIED"
+    },
+    {
+      "datasetId": "water-if97-state-points",
+      "sourceId": "iapws-if97",
+      "sourceKind": "reference-formulation",
+      "property": "isobaricEnthalpyDifference",
+      "unit": "kJ/kg",
+      "conditions": {
+        "compound": "Water",
+        "phase": "liquid",
+        "fromTemperatureK": 300,
+        "toTemperatureK": 500,
+        "pressurePa": 3000000
+      },
+      "reference": 860.210966,
+      "nativePrediction": 860.2109660757868,
+      "signedError": 7.578682925668545e-8,
+      "absoluteError": 7.578682925668545e-8,
+      "relativeErrorPercent": 8.81026076766911e-9,
+      "reportedUncertainty": null,
+      "errorOverReportedUncertainty": null,
+      "accuracyAcceptance": "NOT_CLASSIFIED_NO_THRESHOLD_SPECIFIED"
+    },
+    {
+      "datasetId": "water-if97-state-points",
+      "sourceId": "iapws-if97",
+      "sourceKind": "reference-formulation",
+      "property": "isobaricEnthalpyDifference",
+      "unit": "kJ/kg",
+      "conditions": {
+        "compound": "Water",
+        "phase": "vapor",
+        "fromTemperatureK": 300,
+        "toTemperatureK": 700,
+        "pressurePa": 3500
+      },
+      "reference": 785.7723000000001,
+      "nativePrediction": 785.7723028912042,
+      "signedError": 0.0000028912040761497337,
+      "absoluteError": 0.0000028912040761497337,
+      "relativeErrorPercent": 3.679442602074078e-7,
+      "reportedUncertainty": null,
+      "errorOverReportedUncertainty": null,
+      "accuracyAcceptance": "NOT_CLASSIFIED_NO_THRESHOLD_SPECIFIED"
+    }
+  ],
+  "mixtureReferenceGroups": [
+    {
+      "sourceId": "je300613v",
+      "compounds": [
+        "Methanol",
+        "Water"
+      ],
+      "property": "bubbleTemperature",
+      "unit": "K",
+      "points": 32,
+      "meanAbsoluteError": 0.40931196852332086,
+      "maximumAbsoluteError": 1.061360058204059,
+      "temperatureRangeK": [
+        313.55,
+        361.51
+      ],
+      "pressureRangePa": [
+        37500,
+        66520
+      ],
+      "conditionIssueCount": 16
+    },
+    {
+      "sourceId": "je300613v",
+      "compounds": [
+        "Methanol",
+        "Water"
+      ],
+      "property": "vaporMethanolMoleFraction",
+      "unit": "mol/mol",
+      "points": 32,
+      "meanAbsoluteError": 0.007000721608356361,
+      "maximumAbsoluteError": 0.01634595677880013,
+      "temperatureRangeK": [
+        313.55,
+        361.51
+      ],
+      "pressureRangePa": [
+        37500,
+        66520
+      ],
+      "conditionIssueCount": 16
+    },
+    {
+      "sourceId": "je700300y",
+      "compounds": [
+        "Methanol",
+        "Water"
+      ],
+      "property": "liquidDensity",
+      "unit": "kg/m3",
+      "points": 84,
+      "meanAbsoluteError": 20.04091550223081,
+      "maximumAbsoluteError": 31.638141271769314,
+      "temperatureRangeK": [
+        283.15,
+        313.15
+      ],
+      "pressureRangePa": [
+        101000,
+        101000
+      ],
+      "conditionIssueCount": 84
+    },
+    {
+      "sourceId": "je700300y",
+      "compounds": [
+        "Methanol"
+      ],
+      "property": "liquidDensity",
+      "unit": "kg/m3",
+      "points": 7,
+      "meanAbsoluteError": 2.149499479720443,
+      "maximumAbsoluteError": 2.372112491537905,
+      "temperatureRangeK": [
+        283.15,
+        313.15
+      ],
+      "pressureRangePa": [
+        101325,
+        101325
+      ],
+      "conditionIssueCount": 7
+    },
+    {
+      "sourceId": "je700300y",
+      "compounds": [
+        "Ethanol"
+      ],
+      "property": "liquidDensity",
+      "unit": "kg/m3",
+      "points": 7,
+      "meanAbsoluteError": 1.6838386435332982,
+      "maximumAbsoluteError": 2.4473565743070367,
+      "temperatureRangeK": [
+        283.15,
+        313.15
+      ],
+      "pressureRangePa": [
+        101325,
+        101325
+      ],
+      "conditionIssueCount": 7
+    },
+    {
+      "sourceId": "je700300y",
+      "compounds": [
+        "Ethanol",
+        "Water"
+      ],
+      "property": "liquidDensity",
+      "unit": "kg/m3",
+      "points": 84,
+      "meanAbsoluteError": 18.876549993697328,
+      "maximumAbsoluteError": 33.20792302664404,
+      "temperatureRangeK": [
+        283.15,
+        313.15
+      ],
+      "pressureRangePa": [
+        101000,
+        101000
+      ],
+      "conditionIssueCount": 84
+    },
+    {
+      "sourceId": "je700300y",
+      "compounds": [
+        "Ethanol",
+        "Methanol"
+      ],
+      "property": "liquidDensity",
+      "unit": "kg/m3",
+      "points": 63,
+      "meanAbsoluteError": 2.0041453226286423,
+      "maximumAbsoluteError": 2.4284039088355485,
+      "temperatureRangeK": [
+        283.15,
+        313.15
+      ],
+      "pressureRangePa": [
+        101000,
+        101000
+      ],
+      "conditionIssueCount": 63
+    },
+    {
+      "sourceId": "je700300y",
+      "compounds": [
+        "Ethanol",
+        "Methanol",
+        "Water"
+      ],
+      "property": "liquidDensity",
+      "unit": "kg/m3",
+      "points": 252,
+      "meanAbsoluteError": 16.714685127548908,
+      "maximumAbsoluteError": 33.41657872516305,
+      "temperatureRangeK": [
+        283.15,
+        313.15
+      ],
+      "pressureRangePa": [
+        101000,
+        101000
+      ],
+      "conditionIssueCount": 252
+    }
+  ],
+  "mixtureReferenceSources": [
+    {
+      "id": "je300613v",
+      "url": "https://trc.nist.gov/ThermoML/10.1021/je300613v.json",
+      "sha256": "fb2567a34fda2f63c820b069c7074920c478fdccd4965e376f762fbc440bc2c7"
+    },
+    {
+      "id": "je700300y",
+      "url": "https://trc.nist.gov/ThermoML/10.1021/je700300y.json",
+      "sha256": "0d271f025bb0362a491ab8b0e4e0ff0f3d4f0dba43b7c457e37386cec5922945"
+    }
+  ]
+}

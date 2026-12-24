@@ -1,0 +1,4890 @@
+{
+  "schemaVersion": 1,
+  "kind": "verified-native-resource-provenance-index",
+  "auditSha256": "cf2fb3aefc4effda06f70fb2801b5dcd87c9ff46ce20e29e7c8d1d255fbeecfd",
+  "resources": [
+    {
+      "name": "DWSIM.Thermodynamics.nrtl.dat",
+      "bytes": 23751,
+      "sha256": "8d2973322dfb68436fb9a2f01506303779ddfef6901b8c1cc28ec8137e8e753b",
+      "file": "resources/nrtl.dat"
+    },
+    {
+      "name": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+      "bytes": 7122,
+      "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+      "file": "resources/biod_intparm_nrtl.dat"
+    },
+    {
+      "name": "DWSIM.Thermodynamics.nrtl.ipd",
+      "bytes": 29980,
+      "sha256": "372f12c83662fb5bbf2ed47be564c6117aafcc9e9b37dd2c5aa19af71f6b8268",
+      "file": "resources/nrtl.ipd"
+    },
+    {
+      "name": "DWSIM.Thermodynamics.csid.dat",
+      "bytes": 4564,
+      "sha256": "3f41901b4e06671f0c721444c8f4497f988ad01fa279ccf2dcef876d4adc734d",
+      "file": "resources/csid.dat"
+    },
+    {
+      "name": "DWSIM.Thermodynamics.CAS_IDs.txt",
+      "bytes": 10848,
+      "sha256": "bd19a0b50073222ffde90614bddeff79084495bbe8da42257c330becee417f40",
+      "file": "resources/CAS_IDs.txt"
+    },
+    {
+      "name": "DWSIM.Thermodynamics.ChemSep_IDs.txt",
+      "bytes": 8828,
+      "sha256": "7265ad9984509ccbc5d14b368f3798a23ce63c60ad105666e40cd77f5cca8926",
+      "file": "resources/ChemSep_IDs.txt"
+    }
+  ],
+  "records": {
+    "70": {
+      "nativeRecordId": 70,
+      "nativeDirection": [
+        "1,3-butadiene",
+        "Methanol"
+      ],
+      "nativeParameter": {
+        "ID1": "1,3-butadiene",
+        "ID2": "Methanol",
+        "A12": 1353.0599,
+        "A21": 610.8292,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.467,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.nrtl.ipd",
+          "line": 40
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.nrtl.ipd, line 40, SHA-256 372f12c83662fb5bbf2ed47be564c6117aafcc9e9b37dd2c5aa19af71f6b8268; raw comment: \"1,3-Butadiene/Methanol p103 1/2c\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.nrtl.ipd",
+            "line": 40,
+            "sha256": "372f12c83662fb5bbf2ed47be564c6117aafcc9e9b37dd2c5aa19af71f6b8268",
+            "rawLine": "106-99-0       67-56-1  1353.0599  610.8292  .4670  1,3-Butadiene/Methanol p103 1/2c",
+            "rawComment": "1,3-Butadiene/Methanol p103 1/2c",
+            "exactRawComment": "1,3-Butadiene/Methanol p103 1/2c",
+            "nativeParameter": {
+              "ID1": "1,3-butadiene",
+              "ID2": "Methanol",
+              "A12": 1353.0599,
+              "A21": 610.8292,
+              "alpha12": 0.467,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "source": ""
+            },
+            "casDirection": [
+              "106-99-0",
+              "67-56-1"
+            ],
+            "nativeDirection": [
+              "1,3-butadiene",
+              "Methanol"
+            ],
+            "resourceHeader": [
+              "",
+              " ---------------------------------------------",
+              "             ===  ChemSep ===",
+              " Copyright 2008 Harry Kooijman and Ross Taylor",
+              "      Interaction Parameters Data (IPD)",
+              " ---------------------------------------------",
+              "             DECHEMA NRTL at P=1atm.",
+              " ---------------------------------------------",
+              " Data: ID1  ID2  A12  A21  alpha12  comments",
+              " ---------------------------------------------",
+              "",
+              "[IPD]",
+              "Comment=DECHEMA NRTL data @ 1atm.",
+              "Units=cal/mol",
+              "#",
+              "# ID/CASN       ID/CASN    A12         A21   alpha12      Name/Name Comments"
+            ],
+            "encoding": "IPD A12/A21/alpha; native reader drops comment and initializes B/C to zero"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "478": {
+      "nativeRecordId": 478,
+      "nativeDirection": [
+        "Ethyl Linoleate (EtLi)",
+        "Ethyl Oleate (EtO)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Linoleate (EtLi)",
+        "ID2": "Ethyl Oleate (EtO)",
+        "A12": -10.5643224716187,
+        "A21": 13.9837226867676,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 15
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 15, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 15,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Linoleate (EtLi);Ethyl Oleate (EtO);-10.5643224716187;13.9837226867676;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Linoleate (EtLi)",
+              "ID2": "Ethyl Oleate (EtO)",
+              "A12": -10.5643224716187,
+              "A21": 13.9837226867676,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Linoleate (EtLi)",
+              "Ethyl Oleate (EtO)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "479": {
+      "nativeRecordId": 479,
+      "nativeDirection": [
+        "Ethyl Linoleate (EtLi)",
+        "Ethyl Palmitate (EtP)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Linoleate (EtLi)",
+        "ID2": "Ethyl Palmitate (EtP)",
+        "A12": -27.221830368042,
+        "A21": 35.9095649719238,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 16
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 16, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 16,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Linoleate (EtLi);Ethyl Palmitate (EtP);-27.2218303680420;35.9095649719238;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Linoleate (EtLi)",
+              "ID2": "Ethyl Palmitate (EtP)",
+              "A12": -27.221830368042,
+              "A21": 35.9095649719238,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Linoleate (EtLi)",
+              "Ethyl Palmitate (EtP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "480": {
+      "nativeRecordId": 480,
+      "nativeDirection": [
+        "Ethyl Linoleate (EtLi)",
+        "Ethyl Stearate (EtS)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Linoleate (EtLi)",
+        "ID2": "Ethyl Stearate (EtS)",
+        "A12": 8.55880546569824,
+        "A21": 4.19358015060425,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 17
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 17, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 17,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Linoleate (EtLi);Ethyl Stearate (EtS);8.55880546569824;4.19358015060425;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Linoleate (EtLi)",
+              "ID2": "Ethyl Stearate (EtS)",
+              "A12": 8.55880546569824,
+              "A21": 4.19358015060425,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Linoleate (EtLi)",
+              "Ethyl Stearate (EtS)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "481": {
+      "nativeRecordId": 481,
+      "nativeDirection": [
+        "Ethyl Linoleate (EtLi)",
+        "Glycerol"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Linoleate (EtLi)",
+        "ID2": "Glycerol",
+        "A12": 3017.58178710938,
+        "A21": 2285.28857421875,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 18
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 18, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 18,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Linoleate (EtLi);Glycerol;3017.58178710938;2285.28857421875;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Linoleate (EtLi)",
+              "ID2": "Glycerol",
+              "A12": 3017.58178710938,
+              "A21": 2285.28857421875,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Linoleate (EtLi)",
+              "Glycerol"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "482": {
+      "nativeRecordId": 482,
+      "nativeDirection": [
+        "Ethyl Linoleate (EtLi)",
+        "Palmitate-Linoleate-Palmitate (PLiP)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Linoleate (EtLi)",
+        "ID2": "Palmitate-Linoleate-Palmitate (PLiP)",
+        "A12": -327.303283691406,
+        "A21": 278.915435791016,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 20
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 20, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 20,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Linoleate (EtLi);Palmitate-Linoleate-Palmitate (PLiP);-327.303283691406;278.915435791016;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Linoleate (EtLi)",
+              "ID2": "Palmitate-Linoleate-Palmitate (PLiP)",
+              "A12": -327.303283691406,
+              "A21": 278.915435791016,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Linoleate (EtLi)",
+              "Palmitate-Linoleate-Palmitate (PLiP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "483": {
+      "nativeRecordId": 483,
+      "nativeDirection": [
+        "Ethyl Linoleate (EtLi)",
+        "Palmitate-Oleate-Linoleate (POLi)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Linoleate (EtLi)",
+        "ID2": "Palmitate-Oleate-Linoleate (POLi)",
+        "A12": -356.216827392578,
+        "A21": 318.106689453125,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 21
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 21, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 21,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Linoleate (EtLi);Palmitate-Oleate-Linoleate (POLi);-356.216827392578;318.106689453125;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Linoleate (EtLi)",
+              "ID2": "Palmitate-Oleate-Linoleate (POLi)",
+              "A12": -356.216827392578,
+              "A21": 318.106689453125,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Linoleate (EtLi)",
+              "Palmitate-Oleate-Linoleate (POLi)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "484": {
+      "nativeRecordId": 484,
+      "nativeDirection": [
+        "Ethyl Linoleate (EtLi)",
+        "Palmitate-Oleate-Oleate (POO)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Linoleate (EtLi)",
+        "ID2": "Palmitate-Oleate-Oleate (POO)",
+        "A12": -355.911010742188,
+        "A21": 318.161712646484,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 22
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 22, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 22,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Linoleate (EtLi);Palmitate-Oleate-Oleate (POO);-355.911010742188;318.161712646484;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Linoleate (EtLi)",
+              "ID2": "Palmitate-Oleate-Oleate (POO)",
+              "A12": -355.911010742188,
+              "A21": 318.161712646484,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Linoleate (EtLi)",
+              "Palmitate-Oleate-Oleate (POO)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "485": {
+      "nativeRecordId": 485,
+      "nativeDirection": [
+        "Ethyl Linoleate (EtLi)",
+        "Palmitate-Oleate-Palmitate (POP)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Linoleate (EtLi)",
+        "ID2": "Palmitate-Oleate-Palmitate (POP)",
+        "A12": -324.008148193359,
+        "A21": 274.716979980469,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 23
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 23, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 23,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Linoleate (EtLi);Palmitate-Oleate-Palmitate (POP);-324.008148193359;274.716979980469;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Linoleate (EtLi)",
+              "ID2": "Palmitate-Oleate-Palmitate (POP)",
+              "A12": -324.008148193359,
+              "A21": 274.716979980469,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Linoleate (EtLi)",
+              "Palmitate-Oleate-Palmitate (POP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "486": {
+      "nativeRecordId": 486,
+      "nativeDirection": [
+        "Ethyl Linoleate (EtLi)",
+        "Palmitate-Oleate-Stearate (POS)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Linoleate (EtLi)",
+        "ID2": "Palmitate-Oleate-Stearate (POS)",
+        "A12": -345.453247070313,
+        "A21": 301.647827148438,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 24
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 24, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 24,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Linoleate (EtLi);Palmitate-Oleate-Stearate (POS);-345.453247070313;301.647827148438;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Linoleate (EtLi)",
+              "ID2": "Palmitate-Oleate-Stearate (POS)",
+              "A12": -345.453247070313,
+              "A21": 301.647827148438,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Linoleate (EtLi)",
+              "Palmitate-Oleate-Stearate (POS)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "487": {
+      "nativeRecordId": 487,
+      "nativeDirection": [
+        "Ethyl Linoleate (EtLi)",
+        "TriOlein (OOO)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Linoleate (EtLi)",
+        "ID2": "TriOlein (OOO)",
+        "A12": -354.831268310547,
+        "A21": 302.68603515625,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 19
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 19, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 19,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Linoleate (EtLi);TriOlein (OOO);-354.831268310547;302.686035156250;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Linoleate (EtLi)",
+              "ID2": "TriOlein (OOO)",
+              "A12": -354.831268310547,
+              "A21": 302.68603515625,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Linoleate (EtLi)",
+              "TriOlein (OOO)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "488": {
+      "nativeRecordId": 488,
+      "nativeDirection": [
+        "Ethyl Linoleate (EtLi)",
+        "TriPalmitin (PPP)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Linoleate (EtLi)",
+        "ID2": "TriPalmitin (PPP)",
+        "A12": -328.794067382813,
+        "A21": 298.503662109375,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 25
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 25, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 25,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Linoleate (EtLi);TriPalmitin (PPP);-328.794067382813;298.503662109375;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Linoleate (EtLi)",
+              "ID2": "TriPalmitin (PPP)",
+              "A12": -328.794067382813,
+              "A21": 298.503662109375,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Linoleate (EtLi)",
+              "TriPalmitin (PPP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "489": {
+      "nativeRecordId": 489,
+      "nativeDirection": [
+        "Ethyl Linoleate (EtLi)",
+        "Water"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Linoleate (EtLi)",
+        "ID2": "Water",
+        "A12": 4734.48046875,
+        "A21": 996.294372558594,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 26
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 26, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 26,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Linoleate (EtLi);Water;4734.48046875000;996.294372558594;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Linoleate (EtLi)",
+              "ID2": "Water",
+              "A12": 4734.48046875,
+              "A21": 996.294372558594,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Linoleate (EtLi)",
+              "Water"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "490": {
+      "nativeRecordId": 490,
+      "nativeDirection": [
+        "Ethyl Oleate (EtO)",
+        "Ethyl Palmitate (EtP)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Oleate (EtO)",
+        "ID2": "Ethyl Palmitate (EtP)",
+        "A12": -26.3278465270996,
+        "A21": 27.8651828765869,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 27
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 27, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 27,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Oleate (EtO);Ethyl Palmitate (EtP);-26.3278465270996;27.8651828765869;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Oleate (EtO)",
+              "ID2": "Ethyl Palmitate (EtP)",
+              "A12": -26.3278465270996,
+              "A21": 27.8651828765869,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Oleate (EtO)",
+              "Ethyl Palmitate (EtP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "491": {
+      "nativeRecordId": 491,
+      "nativeDirection": [
+        "Ethyl Oleate (EtO)",
+        "Ethyl Stearate (EtS)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Oleate (EtO)",
+        "ID2": "Ethyl Stearate (EtS)",
+        "A12": 14.9298334121704,
+        "A21": -10.872615814209,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 28
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 28, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 28,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Oleate (EtO);Ethyl Stearate (EtS);14.9298334121704;-10.8726158142090;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Oleate (EtO)",
+              "ID2": "Ethyl Stearate (EtS)",
+              "A12": 14.9298334121704,
+              "A21": -10.872615814209,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Oleate (EtO)",
+              "Ethyl Stearate (EtS)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "492": {
+      "nativeRecordId": 492,
+      "nativeDirection": [
+        "Ethyl Oleate (EtO)",
+        "Glycerol"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Oleate (EtO)",
+        "ID2": "Glycerol",
+        "A12": 2941.12158203125,
+        "A21": 2351.57934570313,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 29
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 29, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 29,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Oleate (EtO);Glycerol;2941.12158203125;2351.57934570313;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Oleate (EtO)",
+              "ID2": "Glycerol",
+              "A12": 2941.12158203125,
+              "A21": 2351.57934570313,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Oleate (EtO)",
+              "Glycerol"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "493": {
+      "nativeRecordId": 493,
+      "nativeDirection": [
+        "Ethyl Oleate (EtO)",
+        "Palmitate-Linoleate-Palmitate (PLiP)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Oleate (EtO)",
+        "ID2": "Palmitate-Linoleate-Palmitate (PLiP)",
+        "A12": -336.951843261719,
+        "A21": 300.043182373047,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 31
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 31, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 31,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Oleate (EtO);Palmitate-Linoleate-Palmitate (PLiP);-336.951843261719;300.043182373047;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Oleate (EtO)",
+              "ID2": "Palmitate-Linoleate-Palmitate (PLiP)",
+              "A12": -336.951843261719,
+              "A21": 300.043182373047,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Oleate (EtO)",
+              "Palmitate-Linoleate-Palmitate (PLiP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "494": {
+      "nativeRecordId": 494,
+      "nativeDirection": [
+        "Ethyl Oleate (EtO)",
+        "Palmitate-Oleate-Linoleate (POLi)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Oleate (EtO)",
+        "ID2": "Palmitate-Oleate-Linoleate (POLi)",
+        "A12": -335.939880371094,
+        "A21": 290.940063476563,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 32
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 32, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 32,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Oleate (EtO);Palmitate-Oleate-Linoleate (POLi);-335.939880371094;290.940063476563;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Oleate (EtO)",
+              "ID2": "Palmitate-Oleate-Linoleate (POLi)",
+              "A12": -335.939880371094,
+              "A21": 290.940063476563,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Oleate (EtO)",
+              "Palmitate-Oleate-Linoleate (POLi)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "495": {
+      "nativeRecordId": 495,
+      "nativeDirection": [
+        "Ethyl Oleate (EtO)",
+        "Palmitate-Oleate-Oleate (POO)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Oleate (EtO)",
+        "ID2": "Palmitate-Oleate-Oleate (POO)",
+        "A12": -345.013244628906,
+        "A21": 301.283447265625,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 33
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 33, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 33,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Oleate (EtO);Palmitate-Oleate-Oleate (POO);-345.013244628906;301.283447265625;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Oleate (EtO)",
+              "ID2": "Palmitate-Oleate-Oleate (POO)",
+              "A12": -345.013244628906,
+              "A21": 301.283447265625,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Oleate (EtO)",
+              "Palmitate-Oleate-Oleate (POO)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "496": {
+      "nativeRecordId": 496,
+      "nativeDirection": [
+        "Ethyl Oleate (EtO)",
+        "Palmitate-Oleate-Palmitate (POP)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Oleate (EtO)",
+        "ID2": "Palmitate-Oleate-Palmitate (POP)",
+        "A12": -328.741119384766,
+        "A21": 282.882232666016,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 34
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 34, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 34,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Oleate (EtO);Palmitate-Oleate-Palmitate (POP);-328.741119384766;282.882232666016;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Oleate (EtO)",
+              "ID2": "Palmitate-Oleate-Palmitate (POP)",
+              "A12": -328.741119384766,
+              "A21": 282.882232666016,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Oleate (EtO)",
+              "Palmitate-Oleate-Palmitate (POP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "497": {
+      "nativeRecordId": 497,
+      "nativeDirection": [
+        "Ethyl Oleate (EtO)",
+        "Palmitate-Oleate-Stearate (POS)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Oleate (EtO)",
+        "ID2": "Palmitate-Oleate-Stearate (POS)",
+        "A12": -356.220977783203,
+        "A21": 318.990020751953,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 35
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 35, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 35,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Oleate (EtO);Palmitate-Oleate-Stearate (POS);-356.220977783203;318.990020751953;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Oleate (EtO)",
+              "ID2": "Palmitate-Oleate-Stearate (POS)",
+              "A12": -356.220977783203,
+              "A21": 318.990020751953,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Oleate (EtO)",
+              "Palmitate-Oleate-Stearate (POS)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "498": {
+      "nativeRecordId": 498,
+      "nativeDirection": [
+        "Ethyl Oleate (EtO)",
+        "TriOlein (OOO)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Oleate (EtO)",
+        "ID2": "TriOlein (OOO)",
+        "A12": -358.365661621094,
+        "A21": 315.716552734375,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 30
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 30, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 30,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Oleate (EtO);TriOlein (OOO);-358.365661621094;315.716552734375;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Oleate (EtO)",
+              "ID2": "TriOlein (OOO)",
+              "A12": -358.365661621094,
+              "A21": 315.716552734375,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Oleate (EtO)",
+              "TriOlein (OOO)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "499": {
+      "nativeRecordId": 499,
+      "nativeDirection": [
+        "Ethyl Oleate (EtO)",
+        "TriPalmitin (PPP)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Oleate (EtO)",
+        "ID2": "TriPalmitin (PPP)",
+        "A12": -308.515289306641,
+        "A21": 259.127319335938,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 36
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 36, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 36,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Oleate (EtO);TriPalmitin (PPP);-308.515289306641;259.127319335938;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Oleate (EtO)",
+              "ID2": "TriPalmitin (PPP)",
+              "A12": -308.515289306641,
+              "A21": 259.127319335938,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Oleate (EtO)",
+              "TriPalmitin (PPP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "500": {
+      "nativeRecordId": 500,
+      "nativeDirection": [
+        "Ethyl Oleate (EtO)",
+        "Water"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Oleate (EtO)",
+        "ID2": "Water",
+        "A12": 4733.869140625,
+        "A21": 995.989990234375,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 37
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 37, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 37,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Oleate (EtO);Water;4733.86914062500;995.989990234375;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Oleate (EtO)",
+              "ID2": "Water",
+              "A12": 4733.869140625,
+              "A21": 995.989990234375,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Oleate (EtO)",
+              "Water"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "501": {
+      "nativeRecordId": 501,
+      "nativeDirection": [
+        "Ethyl Palmitate (EtP)",
+        "Ethyl Stearate (EtS)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Palmitate (EtP)",
+        "ID2": "Ethyl Stearate (EtS)",
+        "A12": 27.7505035400391,
+        "A21": -27.4397487640381,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 38
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 38, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 38,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Palmitate (EtP);Ethyl Stearate (EtS);27.7505035400391;-27.4397487640381;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Palmitate (EtP)",
+              "ID2": "Ethyl Stearate (EtS)",
+              "A12": 27.7505035400391,
+              "A21": -27.4397487640381,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Palmitate (EtP)",
+              "Ethyl Stearate (EtS)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "502": {
+      "nativeRecordId": 502,
+      "nativeDirection": [
+        "Ethyl Palmitate (EtP)",
+        "Glycerol"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Palmitate (EtP)",
+        "ID2": "Glycerol",
+        "A12": 2534.35791015625,
+        "A21": 2332.43530273438,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 39
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 39, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 39,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Palmitate (EtP);Glycerol;2534.35791015625;2332.43530273438;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Palmitate (EtP)",
+              "ID2": "Glycerol",
+              "A12": 2534.35791015625,
+              "A21": 2332.43530273438,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Palmitate (EtP)",
+              "Glycerol"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "503": {
+      "nativeRecordId": 503,
+      "nativeDirection": [
+        "Ethyl Palmitate (EtP)",
+        "Palmitate-Linoleate-Palmitate (PLiP)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Palmitate (EtP)",
+        "ID2": "Palmitate-Linoleate-Palmitate (PLiP)",
+        "A12": -356.166961669922,
+        "A21": 314.411560058594,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 41
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 41, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 41,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Palmitate (EtP);Palmitate-Linoleate-Palmitate (PLiP);-356.166961669922;314.411560058594;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Palmitate (EtP)",
+              "ID2": "Palmitate-Linoleate-Palmitate (PLiP)",
+              "A12": -356.166961669922,
+              "A21": 314.411560058594,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Palmitate (EtP)",
+              "Palmitate-Linoleate-Palmitate (PLiP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "504": {
+      "nativeRecordId": 504,
+      "nativeDirection": [
+        "Ethyl Palmitate (EtP)",
+        "Palmitate-Oleate-Linoleate (POLi)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Palmitate (EtP)",
+        "ID2": "Palmitate-Oleate-Linoleate (POLi)",
+        "A12": -356.560699462891,
+        "A21": 303.674926757813,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 42
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 42, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 42,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Palmitate (EtP);Palmitate-Oleate-Linoleate (POLi);-356.560699462891;303.674926757813;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Palmitate (EtP)",
+              "ID2": "Palmitate-Oleate-Linoleate (POLi)",
+              "A12": -356.560699462891,
+              "A21": 303.674926757813,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Palmitate (EtP)",
+              "Palmitate-Oleate-Linoleate (POLi)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "505": {
+      "nativeRecordId": 505,
+      "nativeDirection": [
+        "Ethyl Palmitate (EtP)",
+        "Palmitate-Oleate-Oleate (POO)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Palmitate (EtP)",
+        "ID2": "Palmitate-Oleate-Oleate (POO)",
+        "A12": -369.377044677734,
+        "A21": 318.381561279297,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 43
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 43, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 43,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Palmitate (EtP);Palmitate-Oleate-Oleate (POO);-369.377044677734;318.381561279297;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Palmitate (EtP)",
+              "ID2": "Palmitate-Oleate-Oleate (POO)",
+              "A12": -369.377044677734,
+              "A21": 318.381561279297,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Palmitate (EtP)",
+              "Palmitate-Oleate-Oleate (POO)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "506": {
+      "nativeRecordId": 506,
+      "nativeDirection": [
+        "Ethyl Palmitate (EtP)",
+        "Palmitate-Oleate-Palmitate (POP)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Palmitate (EtP)",
+        "ID2": "Palmitate-Oleate-Palmitate (POP)",
+        "A12": -356.257385253906,
+        "A21": 304.014617919922,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 44
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 44, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 44,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Palmitate (EtP);Palmitate-Oleate-Palmitate (POP);-356.257385253906;304.014617919922;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Palmitate (EtP)",
+              "ID2": "Palmitate-Oleate-Palmitate (POP)",
+              "A12": -356.257385253906,
+              "A21": 304.014617919922,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Palmitate (EtP)",
+              "Palmitate-Oleate-Palmitate (POP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "507": {
+      "nativeRecordId": 507,
+      "nativeDirection": [
+        "Ethyl Palmitate (EtP)",
+        "Palmitate-Oleate-Stearate (POS)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Palmitate (EtP)",
+        "ID2": "Palmitate-Oleate-Stearate (POS)",
+        "A12": -373.994659423828,
+        "A21": 320.671508789063,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 45
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 45, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 45,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Palmitate (EtP);Palmitate-Oleate-Stearate (POS);-373.994659423828;320.671508789063;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Palmitate (EtP)",
+              "ID2": "Palmitate-Oleate-Stearate (POS)",
+              "A12": -373.994659423828,
+              "A21": 320.671508789063,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Palmitate (EtP)",
+              "Palmitate-Oleate-Stearate (POS)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "508": {
+      "nativeRecordId": 508,
+      "nativeDirection": [
+        "Ethyl Palmitate (EtP)",
+        "TriOlein (OOO)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Palmitate (EtP)",
+        "ID2": "TriOlein (OOO)",
+        "A12": -372.549102783203,
+        "A21": 315.998413085938,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 40
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 40, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 40,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Palmitate (EtP);TriOlein (OOO);-372.549102783203;315.998413085938;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Palmitate (EtP)",
+              "ID2": "TriOlein (OOO)",
+              "A12": -372.549102783203,
+              "A21": 315.998413085938,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Palmitate (EtP)",
+              "TriOlein (OOO)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "509": {
+      "nativeRecordId": 509,
+      "nativeDirection": [
+        "Ethyl Palmitate (EtP)",
+        "TriPalmitin (PPP)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Palmitate (EtP)",
+        "ID2": "TriPalmitin (PPP)",
+        "A12": -355.269348144531,
+        "A21": 312.605987548828,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 46
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 46, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 46,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Palmitate (EtP);TriPalmitin (PPP);-355.269348144531;312.605987548828;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Palmitate (EtP)",
+              "ID2": "TriPalmitin (PPP)",
+              "A12": -355.269348144531,
+              "A21": 312.605987548828,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Palmitate (EtP)",
+              "TriPalmitin (PPP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "510": {
+      "nativeRecordId": 510,
+      "nativeDirection": [
+        "Ethyl Palmitate (EtP)",
+        "Water"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Palmitate (EtP)",
+        "ID2": "Water",
+        "A12": 4735.65234375,
+        "A21": 996.763916015625,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 47
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 47, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 47,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Palmitate (EtP);Water;4735.65234375000;996.763916015625;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Palmitate (EtP)",
+              "ID2": "Water",
+              "A12": 4735.65234375,
+              "A21": 996.763916015625,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Palmitate (EtP)",
+              "Water"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "511": {
+      "nativeRecordId": 511,
+      "nativeDirection": [
+        "Ethyl Stearate (EtS)",
+        "Glycerol"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Stearate (EtS)",
+        "ID2": "Glycerol",
+        "A12": 2875.99340820313,
+        "A21": 2432.017578125,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 48
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 48, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 48,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Stearate (EtS);Glycerol;2875.99340820313;2432.01757812500;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Stearate (EtS)",
+              "ID2": "Glycerol",
+              "A12": 2875.99340820313,
+              "A21": 2432.017578125,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Stearate (EtS)",
+              "Glycerol"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "512": {
+      "nativeRecordId": 512,
+      "nativeDirection": [
+        "Ethyl Stearate (EtS)",
+        "Palmitate-Linoleate-Palmitate (PLiP)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Stearate (EtS)",
+        "ID2": "Palmitate-Linoleate-Palmitate (PLiP)",
+        "A12": -294.239685058594,
+        "A21": 247.17204284668,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 50
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 50, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 50,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Stearate (EtS);Palmitate-Linoleate-Palmitate (PLiP);-294.239685058594;247.172042846680;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Stearate (EtS)",
+              "ID2": "Palmitate-Linoleate-Palmitate (PLiP)",
+              "A12": -294.239685058594,
+              "A21": 247.17204284668,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Stearate (EtS)",
+              "Palmitate-Linoleate-Palmitate (PLiP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "513": {
+      "nativeRecordId": 513,
+      "nativeDirection": [
+        "Ethyl Stearate (EtS)",
+        "Palmitate-Oleate-Linoleate (POLi)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Stearate (EtS)",
+        "ID2": "Palmitate-Oleate-Linoleate (POLi)",
+        "A12": -310.457550048828,
+        "A21": 271.055572509766,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 51
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 51, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 51,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Stearate (EtS);Palmitate-Oleate-Linoleate (POLi);-310.457550048828;271.055572509766;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Stearate (EtS)",
+              "ID2": "Palmitate-Oleate-Linoleate (POLi)",
+              "A12": -310.457550048828,
+              "A21": 271.055572509766,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Stearate (EtS)",
+              "Palmitate-Oleate-Linoleate (POLi)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "514": {
+      "nativeRecordId": 514,
+      "nativeDirection": [
+        "Ethyl Stearate (EtS)",
+        "Palmitate-Oleate-Oleate (POO)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Stearate (EtS)",
+        "ID2": "Palmitate-Oleate-Oleate (POO)",
+        "A12": -315.778594970703,
+        "A21": 267.318572998047,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 52
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 52, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 52,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Stearate (EtS);Palmitate-Oleate-Oleate (POO);-315.778594970703;267.318572998047;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Stearate (EtS)",
+              "ID2": "Palmitate-Oleate-Oleate (POO)",
+              "A12": -315.778594970703,
+              "A21": 267.318572998047,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Stearate (EtS)",
+              "Palmitate-Oleate-Oleate (POO)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "515": {
+      "nativeRecordId": 515,
+      "nativeDirection": [
+        "Ethyl Stearate (EtS)",
+        "Palmitate-Oleate-Palmitate (POP)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Stearate (EtS)",
+        "ID2": "Palmitate-Oleate-Palmitate (POP)",
+        "A12": -306.52197265625,
+        "A21": 258.54150390625,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 53
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 53, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 53,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Stearate (EtS);Palmitate-Oleate-Palmitate (POP);-306.521972656250;258.541503906250;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Stearate (EtS)",
+              "ID2": "Palmitate-Oleate-Palmitate (POP)",
+              "A12": -306.52197265625,
+              "A21": 258.54150390625,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Stearate (EtS)",
+              "Palmitate-Oleate-Palmitate (POP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "516": {
+      "nativeRecordId": 516,
+      "nativeDirection": [
+        "Ethyl Stearate (EtS)",
+        "Palmitate-Oleate-Stearate (POS)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Stearate (EtS)",
+        "ID2": "Palmitate-Oleate-Stearate (POS)",
+        "A12": -326.875030517578,
+        "A21": 278.582336425781,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 54
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 54, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 54,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Stearate (EtS);Palmitate-Oleate-Stearate (POS);-326.875030517578;278.582336425781;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Stearate (EtS)",
+              "ID2": "Palmitate-Oleate-Stearate (POS)",
+              "A12": -326.875030517578,
+              "A21": 278.582336425781,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Stearate (EtS)",
+              "Palmitate-Oleate-Stearate (POS)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "517": {
+      "nativeRecordId": 517,
+      "nativeDirection": [
+        "Ethyl Stearate (EtS)",
+        "TriOlein (OOO)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Stearate (EtS)",
+        "ID2": "TriOlein (OOO)",
+        "A12": -324.366638183594,
+        "A21": 275.747528076172,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 49
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 49, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 49,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Stearate (EtS);TriOlein (OOO);-324.366638183594;275.747528076172;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Stearate (EtS)",
+              "ID2": "TriOlein (OOO)",
+              "A12": -324.366638183594,
+              "A21": 275.747528076172,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Stearate (EtS)",
+              "TriOlein (OOO)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "518": {
+      "nativeRecordId": 518,
+      "nativeDirection": [
+        "Ethyl Stearate (EtS)",
+        "TriPalmitin (PPP)"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Stearate (EtS)",
+        "ID2": "TriPalmitin (PPP)",
+        "A12": -297.598968505859,
+        "A21": 251.216613769531,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 55
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 55, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 55,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Stearate (EtS);TriPalmitin (PPP);-297.598968505859;251.216613769531;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Stearate (EtS)",
+              "ID2": "TriPalmitin (PPP)",
+              "A12": -297.598968505859,
+              "A21": 251.216613769531,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Stearate (EtS)",
+              "TriPalmitin (PPP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "519": {
+      "nativeRecordId": 519,
+      "nativeDirection": [
+        "Ethyl Stearate (EtS)",
+        "Water"
+      ],
+      "nativeParameter": {
+        "ID1": "Ethyl Stearate (EtS)",
+        "ID2": "Water",
+        "A12": 4732.86083984375,
+        "A21": 994.051147460938,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 56
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 56, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 56,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Ethyl Stearate (EtS);Water;4732.86083984375;994.051147460938;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Ethyl Stearate (EtS)",
+              "ID2": "Water",
+              "A12": 4732.86083984375,
+              "A21": 994.051147460938,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Ethyl Stearate (EtS)",
+              "Water"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "538": {
+      "nativeRecordId": 538,
+      "nativeDirection": [
+        "Glycerol",
+        "Palmitate-Linoleate-Palmitate (PLiP)"
+      ],
+      "nativeParameter": {
+        "ID1": "Glycerol",
+        "ID2": "Palmitate-Linoleate-Palmitate (PLiP)",
+        "A12": 995.989990234375,
+        "A21": 4734.57861328125,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 58
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 58, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 58,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Glycerol;Palmitate-Linoleate-Palmitate (PLiP);995.989990234375;4734.57861328125;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Glycerol",
+              "ID2": "Palmitate-Linoleate-Palmitate (PLiP)",
+              "A12": 995.989990234375,
+              "A21": 4734.57861328125,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Glycerol",
+              "Palmitate-Linoleate-Palmitate (PLiP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "539": {
+      "nativeRecordId": 539,
+      "nativeDirection": [
+        "Glycerol",
+        "Palmitate-Oleate-Linoleate (POLi)"
+      ],
+      "nativeParameter": {
+        "ID1": "Glycerol",
+        "ID2": "Palmitate-Oleate-Linoleate (POLi)",
+        "A12": 995.989990234375,
+        "A21": 4734.57861328125,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 59
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 59, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 59,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Glycerol;Palmitate-Oleate-Linoleate (POLi);995.989990234375;4734.57861328125;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Glycerol",
+              "ID2": "Palmitate-Oleate-Linoleate (POLi)",
+              "A12": 995.989990234375,
+              "A21": 4734.57861328125,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Glycerol",
+              "Palmitate-Oleate-Linoleate (POLi)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "540": {
+      "nativeRecordId": 540,
+      "nativeDirection": [
+        "Glycerol",
+        "Palmitate-Oleate-Oleate (POO)"
+      ],
+      "nativeParameter": {
+        "ID1": "Glycerol",
+        "ID2": "Palmitate-Oleate-Oleate (POO)",
+        "A12": 995.989990234375,
+        "A21": 4734.57861328125,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 60
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 60, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 60,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Glycerol;Palmitate-Oleate-Oleate (POO);995.989990234375;4734.57861328125;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Glycerol",
+              "ID2": "Palmitate-Oleate-Oleate (POO)",
+              "A12": 995.989990234375,
+              "A21": 4734.57861328125,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Glycerol",
+              "Palmitate-Oleate-Oleate (POO)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "541": {
+      "nativeRecordId": 541,
+      "nativeDirection": [
+        "Glycerol",
+        "Palmitate-Oleate-Palmitate (POP)"
+      ],
+      "nativeParameter": {
+        "ID1": "Glycerol",
+        "ID2": "Palmitate-Oleate-Palmitate (POP)",
+        "A12": 995.989990234375,
+        "A21": 4734.57861328125,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 61
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 61, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 61,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Glycerol;Palmitate-Oleate-Palmitate (POP);995.989990234375;4734.57861328125;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Glycerol",
+              "ID2": "Palmitate-Oleate-Palmitate (POP)",
+              "A12": 995.989990234375,
+              "A21": 4734.57861328125,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Glycerol",
+              "Palmitate-Oleate-Palmitate (POP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "542": {
+      "nativeRecordId": 542,
+      "nativeDirection": [
+        "Glycerol",
+        "Palmitate-Oleate-Stearate (POS)"
+      ],
+      "nativeParameter": {
+        "ID1": "Glycerol",
+        "ID2": "Palmitate-Oleate-Stearate (POS)",
+        "A12": 995.989990234375,
+        "A21": 4734.57861328125,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 62
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 62, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 62,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Glycerol;Palmitate-Oleate-Stearate (POS);995.989990234375;4734.57861328125;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Glycerol",
+              "ID2": "Palmitate-Oleate-Stearate (POS)",
+              "A12": 995.989990234375,
+              "A21": 4734.57861328125,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Glycerol",
+              "Palmitate-Oleate-Stearate (POS)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "543": {
+      "nativeRecordId": 543,
+      "nativeDirection": [
+        "Glycerol",
+        "TriOlein (OOO)"
+      ],
+      "nativeParameter": {
+        "ID1": "Glycerol",
+        "ID2": "TriOlein (OOO)",
+        "A12": 995.989990234375,
+        "A21": 4734.57861328125,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 57
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 57, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 57,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Glycerol;TriOlein (OOO);995.989990234375;4734.57861328125;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Glycerol",
+              "ID2": "TriOlein (OOO)",
+              "A12": 995.989990234375,
+              "A21": 4734.57861328125,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Glycerol",
+              "TriOlein (OOO)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "544": {
+      "nativeRecordId": 544,
+      "nativeDirection": [
+        "Glycerol",
+        "TriPalmitin (PPP)"
+      ],
+      "nativeParameter": {
+        "ID1": "Glycerol",
+        "ID2": "TriPalmitin (PPP)",
+        "A12": 995.989990234375,
+        "A21": 4734.57861328125,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 63
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 63, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 63,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Glycerol;TriPalmitin (PPP);995.989990234375;4734.57861328125;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Glycerol",
+              "ID2": "TriPalmitin (PPP)",
+              "A12": 995.989990234375,
+              "A21": 4734.57861328125,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Glycerol",
+              "TriPalmitin (PPP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "545": {
+      "nativeRecordId": 545,
+      "nativeDirection": [
+        "Glycerol",
+        "Water"
+      ],
+      "nativeParameter": {
+        "ID1": "Glycerol",
+        "ID2": "Water",
+        "A12": 708.184753417969,
+        "A21": -389.289611816406,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 64
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 64, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 64,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Glycerol;Water;708.184753417969;-389.289611816406;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Glycerol",
+              "ID2": "Water",
+              "A12": 708.184753417969,
+              "A21": -389.289611816406,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Glycerol",
+              "Water"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "625": {
+      "nativeRecordId": 625,
+      "nativeDirection": [
+        "Methanol",
+        "1-heptene"
+      ],
+      "nativeParameter": {
+        "ID1": "Methanol",
+        "ID2": "1-heptene",
+        "A12": 1313.5497,
+        "A21": 1143.9059,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.4163,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.nrtl.ipd",
+          "line": 78
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.nrtl.ipd, line 78, SHA-256 372f12c83662fb5bbf2ed47be564c6117aafcc9e9b37dd2c5aa19af71f6b8268; raw comment: \"Methanol/1-Heptene p241 1/2c\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.nrtl.ipd",
+            "line": 78,
+            "sha256": "372f12c83662fb5bbf2ed47be564c6117aafcc9e9b37dd2c5aa19af71f6b8268",
+            "rawLine": "67-56-1       592-76-7  1313.5497  1143.9059  .4163  Methanol/1-Heptene p241 1/2c",
+            "rawComment": "Methanol/1-Heptene p241 1/2c",
+            "exactRawComment": "Methanol/1-Heptene p241 1/2c",
+            "nativeParameter": {
+              "ID1": "Methanol",
+              "ID2": "1-heptene",
+              "A12": 1313.5497,
+              "A21": 1143.9059,
+              "alpha12": 0.4163,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "source": ""
+            },
+            "casDirection": [
+              "67-56-1",
+              "592-76-7"
+            ],
+            "nativeDirection": [
+              "Methanol",
+              "1-heptene"
+            ],
+            "resourceHeader": [
+              "",
+              " ---------------------------------------------",
+              "             ===  ChemSep ===",
+              " Copyright 2008 Harry Kooijman and Ross Taylor",
+              "      Interaction Parameters Data (IPD)",
+              " ---------------------------------------------",
+              "             DECHEMA NRTL at P=1atm.",
+              " ---------------------------------------------",
+              " Data: ID1  ID2  A12  A21  alpha12  comments",
+              " ---------------------------------------------",
+              "",
+              "[IPD]",
+              "Comment=DECHEMA NRTL data @ 1atm.",
+              "Units=cal/mol",
+              "#",
+              "# ID/CASN       ID/CASN    A12         A21   alpha12      Name/Name Comments"
+            ],
+            "encoding": "IPD A12/A21/alpha; native reader drops comment and initializes B/C to zero"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "634": {
+      "nativeRecordId": 634,
+      "nativeDirection": [
+        "Methanol",
+        "2-butanol"
+      ],
+      "nativeParameter": {
+        "ID1": "Methanol",
+        "ID2": "2-butanol",
+        "A12": -308.561,
+        "A21": 285.442,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3036,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.nrtl.ipd",
+          "line": 50
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.nrtl.ipd, line 50, SHA-256 372f12c83662fb5bbf2ed47be564c6117aafcc9e9b37dd2c5aa19af71f6b8268; raw comment: \"Methanol/2-Butanol p128 1/2c\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.nrtl.ipd",
+            "line": 50,
+            "sha256": "372f12c83662fb5bbf2ed47be564c6117aafcc9e9b37dd2c5aa19af71f6b8268",
+            "rawLine": "67-56-1       78-92-2  -308.5610  285.4420  .3036  Methanol/2-Butanol p128 1/2c",
+            "rawComment": "Methanol/2-Butanol p128 1/2c",
+            "exactRawComment": "Methanol/2-Butanol p128 1/2c",
+            "nativeParameter": {
+              "ID1": "Methanol",
+              "ID2": "2-butanol",
+              "A12": -308.561,
+              "A21": 285.442,
+              "alpha12": 0.3036,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "source": ""
+            },
+            "casDirection": [
+              "67-56-1",
+              "78-92-2"
+            ],
+            "nativeDirection": [
+              "Methanol",
+              "2-butanol"
+            ],
+            "resourceHeader": [
+              "",
+              " ---------------------------------------------",
+              "             ===  ChemSep ===",
+              " Copyright 2008 Harry Kooijman and Ross Taylor",
+              "      Interaction Parameters Data (IPD)",
+              " ---------------------------------------------",
+              "             DECHEMA NRTL at P=1atm.",
+              " ---------------------------------------------",
+              " Data: ID1  ID2  A12  A21  alpha12  comments",
+              " ---------------------------------------------",
+              "",
+              "[IPD]",
+              "Comment=DECHEMA NRTL data @ 1atm.",
+              "Units=cal/mol",
+              "#",
+              "# ID/CASN       ID/CASN    A12         A21   alpha12      Name/Name Comments"
+            ],
+            "encoding": "IPD A12/A21/alpha; native reader drops comment and initializes B/C to zero"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "753": {
+      "nativeRecordId": 753,
+      "nativeDirection": [
+        "Palmitate-Oleate-Linoleate (POLi)",
+        "Palmitate-Linoleate-Palmitate (PLiP)"
+      ],
+      "nativeParameter": {
+        "ID1": "Palmitate-Oleate-Linoleate (POLi)",
+        "ID2": "Palmitate-Linoleate-Palmitate (PLiP)",
+        "A12": -24.1116333007813,
+        "A21": 24.5201148986816,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 72
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 72, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 72,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Palmitate-Oleate-Linoleate (POLi);Palmitate-Linoleate-Palmitate (PLiP);-24.1116333007813;24.5201148986816;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Palmitate-Oleate-Linoleate (POLi)",
+              "ID2": "Palmitate-Linoleate-Palmitate (PLiP)",
+              "A12": -24.1116333007813,
+              "A21": 24.5201148986816,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Palmitate-Oleate-Linoleate (POLi)",
+              "Palmitate-Linoleate-Palmitate (PLiP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "754": {
+      "nativeRecordId": 754,
+      "nativeDirection": [
+        "Palmitate-Oleate-Linoleate (POLi)",
+        "Palmitate-Oleate-Oleate (POO)"
+      ],
+      "nativeParameter": {
+        "ID1": "Palmitate-Oleate-Linoleate (POLi)",
+        "ID2": "Palmitate-Oleate-Oleate (POO)",
+        "A12": -23.9382953643799,
+        "A21": 25.0507698059082,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 73
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 73, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 73,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Palmitate-Oleate-Linoleate (POLi);Palmitate-Oleate-Oleate (POO);-23.9382953643799;25.0507698059082;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Palmitate-Oleate-Linoleate (POLi)",
+              "ID2": "Palmitate-Oleate-Oleate (POO)",
+              "A12": -23.9382953643799,
+              "A21": 25.0507698059082,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Palmitate-Oleate-Linoleate (POLi)",
+              "Palmitate-Oleate-Oleate (POO)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "755": {
+      "nativeRecordId": 755,
+      "nativeDirection": [
+        "Palmitate-Oleate-Linoleate (POLi)",
+        "Palmitate-Oleate-Palmitate (POP)"
+      ],
+      "nativeParameter": {
+        "ID1": "Palmitate-Oleate-Linoleate (POLi)",
+        "ID2": "Palmitate-Oleate-Palmitate (POP)",
+        "A12": -26.4261875152588,
+        "A21": 30.0143184661865,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 74
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 74, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 74,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Palmitate-Oleate-Linoleate (POLi);Palmitate-Oleate-Palmitate (POP);-26.4261875152588;30.0143184661865;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Palmitate-Oleate-Linoleate (POLi)",
+              "ID2": "Palmitate-Oleate-Palmitate (POP)",
+              "A12": -26.4261875152588,
+              "A21": 30.0143184661865,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Palmitate-Oleate-Linoleate (POLi)",
+              "Palmitate-Oleate-Palmitate (POP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "756": {
+      "nativeRecordId": 756,
+      "nativeDirection": [
+        "Palmitate-Oleate-Linoleate (POLi)",
+        "Palmitate-Oleate-Stearate (POS)"
+      ],
+      "nativeParameter": {
+        "ID1": "Palmitate-Oleate-Linoleate (POLi)",
+        "ID2": "Palmitate-Oleate-Stearate (POS)",
+        "A12": -16.2397499084473,
+        "A21": 22.2069358825684,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 75
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 75, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 75,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Palmitate-Oleate-Linoleate (POLi);Palmitate-Oleate-Stearate (POS);-16.2397499084473;22.2069358825684;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Palmitate-Oleate-Linoleate (POLi)",
+              "ID2": "Palmitate-Oleate-Stearate (POS)",
+              "A12": -16.2397499084473,
+              "A21": 22.2069358825684,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Palmitate-Oleate-Linoleate (POLi)",
+              "Palmitate-Oleate-Stearate (POS)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "757": {
+      "nativeRecordId": 757,
+      "nativeDirection": [
+        "Palmitate-Oleate-Linoleate (POLi)",
+        "TriPalmitin (PPP)"
+      ],
+      "nativeParameter": {
+        "ID1": "Palmitate-Oleate-Linoleate (POLi)",
+        "ID2": "TriPalmitin (PPP)",
+        "A12": -22.8477649688721,
+        "A21": 28.2401256561279,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 76
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 76, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 76,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Palmitate-Oleate-Linoleate (POLi);TriPalmitin (PPP);-22.8477649688721;28.2401256561279;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Palmitate-Oleate-Linoleate (POLi)",
+              "ID2": "TriPalmitin (PPP)",
+              "A12": -22.8477649688721,
+              "A21": 28.2401256561279,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Palmitate-Oleate-Linoleate (POLi)",
+              "TriPalmitin (PPP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "758": {
+      "nativeRecordId": 758,
+      "nativeDirection": [
+        "Palmitate-Oleate-Linoleate (POLi)",
+        "Water"
+      ],
+      "nativeParameter": {
+        "ID1": "Palmitate-Oleate-Linoleate (POLi)",
+        "ID2": "Water",
+        "A12": 132.734237670898,
+        "A21": 1247.59899902344,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 77
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 77, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 77,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Palmitate-Oleate-Linoleate (POLi);Water;132.734237670898;1247.59899902344;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Palmitate-Oleate-Linoleate (POLi)",
+              "ID2": "Water",
+              "A12": 132.734237670898,
+              "A21": 1247.59899902344,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Palmitate-Oleate-Linoleate (POLi)",
+              "Water"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "759": {
+      "nativeRecordId": 759,
+      "nativeDirection": [
+        "Palmitate-Oleate-Oleate (POO)",
+        "Palmitate-Oleate-Palmitate (POP)"
+      ],
+      "nativeParameter": {
+        "ID1": "Palmitate-Oleate-Oleate (POO)",
+        "ID2": "Palmitate-Oleate-Palmitate (POP)",
+        "A12": -24.0791149139404,
+        "A21": 24.5234470367432,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 78
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 78, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 78,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Palmitate-Oleate-Oleate (POO);Palmitate-Oleate-Palmitate (POP);-24.0791149139404;24.5234470367432;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Palmitate-Oleate-Oleate (POO)",
+              "ID2": "Palmitate-Oleate-Palmitate (POP)",
+              "A12": -24.0791149139404,
+              "A21": 24.5234470367432,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Palmitate-Oleate-Oleate (POO)",
+              "Palmitate-Oleate-Palmitate (POP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "760": {
+      "nativeRecordId": 760,
+      "nativeDirection": [
+        "Palmitate-Oleate-Oleate (POO)",
+        "Palmitate-Oleate-Stearate (POS)"
+      ],
+      "nativeParameter": {
+        "ID1": "Palmitate-Oleate-Oleate (POO)",
+        "ID2": "Palmitate-Oleate-Stearate (POS)",
+        "A12": -23.9310111999512,
+        "A21": 25.0362854003906,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 79
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 79, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 79,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Palmitate-Oleate-Oleate (POO);Palmitate-Oleate-Stearate (POS);-23.9310111999512;25.0362854003906;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Palmitate-Oleate-Oleate (POO)",
+              "ID2": "Palmitate-Oleate-Stearate (POS)",
+              "A12": -23.9310111999512,
+              "A21": 25.0362854003906,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Palmitate-Oleate-Oleate (POO)",
+              "Palmitate-Oleate-Stearate (POS)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "761": {
+      "nativeRecordId": 761,
+      "nativeDirection": [
+        "Palmitate-Oleate-Oleate (POO)",
+        "TriPalmitin (PPP)"
+      ],
+      "nativeParameter": {
+        "ID1": "Palmitate-Oleate-Oleate (POO)",
+        "ID2": "TriPalmitin (PPP)",
+        "A12": -24.8767261505127,
+        "A21": 26.9351367950439,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 80
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 80, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 80,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Palmitate-Oleate-Oleate (POO);TriPalmitin (PPP);-24.8767261505127;26.9351367950439;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Palmitate-Oleate-Oleate (POO)",
+              "ID2": "TriPalmitin (PPP)",
+              "A12": -24.8767261505127,
+              "A21": 26.9351367950439,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Palmitate-Oleate-Oleate (POO)",
+              "TriPalmitin (PPP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "762": {
+      "nativeRecordId": 762,
+      "nativeDirection": [
+        "Palmitate-Oleate-Oleate (POO)",
+        "Water"
+      ],
+      "nativeParameter": {
+        "ID1": "Palmitate-Oleate-Oleate (POO)",
+        "ID2": "Water",
+        "A12": 171.364944458008,
+        "A21": 1247.59899902344,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 81
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 81, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 81,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Palmitate-Oleate-Oleate (POO);Water;171.364944458008;1247.59899902344;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Palmitate-Oleate-Oleate (POO)",
+              "ID2": "Water",
+              "A12": 171.364944458008,
+              "A21": 1247.59899902344,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Palmitate-Oleate-Oleate (POO)",
+              "Water"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "763": {
+      "nativeRecordId": 763,
+      "nativeDirection": [
+        "Palmitate-Oleate-Palmitate (POP)",
+        "Palmitate-Oleate-Stearate (POS)"
+      ],
+      "nativeParameter": {
+        "ID1": "Palmitate-Oleate-Palmitate (POP)",
+        "ID2": "Palmitate-Oleate-Stearate (POS)",
+        "A12": 24.5777397155762,
+        "A21": -24.3167419433594,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 82
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 82, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 82,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Palmitate-Oleate-Palmitate (POP);Palmitate-Oleate-Stearate (POS);24.5777397155762;-24.3167419433594;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Palmitate-Oleate-Palmitate (POP)",
+              "ID2": "Palmitate-Oleate-Stearate (POS)",
+              "A12": 24.5777397155762,
+              "A21": -24.3167419433594,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Palmitate-Oleate-Palmitate (POP)",
+              "Palmitate-Oleate-Stearate (POS)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "764": {
+      "nativeRecordId": 764,
+      "nativeDirection": [
+        "Palmitate-Oleate-Palmitate (POP)",
+        "TriPalmitin (PPP)"
+      ],
+      "nativeParameter": {
+        "ID1": "Palmitate-Oleate-Palmitate (POP)",
+        "ID2": "TriPalmitin (PPP)",
+        "A12": -24.0738658905029,
+        "A21": 24.5596981048584,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 83
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 83, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 83,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Palmitate-Oleate-Palmitate (POP);TriPalmitin (PPP);-24.0738658905029;24.5596981048584;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Palmitate-Oleate-Palmitate (POP)",
+              "ID2": "TriPalmitin (PPP)",
+              "A12": -24.0738658905029,
+              "A21": 24.5596981048584,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Palmitate-Oleate-Palmitate (POP)",
+              "TriPalmitin (PPP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "765": {
+      "nativeRecordId": 765,
+      "nativeDirection": [
+        "Palmitate-Oleate-Palmitate (POP)",
+        "Water"
+      ],
+      "nativeParameter": {
+        "ID1": "Palmitate-Oleate-Palmitate (POP)",
+        "ID2": "Water",
+        "A12": 218.131210327148,
+        "A21": 1247.59899902344,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 84
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 84, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 84,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Palmitate-Oleate-Palmitate (POP);Water;218.131210327148;1247.59899902344;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Palmitate-Oleate-Palmitate (POP)",
+              "ID2": "Water",
+              "A12": 218.131210327148,
+              "A21": 1247.59899902344,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Palmitate-Oleate-Palmitate (POP)",
+              "Water"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "766": {
+      "nativeRecordId": 766,
+      "nativeDirection": [
+        "Palmitate-Oleate-Stearate (POS)",
+        "TriPalmitin (PPP)"
+      ],
+      "nativeParameter": {
+        "ID1": "Palmitate-Oleate-Stearate (POS)",
+        "ID2": "TriPalmitin (PPP)",
+        "A12": -25.6889801025391,
+        "A21": 25.9509353637695,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 85
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 85, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 85,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Palmitate-Oleate-Stearate (POS);TriPalmitin (PPP);-25.6889801025391;25.9509353637695;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Palmitate-Oleate-Stearate (POS)",
+              "ID2": "TriPalmitin (PPP)",
+              "A12": -25.6889801025391,
+              "A21": 25.9509353637695,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Palmitate-Oleate-Stearate (POS)",
+              "TriPalmitin (PPP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "767": {
+      "nativeRecordId": 767,
+      "nativeDirection": [
+        "Palmitate-Oleate-Stearate (POS)",
+        "Water"
+      ],
+      "nativeParameter": {
+        "ID1": "Palmitate-Oleate-Stearate (POS)",
+        "ID2": "Water",
+        "A12": 214.616500854492,
+        "A21": 1247.59899902344,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 86
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 86, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 86,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "Palmitate-Oleate-Stearate (POS);Water;214.616500854492;1247.59899902344;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "Palmitate-Oleate-Stearate (POS)",
+              "ID2": "Water",
+              "A12": 214.616500854492,
+              "A21": 1247.59899902344,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "Palmitate-Oleate-Stearate (POS)",
+              "Water"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "825": {
+      "nativeRecordId": 825,
+      "nativeDirection": [
+        "TriOlein (OOO)",
+        "Palmitate-Linoleate-Palmitate (PLiP)"
+      ],
+      "nativeParameter": {
+        "ID1": "TriOlein (OOO)",
+        "ID2": "Palmitate-Linoleate-Palmitate (PLiP)",
+        "A12": -25.6478710174561,
+        "A21": 25.8529319763184,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 65
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 65, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 65,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "TriOlein (OOO);Palmitate-Linoleate-Palmitate (PLiP);-25.6478710174561;25.8529319763184;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "TriOlein (OOO)",
+              "ID2": "Palmitate-Linoleate-Palmitate (PLiP)",
+              "A12": -25.6478710174561,
+              "A21": 25.8529319763184,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "TriOlein (OOO)",
+              "Palmitate-Linoleate-Palmitate (PLiP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "826": {
+      "nativeRecordId": 826,
+      "nativeDirection": [
+        "TriOlein (OOO)",
+        "Palmitate-Oleate-Linoleate (POLi)"
+      ],
+      "nativeParameter": {
+        "ID1": "TriOlein (OOO)",
+        "ID2": "Palmitate-Oleate-Linoleate (POLi)",
+        "A12": -24.2445755004883,
+        "A21": 24.5354843139648,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 66
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 66, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 66,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "TriOlein (OOO);Palmitate-Oleate-Linoleate (POLi);-24.2445755004883;24.5354843139648;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "TriOlein (OOO)",
+              "ID2": "Palmitate-Oleate-Linoleate (POLi)",
+              "A12": -24.2445755004883,
+              "A21": 24.5354843139648,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "TriOlein (OOO)",
+              "Palmitate-Oleate-Linoleate (POLi)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "827": {
+      "nativeRecordId": 827,
+      "nativeDirection": [
+        "TriOlein (OOO)",
+        "Palmitate-Oleate-Oleate (POO)"
+      ],
+      "nativeParameter": {
+        "ID1": "TriOlein (OOO)",
+        "ID2": "Palmitate-Oleate-Oleate (POO)",
+        "A12": -24.086124420166,
+        "A21": 24.4946174621582,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 67
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 67, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 67,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "TriOlein (OOO);Palmitate-Oleate-Oleate (POO);-24.0861244201660;24.4946174621582;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "TriOlein (OOO)",
+              "ID2": "Palmitate-Oleate-Oleate (POO)",
+              "A12": -24.086124420166,
+              "A21": 24.4946174621582,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "TriOlein (OOO)",
+              "Palmitate-Oleate-Oleate (POO)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "828": {
+      "nativeRecordId": 828,
+      "nativeDirection": [
+        "TriOlein (OOO)",
+        "Palmitate-Oleate-Palmitate (POP)"
+      ],
+      "nativeParameter": {
+        "ID1": "TriOlein (OOO)",
+        "ID2": "Palmitate-Oleate-Palmitate (POP)",
+        "A12": -24.8167190551758,
+        "A21": 26.6741676330566,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 68
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 68, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 68,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "TriOlein (OOO);Palmitate-Oleate-Palmitate (POP);-24.8167190551758;26.6741676330566;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "TriOlein (OOO)",
+              "ID2": "Palmitate-Oleate-Palmitate (POP)",
+              "A12": -24.8167190551758,
+              "A21": 26.6741676330566,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "TriOlein (OOO)",
+              "Palmitate-Oleate-Palmitate (POP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "829": {
+      "nativeRecordId": 829,
+      "nativeDirection": [
+        "TriOlein (OOO)",
+        "Palmitate-Oleate-Stearate (POS)"
+      ],
+      "nativeParameter": {
+        "ID1": "TriOlein (OOO)",
+        "ID2": "Palmitate-Oleate-Stearate (POS)",
+        "A12": -26.3691749572754,
+        "A21": 29.8858852386475,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 69
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 69, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 69,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "TriOlein (OOO);Palmitate-Oleate-Stearate (POS);-26.3691749572754;29.8858852386475;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "TriOlein (OOO)",
+              "ID2": "Palmitate-Oleate-Stearate (POS)",
+              "A12": -26.3691749572754,
+              "A21": 29.8858852386475,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "TriOlein (OOO)",
+              "Palmitate-Oleate-Stearate (POS)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "830": {
+      "nativeRecordId": 830,
+      "nativeDirection": [
+        "TriOlein (OOO)",
+        "TriPalmitin (PPP)"
+      ],
+      "nativeParameter": {
+        "ID1": "TriOlein (OOO)",
+        "ID2": "TriPalmitin (PPP)",
+        "A12": -25.6733341217041,
+        "A21": 30.4087028503418,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 70
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 70, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 70,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "TriOlein (OOO);TriPalmitin (PPP);-25.6733341217041;30.4087028503418;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "TriOlein (OOO)",
+              "ID2": "TriPalmitin (PPP)",
+              "A12": -25.6733341217041,
+              "A21": 30.4087028503418,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "TriOlein (OOO)",
+              "TriPalmitin (PPP)"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "831": {
+      "nativeRecordId": 831,
+      "nativeDirection": [
+        "TriOlein (OOO)",
+        "Water"
+      ],
+      "nativeParameter": {
+        "ID1": "TriOlein (OOO)",
+        "ID2": "Water",
+        "A12": 129.089263916016,
+        "A21": 1247.59899902344,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 71
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 71, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 71,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "TriOlein (OOO);Water;129.089263916016;1247.59899902344;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "TriOlein (OOO)",
+              "ID2": "Water",
+              "A12": 129.089263916016,
+              "A21": 1247.59899902344,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "TriOlein (OOO)",
+              "Water"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    },
+    "832": {
+      "nativeRecordId": 832,
+      "nativeDirection": [
+        "TriPalmitin (PPP)",
+        "Water"
+      ],
+      "nativeParameter": {
+        "ID1": "TriPalmitin (PPP)",
+        "ID2": "Water",
+        "A12": 270.757049560547,
+        "A21": 1247.59899902344,
+        "B12": 0,
+        "B21": 0,
+        "C12": 0,
+        "C21": 0,
+        "alpha12": 0.3,
+        "source": ""
+      },
+      "sourceRows": [
+        {
+          "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+          "line": 87
+        }
+      ],
+      "sourceAnnotation": {
+        "label": "Native resource DWSIM.Thermodynamics.biod_intparm_nrtl.dat, line 87, SHA-256 f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3; raw comment: \"\"; primary citation not independently verified; temperature validity unspecified.",
+        "rows": [
+          {
+            "resource": "DWSIM.Thermodynamics.biod_intparm_nrtl.dat",
+            "line": 87,
+            "sha256": "f9d3d254adaf8240bc11f67a0ed03cc346b29c1cf080a940793beaec788e6af3",
+            "rawLine": "TriPalmitin (PPP);Water;270.757049560547;1247.59899902344;0.3;",
+            "rawComment": "",
+            "exactRawComment": "",
+            "nativeParameter": {
+              "ID1": "TriPalmitin (PPP)",
+              "ID2": "Water",
+              "A12": 270.757049560547,
+              "A21": 1247.59899902344,
+              "B12": 0,
+              "B21": 0,
+              "C12": 0,
+              "C21": 0,
+              "alpha12": 0.3,
+              "source": ""
+            },
+            "casDirection": null,
+            "nativeDirection": [
+              "TriPalmitin (PPP)",
+              "Water"
+            ],
+            "resourceHeader": [
+              "ID1;ID2;A12;A21;alpha"
+            ],
+            "encoding": "DAT A12/A21/alpha; B/C are explicit native class defaults, not inferred experimental data"
+          }
+        ],
+        "rawNativeSource": "",
+        "primaryCitationIndependentlyVerified": false,
+        "temperatureValidityK": null,
+        "scope": "Verified native resource provenance, not independent literature review, temperature validity or experimental accuracy."
+      }
+    }
+  },
+  "browserAcceptance": false,
+  "experimentalAccuracyEstablished": false,
+  "releaseReady": false
+}

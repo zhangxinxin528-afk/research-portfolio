@@ -1,0 +1,107 @@
+{
+  "inherited": {
+    "inherited": {
+      "date": "2026-10-05",
+      "changes": [
+        {
+          "component": "DWSIM.MathOps",
+          "packagedPath": "components/DWSIM.MathOps/documents/0021-NewtonSolver.vb",
+          "previousSha256": "d9619b6a210df085f3ce3ed3ee2b5f0ee533ddeb48c0ee51a662f1bd4f040e40",
+          "sha256": "2c0d6ad07e92b343a5828db9efac11927e09990e33cce3a428904c53e446e012"
+        },
+        {
+          "component": "DWSIM.UnitOperations",
+          "packagedPath": "components/DWSIM.UnitOperations/documents/0089-BubblePoint.vb",
+          "previousSha256": "56c7f7aca172857fa3c4a834188cc48dd5ddb95cf118a1ac1246087227fe8197",
+          "sha256": "98c8670cf951ba4d92c0527232a12aa15851b25487fd6085c76947bfb172696d"
+        },
+        {
+          "component": "DWSIM.UnitOperations",
+          "packagedPath": "components/DWSIM.UnitOperations/documents/0106-NewtonRaphson.vb",
+          "previousSha256": "5825ef8ac44770b75a9daeb339d160717fd8201f0005543afa8727a24bc6b5d9",
+          "sha256": "0419f34809396dde88f672669b169fa7a65359527d1cc87b1a65cbd64bd769d3"
+        }
+      ],
+      "inheritedRebuildProof": "72b93383a28cf1ae279307caaf368bf6b30f4aed45cdccc18714b3175f88bcb8",
+      "scope": "Original 40-component reconstruction proof retained as historical evidence. Current changed components compiled and browser engine tested separately. A new all-component clean rebuild is not claimed."
+    },
+    "currentPairedOverlays": [
+      {
+        "name": "AuraUnifacBrowser",
+        "previousDllSha256": "facf47e76ff95f6707ab1beac3eb0d6aea7291e20c58659014f1b24d2f021668",
+        "actualDllSha256": "514dc2203e82c0c7acda068364015adc2d7a72d505caad7c7d7521a9ada773b7",
+        "pairingReport": "source/aura-solver-stability/20261008-v107/production-candidate/final-runtime-base-thermo/source-pairing/entry-report.json"
+      },
+      {
+        "name": "DWSIM.UnitOperations",
+        "previousDllSha256": "f70d14bd8027f2861145fd4f28bb0ca9b8005cb35b1177a58329e34cdb2825b6",
+        "actualDllSha256": "c1593c066c8c863f702ca4cab7fa3fdf2510893e6dc4e56a8396304d615a8c9e",
+        "pairingReport": "source/aura-solver-stability/20261008-v107/combined-engine/source-pairing/full-report.json"
+      },
+      {
+        "name": "DWSIM.Thermodynamics",
+        "previousDllSha256": "0894d696a9d24a64e29402af828b333d8d8de6f6276169f7182eec304ece492a",
+        "actualDllSha256": "0894d696a9d24a64e29402af828b333d8d8de6f6276169f7182eec304ece492a",
+        "pairingReport": "source/aura-solver-stability/20261008-v107/production-candidate/final-runtime-base-thermo/source-pairing/base-thermo-report.json"
+      },
+      {
+        "name": "DWSIM.Drawing.SkiaSharp",
+        "previousDllSha256": "e31a51417f81efc668dc18c4de0ae13c27f55e4ab205cd39b2e49b25739893e5",
+        "actualDllSha256": "e31a51417f81efc668dc18c4de0ae13c27f55e4ab205cd39b2e49b25739893e5",
+        "pairingReport": "source/aura-solver-stability/20261008-v107/combined-engine/source-pairing/full-report.json"
+      },
+      {
+        "name": "DWSIM.MathOps",
+        "previousDllSha256": "967e3824f9c5ac80e31528d41c1110baa29fe0f264aff0dac20bdb48c471dafd",
+        "actualDllSha256": "967e3824f9c5ac80e31528d41c1110baa29fe0f264aff0dac20bdb48c471dafd",
+        "pairingReport": "source/aura-solver-stability/20261008-v107/combined-engine/source-pairing/full-report.json"
+      }
+    ],
+    "scope": "Current actual DLL/PDB source captures over an inherited 40-component baseline. All packaged document/resource hashes checked. No new full 40-component rebuild, physical accuracy approval or statement that every equation is unchanged.",
+    "compatibilityChanges": [
+      {
+        "path": "*.reactions.*.rateExpression",
+        "change": "Added null field on legacy non-expression reaction readbacks in input, solved, stored and recomputed states",
+        "existingNumericalValuesChanged": false
+      },
+      {
+        "change": "Column initializer3e0physically passed437 but strictfourstate132numericdifferences inpr-column-light-lpg; restoring original95d Thermo forproduction",
+        "status": "Rejected overlay retained in separatecandidate",
+        "originalToleranceChanged": false
+      }
+    ]
+  },
+  "currentPairedOverlays": [
+    {
+      "name": "AuraUnifacBrowser",
+      "previousDllSha256": "514dc2203e82c0c7acda068364015adc2d7a72d505caad7c7d7521a9ada773b7",
+      "actualDllSha256": "58f5fc3423304bf77edb6e659bdf635c4716655083cf933cbae60d6f556dc44d",
+      "pairingReport": "source/aura-solver-stability/20261026-v110/normalized-source-pairs.json"
+    },
+    {
+      "name": "DWSIM.Thermodynamics",
+      "previousDllSha256": "0894d696a9d24a64e29402af828b333d8d8de6f6276169f7182eec304ece492a",
+      "actualDllSha256": "efea00ca34d09426cc0898a34b53f1fcdd84c1817eb828018186bc2f890d5aa8",
+      "pairingReport": "source/aura-solver-stability/20261026-v110/normalized-source-pairs.json"
+    },
+    {
+      "name": "DWSIM.UnitOperations",
+      "previousDllSha256": "c1593c066c8c863f702ca4cab7fa3fdf2510893e6dc4e56a8396304d615a8c9e",
+      "actualDllSha256": "cd6f08cf6e6bb0c407e7433b25885b6774cb0e7d1efe0fe22bc659d7106f0095",
+      "pairingReport": "source/aura-solver-stability/20261026-v110/normalized-source-pairs.json"
+    }
+  ],
+  "scope": "Current actual DLL/PDB source captures over an inherited 40-component baseline. All packaged document/resource hashes checked. No new full 40-component rebuild, physical accuracy approval or statement that every equation is unchanged.",
+  "compatibilityChanges": [
+    {
+      "change": "Combined catalyst-mass authoring bridge, paired Cp/parameter restoration and residual-provider exception cleanup.",
+      "originalFourColumnFailuresRemainOpen": true,
+      "newGraphQualificationSeparate": true
+    },
+    {
+      "change": "Computed kinetic-temperature endpoint comparisons enclose binary64 roundoff; supplied ranges, raw values and equations are unchanged.",
+      "targetedActualEvidence": "source/aura-solver-stability/20261026-v110/temperature-boundary/targeted-physical-audit.json",
+      "full437Pending": true
+    }
+  ]
+}
