@@ -1,4 +1,4 @@
-import { TYPES } from './workbench-symbols.js';
+import { TYPES } from './workbench-symbols.js?v=ni1';
 
 function moveUnits(project, positions) {
   const result = structuredClone(project), deltas = new Map();

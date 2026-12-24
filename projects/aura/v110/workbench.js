@@ -1,7 +1,7 @@
-import { symbolScale, withSymbolScale } from './workbench-symbols.js';
-import { TYPES, svg, symbol, portPosition, visiblePorts, routeStream, pathData, placeStreamLabel } from './workbench-symbols.js';
+import { symbolScale, withSymbolScale } from './workbench-symbols.js?v=ni1';
+import { TYPES, svg, symbol, portPosition, visiblePorts, routeStream, pathData, placeStreamLabel } from './workbench-symbols.js?v=ni1';
 import { unitOptions, fromSI, toSI } from './workbench-units.js';
-import { duplicateUnits, layoutUnits, nudgeUnits, unitsInBox } from './workbench-selection.js';
+import { duplicateUnits, layoutUnits, nudgeUnits, unitsInBox } from './workbench-selection.js?v=ni1';
 import { setupRunHistory } from './workbench-history.js';
 import { exportFlowsheet, serializeFlowsheetSvg } from './workbench-export.js';
 import { createFeedEditor } from './workbench-feed.js';
@@ -34,12 +34,20 @@ import { assessPropertyReference, summarizePropertyAcceptance, groupPropertyRefe
 
 const $ = (selector) => document.querySelector(selector);
 const canvas = $('#flowsheet');
+const nickelStudio = globalThis.auraNickelStudio;
+function focusNickel(kind,id) {
+  select(kind,id);
+  const s = state.project.streams.find(x=>x.id===id);
+  const points = kind==='unit' ? state.project.units.filter(x=>x.id===id) :
+    state.project.units.filter(x=>[s.source.unitId,s.target.unitId].includes(x.id));
+  fitPoints(points);
+}
 const defaultStatusMessage = $('#status-message').textContent;
 const snap = (value) => Math.round(value / 20) * 20;
 const clone = (value) => structuredClone(value);
 const node = (tag, className, text) => { const item = document.createElement(tag); if (className) item.className = className; if (text !== undefined) item.textContent = text; return item; };
 const format = (value, decimals = 3) => Number.isFinite(value) ? value.toLocaleString('en-US', { maximumFractionDigits: decimals }) : '—';
-let state, selection = null, busy = false, drag = null, pendingPort = null, dock = 'streams', showValues = true;
+let state, selection = null, busy = false, drag = null, pendingPort = null, dock = 'streams', showValues = !nickelStudio;
 let selectedUnits = new Set();
 let issueHighlight = null;
 let boxSelect = false;
@@ -109,7 +117,7 @@ function schedulePoll() {
     try {
       const latest = await request('/api/v3/workspace');
       if (!busy && !drag && (latest.revision !== state?.revision || latest.run.runId !== state?.run.runId || latest.run.status !== state?.run.status || latest.run.stage !== state?.run.stage || latest.workerBusy !== state?.workerBusy)) {
-        state = latest; if (state.run.status === 'error') dock = 'issues';
+        state = latest; if (state.run.status === 'error') dock = 'issues'; else if(nickelStudio && state.run.status==='completed' && dock==='issues')dock='streams';
         if (selection && !state.project[selection.kind === 'unit' ? 'units' : 'streams'].some(item => item.id === selection.id)) selection = null;
         selectedUnits = new Set([...selectedUnits].filter(id => state.project.units.some(unit => unit.id === id)));
         render();
@@ -127,7 +135,7 @@ function updateControls() {
   $('#run').textContent = running() ? `◌ ${taskStatusText(state.task?.status ?? state.run.status) ?? 'Running'}…` : '▶ Run';
   $('#cancel-run').hidden = !running();
   $('#cancel-run').disabled = busy || (state?.task?.status ?? state?.run?.status) === 'cancelling';
-  $('#run').title = state?.canRun ? (globalThis.auraRequest ? 'Run on this computer in a browser Worker' : 'Run the DWSIM steady-state simulation') : 'Resolve model issues before running';
+  $('#run').title = nickelStudio ? 'Solve the current nickel sulfate flowsheet' : state?.canRun ? (globalThis.auraRequest ? 'Run on this computer in a browser Worker' : 'Run the DWSIM steady-state simulation') : 'Resolve model issues before running';
   for (const id of ['load-template', 'import', 'check', 'open-project-library']) $(`#${id}`).disabled = locked || !state;
   $('#export').disabled = !state || busy;
   $('#export-flowsheet').disabled = !state || busy;
@@ -159,14 +167,16 @@ function render() {
   $('#run-state').style.color = status === 'completed' ? '#178e7d' : status === 'error' ? '#bd625b' : '#81949f';
   $('#canvas-empty').hidden = state.project.units.length > 0;
   $('#selection-status').textContent = selectedUnits.size > 1 ? `Selected ${selectedUnits.size} units` : selection ? `Selected ${selection.kind === 'unit' ? 'Unit' : 'Stream'}` : 'Project settings';
-  renderTree(); renderCanvas(); renderInspector(); renderDock(); updateControls(); updateModelingGuide();
+  renderTree(); renderCanvas(); renderInspector(); renderDock(); updateControls(); if(nickelStudio)nickelStudio.render(state,focusNickel);else updateModelingGuide();
 }
 function browserAllowsUnit(type) {
+  if(nickelStudio)return false;
   const capabilities = globalThis.auraBrowserCapabilities;
   return !capabilities || capabilities.units.includes(type)
     && (capabilities.propertyMethodUnits?.[state?.project.propertyMethod]?.includes(type) ?? true);
 }
 function renderPalette() {
+  if(nickelStudio)return;
   for (const [type, info] of Object.entries(TYPES)) {
     const button = node('button', 'palette-item');
     const icon = svg('svg', { viewBox: '-60 -65 120 130', 'aria-hidden': 'true' }); icon.append(symbol(type));
@@ -188,16 +198,17 @@ function renderPalette() {
   }
 }
 function renderTree() {
-  const tree = $('#object-tree'); tree.replaceChildren();
+  const tree = $('#object-tree'), scrollTop=tree.scrollTop; tree.replaceChildren();
   for (const unit of state.project.units) {
     const button = node('button', `tree-item${selectedUnits.has(unit.id) ? ' selected' : ''}`);
     const identity = node('span', 'tree-object-label'); identity.append(node('strong', '', unit.tag), node('small', '', TYPES[unit.type].label));
     const icon = svg('svg', { class: 'tree-icon', viewBox: '-65 -70 130 140', 'aria-hidden': 'true' }); icon.append(symbol(unit.type));
     button.append(icon, identity, statusBadge(unitStatus(state, unit)));
-    button.addEventListener('click', (event) => select('unit', unit.id, event.shiftKey)); tree.append(button);
+    button.addEventListener('click', (event) => nickelStudio && !event.shiftKey ? focusNickel('unit',unit.id) : select('unit', unit.id, event.shiftKey)); tree.append(button);
   }
+  tree.scrollTop=scrollTop;
 }
-function setView() { canvas.setAttribute('viewBox', `${view.x} ${view.y} ${view.width} ${view.height}`); $('#zoom-value').textContent = `${Math.round(canvas.clientWidth / view.width * 100)}%`; }
+function setView() { if(nickelStudio)canvas.classList.toggle('ni-overview',canvas.clientWidth/view.width < .62); canvas.setAttribute('viewBox', `${view.x} ${view.y} ${view.width} ${view.height}`); $('#zoom-value').textContent = `${Math.round(canvas.clientWidth / view.width * 100)}%`; }
 function fit() {
   if (!state) return;
   fitPoints([...state.project.units, ...state.project.streams.flatMap((stream) => stream.waypoints || [])]);
@@ -373,6 +384,7 @@ async function rotateSelected() {
   await save(project, `Rotated ${selectedUnits.size} units 90° clockwise`);
 }
 async function duplicateSelected() {
+  if(nickelStudio)return toast('Nickel models use a fixed equipment set. You can reconnect streams.');
   if (selection?.kind !== 'unit' || busy || running()) return;
   const copied = duplicateUnits(state.project, selectedUnits);
   selectedUnits = copied.ids; selection = { kind: 'unit', id: [...selectedUnits].at(-1) };
@@ -391,6 +403,11 @@ async function connectPort(unitId, portName) {
   if (issueHighlight) { clearIssueHighlight(); renderCanvas(); renderInspector(); }
   const unit = state.project.units.find((item) => item.id === unitId), port = TYPES[unit.type].ports.find((item) => item.name === portName);
   const occupied = state.project.streams.some((stream) => [stream.source, stream.target].some((end) => end.unitId === unitId && end.port === portName));
+  if (occupied && nickelStudio) {
+    pendingPort=null;
+    const edge=state.project.streams.find(s=>[s.source,s.target].some(e=>e.unitId===unitId&&e.port===portName));
+    select('stream',edge.id);return;
+  }
   if (occupied) { toast('This port is connected. Select its stream to edit the connection.'); return; }
   if (!pendingPort) {
     if (port.direction !== 'out') { toast('Select an upstream outlet first.'); return; }
@@ -398,8 +415,9 @@ async function connectPort(unitId, portName) {
   }
   if (port.direction !== 'in') { pendingPort = { unitId, port: portName }; renderCanvas(); return; }
   if (pendingPort.unitId === unitId) { toast('Cannot connect a unit to itself.'); return; }
-  const project = clone(state.project), id = nextId('s');
-  project.streams.push({ id, tag: nextTag('S', project.streams), source: pendingPort, target: { unitId, port: portName }, waypoints: [], provenance: 'User input' });
+  const project = clone(state.project), original=nickelStudio?.original(pendingPort);
+  const id = original && !project.streams.some(x=>x.id===original.id) ? original.id : nextId('s');
+  project.streams.push({ id, tag: original?.tag || nextTag('S', project.streams), source: pendingPort, target: { unitId, port: portName }, waypoints: [], provenance: 'User input' });
   selection = { kind: 'stream', id }; selectedUnits.clear(); pendingPort = null;
   await save(project, 'Stream connected');
 }
@@ -469,12 +487,21 @@ function renderInspector() {
   pipeRating?.destroy(); pipeRating = null;
   quantityFields = [];
   const panel = $('#inspector-content'); beginInspector(panel, `${selection?.kind}:${selection?.id}`);
+  if(globalThis.auraNickelStudio && selectedUnits.size<=1){
+    const same=panel.dataset.nickelId===(selection?.id||'');
+    const scroll=same?Number(panel.dataset.lastScroll||0):0;
+    panel.dataset.nickelId=selection?.id||'';
+    panel.onscroll=()=>panel.dataset.lastScroll=panel.scrollTop;
+    nickelStudio.inspector({panel,state,selection,save,focus:focusNickel,resize:symbolControls,rotate:rotateSelected,remove:deleteSelected,toast,fit});
+    panel.scrollTop=scroll;return;
+  }
   if (selectedUnits.size > 1) {
     $('#inspector-title').setAttribute('translate', 'yes'); $('#inspector-title').textContent = `Selected ${selectedUnits.size} units`; $('#inspector-kind').textContent = 'SELECTION';
     panel.append(node('p', 'inspector-subtitle', state.project.units.filter((unit) => selectedUnits.has(unit.id)).map((unit) => unit.tag).join(' · ')));
     notice(panel, 'Drag a selected unit to move the group. Shift+click to adjust the selection. Copy includes internal streams.');
     const buttons = node('div', 'group-actions');
     for (const [text, action] of [['Rotate 90° clockwise', rotateSelected], ['Copy selected units', duplicateSelected], ['Delete selected units', deleteSelected], ['Clear selection', () => select(null)]]) { const button = node('button', text.startsWith('Delete') ? 'danger' : '', text); button.addEventListener('click', action); buttons.append(button); }
+    if(nickelStudio){buttons.children[2].remove();buttons.children[1].remove()}
     panel.append(buttons);
     section(panel, 'Align unit centers');
     const alignment = node('div', 'alignment-actions');
@@ -1381,6 +1408,7 @@ async function saveLibraryProject(update) {
   finally { buttons.forEach((button) => button.disabled = false); renderSavedProjects(); }
 }
 async function deleteSelected() {
+  if(nickelStudio && selection?.kind==='unit')return toast('Select a stream to disconnect or reassign its destination.');
   if (!selection || busy || running()) return;
   const project = clone(state.project);
   if (selection.kind === 'unit') { project.units = project.units.filter((unit) => !selectedUnits.has(unit.id)); project.streams = project.streams.filter((stream) => !selectedUnits.has(stream.source.unitId) && !selectedUnits.has(stream.target.unitId)); }
@@ -1471,6 +1499,7 @@ function focusRunCheck(check, unit, stream) {
 function renderDock() {
   const content = $('#dock-content'); content.replaceChildren();
   for (const key of ['streams', 'issues', 'units', 'balance']) $(`#tab-${key}`).classList.toggle('active', dock === key);
+  if(nickelStudio)return nickelStudio.dock(content,dock,state,focusNickel);
   if (dock === 'balance') { renderBalance(content); return; }
   if (dock === 'issues') {
     if (!state.issues.length) content.append(node('div', 'dock-empty', state.run?.status === 'completed' ? `Model and calculation validated · ${state.run.report.checkState.checks.length} checks` : 'Model structure and specifications passed.'));
@@ -1666,11 +1695,21 @@ setupResultsExpansion($('#expand-results'), $('.results-dock'));
 setupPanelResizing($('.workspace'));
 $('#inspector-content').addEventListener('invalid', event => event.target.closest('details')?.setAttribute('open', ''), true);
 for (const key of ['streams', 'issues', 'units', 'balance']) $(`#tab-${key}`).addEventListener('click', () => { dock = key; renderDock(); });
-$('#load-template').addEventListener('click', async () => { selection = null; selectedUnits.clear(); await mutate('/api/v3/template', { template: $('#template').value }, 'Template loaded · Undo restores the previous flowsheet.'); fit(); });
+$('#load-template').addEventListener('click', async () => {
+  const selectedTemplate=$('#template').value;
+  if(['nickel-ASC','nickel-MVR'].includes(selectedTemplate)){
+    const route=selectedTemplate.slice(7);
+    if(state.project.route!==route){location.href='./simulator.html?nickel='+route;return;}
+    if(!nickelStudio.confirmReset())return;
+    selection=null;selectedUnits.clear();
+    if(await save(structuredClone(nickelStudio.baselineReset()))){fit();$('#run').click()}return;
+  }
+  if(nickelStudio){location.href='./simulator.html?template='+encodeURIComponent(selectedTemplate);return;}
+  selection = null; selectedUnits.clear(); await mutate('/api/v3/template', { template: $('#template').value }, 'Template loaded · Undo restores the previous flowsheet.'); fit(); });
 $('#export').addEventListener('click', async () => {
   if (globalThis.auraRequest) {
     const project = await request('/api/v3/project/export'), url = URL.createObjectURL(new Blob([JSON.stringify(project, null, 2)], { type: 'application/json' }));
-    const link = node('a'); link.href = url; link.download = 'lunaV0.1-project.json'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const link = node('a'); link.href = url; link.download = nickelStudio ? 'AURA-NiSO4-'+state.project.route+'.json' : 'lunaV0.1-project.json'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   } else { const anchor = node('a'); anchor.href = '/api/v3/project/export'; anchor.download = 'aura-project.json'; anchor.click(); }
 });
 $('#export-flowsheet').addEventListener('click', () => exportFlowsheet(canvas, state.project.name));
@@ -1709,7 +1748,7 @@ $('#open-saved-project').addEventListener('click', async () => {
 $('#import').addEventListener('click', () => $('#import-file').click());
 $('#import-file').addEventListener('change', async (event) => {
   const file = event.target.files[0]; if (!file) return;
-  try { const project = JSON.parse(await file.text()); selection = null; selectedUnits.clear(); await mutate('/api/v3/project/import', project, 'Project imported · Undo restores the previous flowsheet.'); fit(); } catch (error) { toast(`Import failed: ${error.message}`, true); }
+  try { const project = nickelStudio ? await nickelStudio.load(file) : JSON.parse(await file.text()); if(!project){event.target.value="";return} selection = null; selectedUnits.clear(); await mutate('/api/v3/project/import', project, 'Project imported · Undo restores the previous flowsheet.'); fit(); } catch (error) { toast(`Import failed: ${error.message}`, true); }
   event.target.value = '';
 });
 document.addEventListener('keydown', (event) => {
@@ -1727,23 +1766,25 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Delete' || event.key === 'Backspace') { event.preventDefault(); deleteSelected(); }
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') { event.preventDefault(); (event.shiftKey ? $('#redo') : $('#undo')).click(); }
 });
-const updateModelingGuide = setupModelingGuide({ getState: () => state,
+const updateModelingGuide = nickelStudio ? null : setupModelingGuide({ getState: () => state,
   openProject: () => { select(null); openPanel('inspector'); },
   openEquipment: () => openPanel('library'),
   openChecks: () => { $('#tab-issues').click(); if ($('#expand-results').getAttribute('aria-expanded') !== 'true') $('#expand-results').click(); },
   openResults: () => { $('#tab-streams').click(); if ($('#expand-results').getAttribute('aria-expanded') !== 'true') $('#expand-results').click(); } });
+if(!nickelStudio){
 setupStudy({ request, getState: () => state, toast });
 setupElectrolytes(request);
 setupDesignSpec({ request, getState: () => state, mutate, toast });
 setupRunHistory({ request, getState: () => state, mutate, toast,
   onRestore: () => { selection = null; selectedUnits.clear(); pendingPort = null; render(); fit(); } });
+}
 new ResizeObserver(() => { if (canvas.clientWidth > 0 && canvas.clientHeight > 0) { view.height = view.width * canvas.clientHeight / canvas.clientWidth; setView(); } }).observe(canvas);
-setupLanguageToggle($('.appbar-right'));
+setupLanguageToggle($('.appbar-right'), nickelStudio ? {storage:nickelStudio.language} : {});
 renderPalette();
 const updateAfterAI = async () => {
   state = await request('/api/v3/workspace'); pendingPort = null; selection = null; selectedUnits.clear(); clearIssueHighlight(); render(); schedulePoll();
 };
-setupWorkbenchAssistant({ request, onUpdate: updateAfterAI });
+if(!nickelStudio) setupWorkbenchAssistant({ request, onUpdate: updateAfterAI });
 window.addEventListener('aura-workspace-update', () => updateAfterAI().catch(error => toast(error.message, true)));
 try { const [workspace, thermo] = await Promise.all([request('/api/v3/workspace'), request('/api/v3/thermo-options')]); state = workspace; thermoOptions = thermo.options; compoundCatalog = thermo.catalog; compoundMetadata = thermo.metadata ?? {}; render(); fit(); schedulePoll(); }
 catch (error) { $('#save-status').textContent = 'Connection failed'; $('#status-message').textContent = error.message; toast(error.message, true); }

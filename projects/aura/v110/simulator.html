@@ -4,8 +4,8 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AURA · Simulator</title>
   <link rel="stylesheet" href="./workbench.css"><link rel="stylesheet" href="./ai-ui.css">
-  <script type="module" src="./browser-runtime.js"></script>
-</head>
+  <script type="module" src="./browser-runtime.js?v=ni1"></script>
+<link rel="stylesheet" href="./nickel/studio.css"></head>
 <body>
   <header class="appbar">
     <a class="brand" href="./simulator.html" aria-label="AURA Simulator">
@@ -16,7 +16,7 @@
     <div class="appbar-right"><span class="engine-badge">DWSIM · v110 PREVIEW</span><button id="open-ai-assistant" title="Operate this project with your AI">AI Assistant</button><a href="./index.html?chat" title="Return to chat" aria-label="Return to chat">Chat ↗</a></div>
   </header>
   <nav class="commandbar" aria-label="Project and calculation controls">
-    <details class="command-menu"><summary>Project</summary><div class="command-menu-content"><a class="ni-menu" href="../../niso4-plant/nickel.html" target="_blank" rel="noopener">NiSO₄ · Crystallization ↗</a><div class="command-group"><label class="sr-only" for="template">Project template</label><select id="template"><option value="blank">Blank project · Water</option>
+    <details class="command-menu"><summary>Project</summary><div class="command-menu-content"><a class="ni-menu" href="./simulator.html?nickel=ASC">NiSO₄ · 丙酮 ASC</a><a class="ni-menu" href="./simulator.html?nickel=MVR">NiSO₄ · 水系 MVR</a><a class="ni-menu" href="../../niso4-plant/nickel.html" target="_blank" rel="noopener">路线对比 ↗</a><div class="command-group"><label class="sr-only" for="template">Project template</label><select id="template"><option value="nickel-ASC">NiSO₄ · ASC</option><option value="nickel-MVR">NiSO₄ · MVR</option><option value="blank" selected>Blank project · Water</option>
 <option value="m1">Water heating</option>
 <option value="student-thermal-train">Water thermal train · 10 blocks</option>
 <option value="solids">Calcite slurry separation</option>
@@ -36,7 +36,7 @@
 <option value="methane-reforming">Methane conversion · Validated case</option>
 <option value="precooling-alkanes">Hot alkane feed · Precooling</option>
 <option value="precooling-lpg">Hot LPG feed · Precooling</option></select><button id="load-template">Load template</button></div><div class="command-group"><button id="open-project-library">Project library</button><button id="open-run-history">Run history</button><button id="import">Import</button><button id="export">Export</button><input id="import-file" type="file" accept=".json,application/json" hidden></div></div></details><details class="command-menu"><summary>Analyze</summary><div class="command-menu-content"><button id="open-electrolytes">Electrolytes</button><button id="open-study">Sensitivity</button><button id="open-design-spec">Design Spec</button><button id="open-engineering-report" disabled>Report</button></div></details><div class="command-group"><button id="undo" title="Undo Ctrl+Z">↶ <span>Undo</span></button><button id="redo" title="Redo Ctrl+Shift+Z">↷ <span>Redo</span></button></div>
-    <div class="command-spacer"></div><div class="solve-actions"><span id="save-status" class="save-status" role="status">Connecting…</span><button id="check">Check model</button><button id="cancel-run" hidden>Cancel run</button><button id="run" class="run-button">▶ Run flowsheet</button></div>
+    <nav class="ni-switch ni-general"><a href="?nickel=ASC">NiSO₄ · ASC</a><a href="?nickel=MVR">MVR</a></nav><div class="command-spacer"></div><div class="solve-actions"><span id="save-status" class="save-status" role="status">Connecting…</span><button id="check">Check model</button><button id="cancel-run" hidden>Cancel run</button><button id="run" class="run-button">▶ Run flowsheet</button></div>
   </nav>
   <main class="workspace">
     <aside class="library">

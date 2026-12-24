@@ -31,6 +31,15 @@ export const TYPES = {
   heat_exchanger: { label: 'Heat exchanger', code: 'HEAT EXCHANGER', prefix: 'HX', ports: [{ name: 'hot_in', label: 'Hot inlet', x: -60, y: -20, dx: -1, dy: 0, direction: 'in' }, { name: 'hot_out', label: 'Hot outlet', x: 60, y: -20, dx: 1, dy: 0, direction: 'out' }, { name: 'cold_in', label: 'Cold inlet', x: 60, y: 20, dx: 1, dy: 0, direction: 'in' }, { name: 'cold_out', label: 'Cold outlet', x: -60, y: 20, dx: -1, dy: 0, direction: 'out' }] },
 };
 export function symbol(type) {
+  const equipmentType = TYPES[type];
+  if (equipmentType?.icon) {
+    const shape = symbol(equipmentType.icon);
+    if (equipmentType.icon === 'mixer' && equipmentType.ports.length === 4)
+      shape.append(svg('path',{d:'M-50 0H-28',fill:'none'}));
+    if (equipmentType.icon === 'cstr' && equipmentType.ports.length === 3)
+      shape.append(svg('path',{d:'M-50 -26H-27',fill:'none'}));
+    return shape;
+  }
   const group = svg('g', { class: 'symbol' });
   const path = (d) => group.append(svg('path', { d, fill: 'none' }));
   if (type === 'feed' || type === 'product') {
@@ -153,8 +162,8 @@ export function routeStream(stream, units) {
     ys.push(unit.y - 90 * scale, unit.y + (scale > 1 ? 108 : 90) * scale);
   }
   const candidates = [];
-  for (const x of xs) candidates.push([a, start, { x, y: start.y }, { x, y: end.y }, end, b]);
-  for (const y of ys) candidates.push([a, start, { x: start.x, y }, { x: end.x, y }, end, b]);
+  for (const x of new Set(xs)) candidates.push([a, start, { x, y: start.y }, { x, y: end.y }, end, b]);
+  for (const y of new Set(ys)) candidates.push([a, start, { x: start.x, y }, { x: end.x, y }, end, b]);
   const score = (points) => {
     let cost = points.length * 8;
     for (let i = 1; i < points.length; i++) {
@@ -162,7 +171,7 @@ export function routeStream(stream, units) {
       cost += Math.abs(p.x - q.x) + Math.abs(p.y - q.y);
       for (const unit of units) {
         const sideways = unit.rotation === 90 || unit.rotation === 270;
-        const box = ['flash', 'three_phase_separator', 'conversion_reactor', 'equilibrium_reactor', 'gibbs_reactor'].includes(unit.type) ? [29, 47] : unit.type === 'heat_exchanger' ? [48, 34] : [36, 36];
+        const box = unit.type.startsWith('ni_') ? [56, 61] : ['flash', 'three_phase_separator', 'conversion_reactor', 'equilibrium_reactor', 'gibbs_reactor'].includes(unit.type) ? [29, 47] : unit.type === 'heat_exchanger' ? [48, 34] : [36, 36];
         const scale = symbolScale(unit);
         const halfW = box[sideways ? 1 : 0] * scale, halfH = box[sideways ? 0 : 1] * scale;
         if (p.x === q.x && p.x > unit.x - halfW && p.x < unit.x + halfW && Math.max(p.y, q.y) > unit.y - halfH && Math.min(p.y, q.y) < unit.y + halfH) cost += 100000;
@@ -171,7 +180,7 @@ export function routeStream(stream, units) {
     }
     return cost;
   };
-  return candidates.map(compactPath).sort((p, q) => score(p) - score(q))[0];
+  return candidates.map(compactPath).map(p=>({p,cost:score(p)})).reduce((a,b)=>a.cost<=b.cost?a:b).p;
 }
 export const pathData = (points) => points.map((point, index) => `${index ? 'L' : 'M'}${point.x} ${point.y}`).join(' ');
 
@@ -202,5 +211,5 @@ export function placeStreamLabel(points, tag, units, occupied = []) {
       - Math.max(candidate.y - height / 2, box.y - box.height / 2 - 4));
     return sum + w * h;
   }, 0);
-  return candidates.sort((a, b) => overlap(a) - overlap(b))[0];
+  return candidates.map(p=>({p,cost:overlap(p)})).reduce((a,b)=>a.cost<=b.cost?a:b).p;
 }

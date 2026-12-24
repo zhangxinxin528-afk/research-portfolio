@@ -435,13 +435,19 @@ export function createBrowserRuntime({ storage = globalThis.localStorage, capabi
 }
 
 if (typeof document !== 'undefined' && document.querySelector('#flowsheet')) {
-  const runtime = createBrowserRuntime();
   const url = new URL(location.href);
+  const nickelRoute = url.searchParams.get('nickel');
+  if (['ASC','MVR'].includes(nickelRoute)) {
+    const { mount } = await import('./nickel/studio.js');
+    globalThis.auraNickelStudio = mount(nickelRoute);
+  } else {
+  const runtime = createBrowserRuntime();
   if (url.searchParams.has('template')) { url.searchParams.delete('template'); history.replaceState(null, '', url); }
   globalThis.auraBrowserCapabilities = browserCapabilities;
   globalThis.auraRequest = runtime.request;
   const { createBrowserAITools } = await import('./browser-ai-tools.js');
   globalThis.auraAI = createBrowserAITools({ request: runtime.request, capabilities: browserCapabilities });
   document.querySelector('#browser-external-ai').hidden = false;
-  await import('./workbench.js');
+  }
+  await import('./workbench.js?v=ni1');
 }

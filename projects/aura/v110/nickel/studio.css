@@ -1,0 +1,54 @@
+.nickel-mode :is(#palette,#open-kinetics,#open-project-library,#open-run-history,#open-ai-assistant,.library .section-label:not(.object-label),[hidden]) {display:none!important}
+.nickel-mode .object-tree{max-height:none;flex:1}
+.nickel-mode .library,.nickel-mode .inspector{background:#fff}
+.nickel-mode .command-menu-content{max-height:75vh;overflow:auto}
+.nickel-mode .command-menu-content .ni-menu{margin:0;padding:7px 10px}
+.ni-switch{display:flex;align-items:center;margin-right:8px;gap:2px;background:#eff3f9;padding:3px;border-radius:8px}
+.ni-switch a{font-size:12px;padding:5px 11px;color:#425675;text-decoration:none;border-radius:6px}
+.ni-switch a.current{color:#1654ad;font-weight:650;background:white;box-shadow:0 1px 3px #14284618}
+.ni-search{padding:9px;border:1px solid #d5deeb;background:#f8fafd;border-radius:6px;min-width:0;margin:8px 11px;font-size:12px}
+.ni-summary{display:flex;gap:16px;align-items:center;min-height:39px;padding:4px 12px;font-size:11px;color:#536987;border-bottom:1px solid #dee5ee;background:white;white-space:nowrap;overflow-x:auto;flex:none}
+.ni-summary b{color:#152f53;font-size:12px;font-weight:600}
+.ni-summary select{margin-left:auto;color:#27497c;border:1px solid #d8e3f2;border-radius:5px;font:inherit;padding:5px;max-width:155px}
+.ni-summary .ni-mode{background:#e8f4f3;color:#0e7065;border:0;padding:5px 9px;border-radius:6px;font-size:11px}
+.ni-summary .ni-problem{color:#ab4912;text-align:left;overflow:hidden;text-overflow:ellipsis}
+.nickel-mode .ni-overview .equipment-tag{font-size:22px;paint-order:stroke;stroke:white;stroke-width:6px;fill:#173c6d}
+.nickel-mode .ni-overview .equipment-type,.nickel-mode .ni-overview .equipment-status text,.nickel-mode .ni-overview .stream:not(.selected):not(:hover) :is(.stream-label,.stream-label-bg){display:none}
+.nickel-mode .ni-overview .symbol{stroke-width:3.5}
+.nickel-mode .ni-overview .stream-line{stroke-width:2.6}
+.nickel-mode .ni-overview .equipment-status circle{r:6px;transform:translate(-17px,24px)}
+.nickel-mode .ni-overview .tone-success circle,.nickel-mode .canvas-legend,.nickel-mode .ni-general{display:none}
+.nickel-mode .ni-overview .equipment-tag,.nickel-mode .equipment-type,.nickel-mode .equipment-tag{paint-order:stroke;stroke:white;stroke-width:4px}
+.nickel-mode .equipment:is([data-unit="ASC"],[data-unit="FILTER"],[data-unit="RECOV"],[data-unit="E-BULK"],[data-unit="E-FIN"],[data-unit="WREC"]) .symbol{fill:#e2eefc;stroke:#1753a6}
+.nickel-mode .equipment:is([data-unit="FEED"],[data-unit="PRODUCT"]) .symbol{fill:#e1f4ec;stroke:#127564}
+.nickel-mode .stream:is([data-stream="RETURN"],[data-stream="AQCOLD"],[data-stream="SOLVENT"],[data-stream="WASHIN"],[data-stream="REC-P"],[data-stream="SACRET"],[data-stream="R-LOW"]) .stream-line{stroke:#0a9187}
+.nickel-mode .ni-overview .equipment-tag{font-size:24px}
+@media(max-width:850px){.ni-general{display:none}}
+.nickel-mode .ni-overview .port{r:6px}
+.nickel-mode .ni-overview .stream-hit{stroke-width:24}
+.nickel-mode .ni-overview .stream:hover .stream-line,.nickel-mode .ni-overview .stream.selected .stream-line{stroke:#165de0;stroke-width:5}
+.nickel-mode .ni-overview .stream-label{font-size:20px;paint-order:stroke;stroke:#fff;stroke-width:6px}
+.nickel-mode .ni-overview .resize-grip{stroke-width:2px;transform:scale(1.7)}
+.nickel-mode .ni-overview .symbol-resize rect:first-of-type{transform:scale(1.8)}
+.ni-form,.ni-form .inspector-group-content{display:flex;flex-direction:column;gap:9px;font-size:12px;min-width:0}
+.ni-form .inspector-group{margin:0}
+.ni-form .symbol-size-controls{margin:0}
+.ni-title{font-size:13px;font-weight:600}
+.ni-hint{margin:5px 0;color:#516889;line-height:1.6;font-size:12px}
+.ni-pair,.ni-field,.ni-tools{display:flex;align-items:center;justify-content:space-between;gap:7px;color:#334e73;min-width:0}
+.ni-pair b{font-weight:550;font-variant-numeric:tabular-nums;color:#142f54}
+.ni-field span{font-size:11px}
+.ni-field input,.ni-form select{min-width:0;font:inherit;height:32px;padding:4px 7px;background:white;border:1px solid #cfdaeb;color:#213e68;border-radius:5px}
+.ni-field :is(input,select){width:45%}
+.ni-tools button{flex:1}
+.nickel-mode .ni-btn,.nickel-mode .ni-apply{font-size:12px;line-height:1.4;border-radius:6px;border:1px solid #d3e0ef;padding:7px 10px;color:#2c538a;background:#fff}
+.nickel-mode .ni-apply{background:#245bb6;color:white;border:0;padding:10px;font-weight:600}
+.nickel-mode .ni-btn:hover{background:#eff6ff}
+.nickel-mode .ni-apply:hover{background:#1b4896}
+.nickel-mode .ni-link,.ni-compare{color:#1958ae;text-align:left;padding:4px;background:none;border:none;font-size:12px}
+.nickel-mode .ni-link:hover{text-decoration:underline}
+.nickel-mode .ni-danger{color:#ac4316}
+.ni-sample:not(:empty){background:#f0f7ff;border-radius:7px;padding:10px;display:grid;gap:6px}
+.ni-balance{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 24px;padding:14px;font-size:12px}
+.nickel-mode .dock-content>.ni-hint{padding:4px 12px}
+@media(max-width:900px){.nickel-mode .ni-reset,.nickel-mode .engine-badge{display:none}.ni-summary{gap:9px}.ni-switch a{padding:5px 7px}.nickel-mode .commandbar{flex-wrap:wrap;height:auto}}
