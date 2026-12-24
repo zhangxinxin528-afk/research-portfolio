@@ -1,0 +1,2983 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#142239">
+<meta name="description" content="AURA 六水合硫酸镍结晶工作台。在本机求解丙酮反溶剂和水系 MVR 工艺，查看物料、能量与成本。">
+<title>硫酸镍结晶 · AURA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23142239'/%3E%3Cpath d='M5 27L16 5L27 27M10 19H22M3 25C10 29 24 23 29 15' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<style>:root{font:100%/1.5 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;--bg:#eff3f7;--fg:#172b44;--sub:#54677f;--line:#dbe3eb;--nav:#142239;--blue:#1c59b5;--green:#00786c;--orange:#904709;--active:var(--blue);--pale:#eaf2ff;color:var(--fg);background:var(--bg);font-variant-numeric:tabular-nums}
+:root[data-active="MVR"]{--active:var(--green);--pale:#e0f5f0}
+*,*::before,*::after{box-sizing:border-box}
+body,h1,h2,h3,p,dl,dd{margin:0}
+body{min-width:320px}
+button,input,select{font:inherit;color:inherit;font-variant-numeric:tabular-nums}
+button,select{cursor:pointer}
+a{color:inherit;text-decoration:none}
+button,select,input{font-size:.875rem;border:1px solid #cdd8e4;border-radius:6px;min-height:34px;background:white;padding:5px 10px;max-width:100%}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;line-height:1.35;transition:background .12s,border-color .12s}
+button:hover:not(:disabled),select:hover:not(:disabled){background:#f3f7fc;border-color:#96a9c1}
+button:disabled,select:disabled,input:disabled{opacity:.57;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #528acf;outline-offset:2px}
+button.primary{background:var(--active);color:#fff;border:1px solid var(--active);font-weight:600;min-height:38px}
+button.primary:hover:not(:disabled){background:#123d7d;border-color:#123d7d}
+button.link,.iconBtn,.zoom button{color:var(--active);border:0;background:none;padding:4px 6px}
+button.link:hover:not(:disabled),button.iconBtn:hover:not(:disabled){background:var(--pale)}
+[hidden]{display:none!important}
+h1,h2,h3{font-weight:600}
+h2{font-size:1rem;display:flex;align-items:center;gap:8px;line-height:1.45}
+h3{font-size:1.06rem}
+small,.sub,.footnote,footer{font-size:.8125rem;font-weight:400;color:var(--sub)}
+.amber{color:var(--orange);font-weight:600}
+.icon{display:inline-block;width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em}
+.top,.bar,.top-actions,.routes,.spread,.tools,.section-title,.dialog-top,.dialog-actions,.path,.selectWrap,.zoom,.legend,.costKeys{display:flex;align-items:center}
+.top,.bar{padding:0 max(22px,calc((100vw - 1756px)/2));gap:22px}
+.top{height:56px;background:var(--nav);color:white}
+.brand{font-family:"Segoe UI",sans-serif;font-weight:650;font-size:1.09rem;letter-spacing:.18em;display:inline-flex;gap:9px;align-items:center}
+.brand svg{height:33px;width:33px;stroke:#e3efff;fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.brand path+path{stroke:#76b9ff}
+.top h1{font-size:1rem;display:flex;align-items:center;gap:13px;border-left:1px solid #ffffff36;padding-left:22px;letter-spacing:.03em}
+.top h1 span{font-size:.9rem;font-weight:400;color:#b1c2db;letter-spacing:.035em}
+.top-actions{margin-left:auto;font-size:.875rem;gap:9px}
+.top-actions .return{margin-right:12px;color:#cbd9ed}
+.top-actions button{background:transparent;color:#eaf3ff;border:1px solid #ffffff3b;height:33px;padding:5px 12px}
+.top-actions button:hover:not(:disabled){background:#ffffff1a;border-color:#ffffff77}
+.top-actions button:first-of-type{border-color:transparent}
+.top a:hover{color:white;text-decoration:underline}
+.bar{min-height:58px;background:white;box-shadow:0 1px 0 var(--line);justify-content:space-between}
+.routes{padding:3px;background:#edf2f7;border-radius:8px;gap:2px}
+.routes button{background:transparent;border:0;border-radius:6px;padding:6px 16px;min-height:32px;color:#4f637a;font-weight:500;gap:7px}
+.routes button[aria-pressed=true]{color:var(--active);background:#fff;font-weight:600;box-shadow:0 1px 4px #182f4b24}
+.spot,.status:before{display:inline-block;content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+[data-route=MVR] .spot{background:var(--green)}
+.status{font-size:.875rem;color:var(--sub);display:inline-flex;align-items:center;gap:9px;margin-left:auto}
+.status:before{box-shadow:0 0 0 4px #3489f318}
+.status.ok:before{background:#09916f;box-shadow:0 0 0 4px #35b98c1c}
+.status.pending:before{background:#c57722;box-shadow:0 0 0 4px #c577221f}
+.status.bad:before{background:#b63730;box-shadow:0 0 0 4px #b637301a}
+main{max-width:1800px;margin:auto;padding:16px 22px 24px;display:grid;grid-template-columns:clamp(298px,22vw,338px) minmax(0,1fr);align-items:start;gap:17px}
+#params,.pane,.kpis,nav{background:white;border:1px solid var(--line);border-radius:10px;min-width:0;box-shadow:0 1px 2px #122e4505}
+#params{display:flex;flex-direction:column;position:sticky;top:12px;height:calc(100dvh - 146px);min-height:486px;overflow:hidden}
+.section-title,.dialog-top{padding:11px 17px;border-bottom:1px solid var(--line);min-height:50px;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.section-title h2 .icon{color:var(--active)}
+.section-title select{font-size:.875rem;min-height:32px}
+#params>.section-title{padding:9px 13px 9px 17px}
+#toggleParams,#closeParams,#scrim{display:none}
+#form{display:flex;flex-direction:column;flex:1;min-height:0}
+#fieldScroll{flex:1;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#cad6e4 transparent}
+.selectWrap{font-size:.875rem;gap:8px;padding:12px 16px;justify-content:space-between}
+.selectWrap select{width:calc(100% - 46px);text-overflow:ellipsis}
+.paramsGroup{border-top:1px solid #e6ecf2}
+.paramsGroup>div{padding:0 16px 10px}
+summary{font-size:.9rem;cursor:pointer;list-style:none;padding:12px 16px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";float:right;width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);margin:5px 4px 0 10px;color:#556680}
+details[open] summary:after{transform:rotate(-135deg);margin-top:8px}
+summary:hover{background:#f7f9fc}
+.field{display:grid;grid-template-columns:minmax(0,1fr) minmax(128px,49%);gap:4px;align-items:center;font-size:.875rem;min-height:41px;line-height:1.25;color:#354b64}
+.field>span:first-child{padding-right:4px}
+.value{display:flex;align-items:center;border:1px solid #cdd8e4;border-radius:6px;min-width:0;background:white;position:relative}
+.value:focus-within{border-color:var(--active);box-shadow:0 0 0 2px var(--pale)}
+.value:has(input[aria-invalid=true]){border-color:#b9372b}
+.value input{width:100%;min-width:0;min-height:31px;border:none;text-align:right;font-size:.875rem;color:var(--fg);padding:4px 7px;background:transparent;appearance:textfield;-moz-appearance:textfield;outline:none}
+.value input::-webkit-outer-spin-button,.value input::-webkit-inner-spin-button{appearance:none;margin:0}
+.value small{flex:none;padding-right:7px;font-size:.75rem}
+.field select{padding:4px 5px}
+.runbox{padding:10px 16px 15px;border-top:1px solid var(--line);background:#fff;box-shadow:0 -4px 12px #26487005}
+.runbox p{font-size:.8125rem;text-align:center;margin:0 0 8px;color:var(--sub)}
+.runbox button{width:100%;min-height:41px;font-size:.9375rem;gap:9px}
+.runbox .icon{fill:white;width:16px}
+.work{min-width:0}
+nav{display:flex;gap:4px;padding:0 12px;overflow-x:auto;scrollbar-width:thin}
+nav button{position:relative;background:transparent;border:0;border-radius:0;color:#526682;min-height:50px;padding:0 clamp(8px,1vw,20px);gap:7px;font-size:.925rem}
+nav button[aria-pressed=true]{color:var(--active);font-weight:600}
+nav button[aria-pressed=true]:after{content:"";height:3px;position:absolute;bottom:0;left:8px;right:8px;background:var(--active);border-radius:4px 4px 0 0}
+#body{display:grid;grid-template-columns:100%;margin-top:13px;gap:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);padding:16px 0 15px}
+.kpis>div{padding:0 clamp(14px,1.55vw,28px)}
+.kpis>div+div{border-left:1px solid var(--line)}
+.cap{font-size:.875rem;color:var(--sub);margin-bottom:5px}
+.kval{line-height:1.28;white-space:nowrap;font-size:.875rem;color:var(--sub)}
+.kval strong,.lead b{font-size:clamp(1.37rem,1.9vw,1.82rem);font-weight:600;letter-spacing:-.03em;color:var(--fg)}
+.kpis>div:first-child strong,.lead b{color:var(--active)}
+.kval span{padding-left:3px}
+.pane{overflow:hidden}
+.sheet .section-title{padding-block:7px}
+.zoom{gap:2px}
+.zoom button{min-height:32px;color:#40546c;font-size:.875rem}
+.map{background:radial-gradient(#d5dfe9 .85px,transparent 1px) #fafcfe;background-size:17px 17px;overflow:auto;scrollbar-width:thin;max-height:70vh}
+.map svg{width:100%;display:block;min-width:840px;margin:auto;max-height:none;--main:#526c8c;--return:#2260be;--water:#0c8279;--waste:#92613a}
+.map .pipe{stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke:currentColor}
+.map .main{color:var(--main)}
+.map .return{color:var(--return)}
+.map .water{color:var(--water)}
+.map .waste{color:var(--waste)}
+.map .pipe.waste{stroke-dasharray:6 4}
+.head{fill:currentColor}
+.symbol{fill:#fff;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.symbol .light{fill:#dceaf8;stroke:none}
+.symbol .ink{stroke-width:2.5}
+.map text{font-size:14px;fill:currentColor;paint-order:stroke;stroke-width:4;stroke:#fafcfe;stroke-linejoin:round}
+.map .unit{color:#314e71;cursor:pointer}
+.map .unit text{text-anchor:middle}
+.map .unit-name{font-size:15px;font-weight:600;fill:var(--fg)}
+.map .unit-tag{font-size:13px;fill:var(--sub)}
+.unit .hit{fill:transparent}
+.unit.picked,.unit:hover,.unit:focus-visible{color:var(--active);outline:none}
+.unit.picked .symbol .light,.unit:hover .symbol .light{fill:var(--active);fill-opacity:.24}
+.unit.picked .hit,.unit:hover .hit,.unit:focus-visible .hit{fill:var(--pale);stroke:var(--active);stroke-width:1.4;fill-opacity:.95}
+.unit.picked .unit-name,.unit:hover .unit-name{fill:var(--active)}
+.unit.picked text,.unit:hover text,.unit:focus-visible text{stroke:var(--pale)}
+.map .tap{color:var(--sub);cursor:pointer}
+.map .tap:hover text,.map .tap:focus text{fill:var(--active);text-decoration:underline}
+.detailBox{fill:#f1f6fc;fill-opacity:.92;stroke:#c6d6e8;stroke-dasharray:5 4}
+.legend{gap:18px;padding:9px 16px;font-size:.8125rem;color:var(--sub);border-top:1px solid #e6ecf2;flex-wrap:wrap}
+.legend span,.costKeys span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend span:before{content:"";width:20px;border-top:2px solid #526c8c}
+.legend span.ret:before{border-color:#2260be}
+.legend span.water:before{border-color:#0c8279}
+.legend span.waste:before{border-color:#92613a;border-top-style:dashed}
+.legend small{margin-left:auto}
+.padded{padding:16px 18px}
+.compact{padding-block:9px}
+.path,.tools,.spread{gap:8px;flex-wrap:wrap}
+.spread{justify-content:space-between;font-size:.875rem}
+.path{font-size:.875rem;color:var(--sub);margin-bottom:14px}
+.chip{font:.82rem/1.35 Consolas,"Segoe UI",monospace;font-weight:600;min-height:26px;padding:3px 7px;color:var(--active);border-color:transparent;background:var(--pale);border-radius:4px}
+.pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:15px 20px}
+.pairs dt{font-size:.8125rem;color:var(--sub);margin-bottom:3px}
+.pairs dd{font-size:.9375rem;font-weight:600;overflow-wrap:anywhere}
+.note{display:flex;align-items:flex-start;gap:10px;font-size:.9rem;line-height:1.65;padding:12px 16px;border:1px solid #d5e0ed;background:#f8fbff;color:#455f7b;border-radius:8px}
+.note.warn{background:#fffaef;border-color:#efdfc2;color:#854605}
+.note .icon{margin-top:3px}
+.pane>.note{border:0;border-radius:0}
+.scroll{overflow:auto;scrollbar-width:thin}
+table{width:100%;font-size:.875rem;white-space:nowrap;border-collapse:separate;border-spacing:0;text-align:right}
+td,th{padding:10px 15px;border-bottom:1px solid #e7edf4}
+th{background:#f5f8fc;font-weight:500;color:#4e637d;position:sticky;top:0;z-index:1}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#fff}
+th:first-child{z-index:2;background:#f5f8fc}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#f6f9fc}
+.streams td{padding-block:7px}
+.scanTable td:nth-child(3){white-space:normal;min-width:10rem}
+.pane>.footnote,.linePad{padding:12px 18px}
+.fold{border-top:1px solid var(--line)}
+.plot{display:block;width:100%;max-width:980px;min-width:620px;margin:6px auto 16px}
+.plot line{stroke:#dbe4ed;stroke-width:1}
+.plot text{fill:#536781;font-size:13px}
+.plot path{stroke:var(--active);fill:none;stroke-width:2.5}
+.plot circle{fill:var(--active);stroke:white;stroke-width:1.6}
+.plot circle:hover{r:6}
+.scanForm{display:grid;grid-template-columns:2fr repeat(3,minmax(80px,1fr)) auto;gap:12px;align-items:end}
+.scanForm label{font-size:.875rem;color:var(--sub);display:grid;gap:5px;min-width:0}
+.scanForm input,.scanForm select{width:100%;min-width:0;min-height:38px}
+p.footnote{margin:8px 0 12px;font-size:.875rem;line-height:1.7}
+.lead{font-size:1.1rem;margin-bottom:16px}
+.costLine{display:grid;align-items:center;gap:10px;grid-template-columns:43px 1fr 100px;margin:10px 0;font-size:.9rem}
+.costLine strong{text-align:right}
+.track{height:20px;overflow:hidden;border-radius:3px;background:#f1f4f9;display:flex}
+.c0{background:#365c91}.c1{background:#889eca}.c2{background:#c48240}.c3{background:#00877c}.c4{background:#8595a3}
+.costKeys{gap:12px;flex-wrap:wrap;margin:12px 0;font-size:.82rem;color:#364d69}
+.costKeys i{display:inline-block;width:10px;height:10px;border-radius:2px}
+footer{padding:10px 2px}
+footer .link{font-size:inherit;min-height:24px;padding:3px}
+.empty{padding:70px 20px;text-align:center;background:white;border-radius:10px;color:var(--sub)}
+.empty .tools,.empty h2{justify-content:center;margin:14px 0}
+.update>.icon{width:32px;height:32px;color:var(--active)}
+.spinner{display:inline-block;width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--active);border-radius:100%;margin-right:12px;vertical-align:-3px;animation:rotate .8s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+dialog{padding:0;width:min(760px,94vw);max-width:96vw;max-height:90dvh;border:1px solid #bfd0e0;border-radius:12px;box-shadow:0 12px 55px #18283e40;background:white;color:var(--fg);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#15264072}
+.dialog-top{flex-wrap:nowrap}
+.dialog-top button{color:var(--sub)}
+#modal{overflow:auto;overscroll-behavior:contain}
+.dialog-actions{position:sticky;bottom:0;padding:14px 18px;gap:12px;background:white;justify-content:flex-end;border-top:1px solid var(--line);z-index:3}
+#modal .pairs{grid-template-columns:repeat(3,1fr)}
+#modal p{margin:0 0 12px;line-height:1.75}
+#modal .info h3{margin:20px 0 6px}
+#modal .info h3:first-child{margin-top:0}
+.exports{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.exports button{justify-content:space-between;font-size:.95rem;padding:13px 15px}
+.exports p{grid-column:1/-1}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;background:#142239;color:white;border-radius:8px;box-shadow:0 4px 18px #122e4526;z-index:9;padding:12px 20px;font-size:.9375rem}
+@media(min-width:1650px){.map svg{max-width:1650px}.map{max-height:635px}}
+@media(max-width:1280px){main{gap:12px;padding-inline:14px}nav{gap:0}nav button{padding-inline:10px;font-size:.875rem;gap:5px}.kval span{padding-left:0}.legend small{margin-left:0}.legend{gap:12px}.kpis>div{padding-inline:13px}}
+@media(max-width:1190px){nav button .icon{display:none}nav{justify-content:space-around}.kval strong{font-size:1.3rem}}
+@media(max-width:1099px){
+ main{display:block;padding:13px 15px}.top,.bar{padding:0 16px}
+ #toggleParams,#closeParams{display:inline-flex}
+ #scrim{display:block;background:#1422396b;position:fixed;inset:0;z-index:5}
+ #params{position:fixed;inset:0 auto 0 0;width:min(90vw,366px);z-index:6;border:0;border-radius:0;height:100dvh;min-height:0;display:none}
+ #params.open{display:flex}
+ .field{min-height:46px}.field input,.field select{font-size:1rem;min-height:37px}
+ .runbox{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ #reset{margin-left:auto}
+ .modal-open{overflow:hidden}
+ .bar{gap:12px}.legend small{margin-left:auto}.kval strong{font-size:1.4rem}
+ .map svg{min-width:860px}
+}
+@media(max-width:830px){
+ .top h1 span,.top-actions .return,.top-actions .wide{display:none}.top,.bar{gap:12px}.top h1{padding-left:12px}
+ .legend small{margin-left:0}
+ nav button{min-height:46px}nav{padding:0 6px;justify-content:space-between}
+ .kval strong{font-size:1.26rem}.kval{font-size:.8125rem}
+ .scanForm{grid-template-columns:repeat(3,minmax(0,1fr))}.scanForm label:first-child{grid-column:1/-1}.scanForm button{grid-column:1/-1}
+ .section-title{padding:10px 13px}.top-actions button{padding:6px 9px}
+}
+@media(max-width:670px){
+ .top,.bar{padding-inline:12px;gap:7px}.brand{font-size:.94rem;letter-spacing:.11em;gap:3px}.brand svg{width:26px;height:26px}
+ .top h1{font-size:.875rem;padding-left:9px;white-space:nowrap;letter-spacing:0}
+ .top-actions{gap:6px}.top-actions button{padding:4px 8px;min-height:35px;font-size:.875rem}
+ .top-actions button:not(:first-of-type) [data-icon],.wide{display:none}
+ #openInfo{padding-inline:6px}
+ .bar{display:grid;grid-template-columns:1fr auto;row-gap:5px;padding-block:10px 7px}
+ .routes{justify-self:stretch}.routes button{flex:1;min-height:32px;padding:4px 6px;font-size:.875rem;gap:5px}
+ .status{grid-column:1/-1;grid-row:2;margin:3px 4px 0;font-size:.8125rem}
+ main{padding:9px 10px 16px}
+ #body{gap:10px;margin-top:10px}
+ nav{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;justify-content:stretch;padding:0 4px}
+ nav button{padding:0 2px;min-height:38px;grid-column:span 3}
+ nav button:nth-child(n+5){grid-column:span 4;border-top:1px solid #e8edf4}
+ nav button[aria-pressed=true]:after{left:10px;right:10px}
+ .kpis{grid-template-columns:1fr 1fr;padding:0}
+ .kpis>div{padding:10px 13px}.kpis>div:nth-child(3){border-left:0}
+ .kpis>div:nth-child(n+3){border-top:1px solid var(--line)}
+ .cap{font-size:.875rem;margin-bottom:3px}.kval strong{font-size:1.31rem}
+ .sheet h2{flex-wrap:wrap;gap:3px 7px}
+ .sheet .section-title{gap:4px}.sheet h2 .sub{font-size:.75rem}
+ .zoom button{padding:3px 5px}
+ .legend{gap:7px 12px;padding:9px 12px;font-size:.75rem}.legend span:before{width:14px}.legend small{font-size:.75rem}
+ .pairs,#modal .pairs{grid-template-columns:repeat(2,1fr);gap:12px 14px}
+ .padded{padding:13px}.pairs dd{font-size:.875rem}
+ .costLine{grid-template-columns:34px 1fr 78px;font-size:.875rem}
+ .lead b{font-size:1.3rem}
+ .exports{grid-template-columns:1fr}
+ td,th{padding:10px 12px}
+ .inspector .section-title{align-items:flex-start;flex-direction:column}
+ .inspector select{width:100%}
+ .path .chip{min-height:32px}
+ .map{max-height:465px}
+ .map.portrait{max-height:none}
+ .map.portrait svg{min-width:0;max-width:421px}
+ .map.portrait .symbol{stroke-width:2.4}
+ .map.portrait .unit-tag{paint-order:stroke;stroke-width:4}
+ .map.portrait .unit.picked .hit{fill-opacity:.74}
+ .map.portrait .unit-tag{font-size:13px}
+ .section-title select,.scanForm input,.scanForm select{font-size:1rem;min-height:38px}
+ .spread label{display:grid;gap:5px}
+}
+@media(min-width:671px) and (max-width:920px){.map svg{min-width:0}}
+@media(max-width:374px){.brand{font-size:0}.top h1{border-left:0;padding-left:0}.kval span{display:block}.routes button{padding-inline:3px}.routes .spot{display:none}.legend{gap:7px}}
+#drop{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:10;background:#14223960}
+#drop>div{display:grid;gap:6px;max-width:90%;text-align:center;background:white;padding:28px 36px;border-radius:12px;outline:2px dashed var(--active);outline-offset:-9px;font-weight:600}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./index.html" aria-label="返回硫酸镍项目页" title="返回硫酸镍项目页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27L16 5L27 27M10 19H22"/><path d="M3 25C10 29 24 23 29 15"/></svg>AURA</a>
+  <h1>硫酸镍结晶 <span>NiSO₄·6H₂O</span></h1>
+  <div class="top-actions">
+    <a class="return" href="https://aura-luna-v01-xinyu.zxinxinyyy.chatgpt.site/simulator.html">模拟器 ↗</a>
+    <button id="openInfo" aria-label="模型说明和限制" title="模型说明和限制"><span data-icon="info"></span><span class="wide">说明</span></button>
+    <button id="openFile" aria-label="导入文件" title="导入 BKP、INP 或 JSON，也可拖放单个文件"><span data-icon="upload"></span>导入</button>
+    <button id="export" aria-label="导出项目和数据"><span data-icon="download"></span>导出</button>
+    <input id="file" type="file" accept=".json,.bkp,.inp" hidden>
+  </div>
+</header>
+<div class="bar">
+ <div role="group" class="routes" aria-label="选择工艺路线">
+  <button data-route="ASC" aria-pressed="true"><span class="spot"></span>丙酮反溶剂 <span class="wide">ASC</span></button>
+  <button data-route="MVR" aria-pressed="false"><span class="spot"></span>水系 MVR</button>
+ </div>
+ <span id="state" class="status" role="status">正在加载模型</span>
+ <button id="toggleParams" aria-controls="params" aria-expanded="false"><span data-icon="sliders"></span>参数</button>
+</div>
+<main>
+ <aside id="params" aria-label="模型输入">
+  <div class="section-title"><h2><span data-icon="sliders"></span>工艺参数</h2><button class="link" id="reset">恢复基准</button><button id="closeParams" aria-label="收起参数" class="iconBtn" data-icon="close"></button></div>
+  <form id="form" novalidate>
+   <div id="fieldScroll">
+    <div class="selectWrap"><label for="preset">工况</label><select id="preset"></select></div>
+    <div id="fields"></div>
+   </div>
+   <div class="runbox">
+    <p id="formMsg" aria-live="polite">同一原液，两条路线同时重算</p>
+    <button type="submit" class="primary" id="run"><span data-icon="play"></span>运行模拟</button>
+   </div>
+  </form>
+ </aside>
+ <div id="scrim" hidden></div>
+ <section class="work" aria-label="模拟结果">
+   <nav id="tabs" aria-label="分析视图"></nav>
+   <div id="body">
+     <noscript>需要开启 JavaScript 才能在本机运行模型。</noscript>
+     <p class="empty">正在求解两条结晶路线…</p>
+   </div>
+   <footer>按每吨 NiSO₄·6H₂O 干晶体计，压力为绝压。研究工况采用指定结晶与洗涤条件。<button class="link" data-do="info">查看模型边界</button></footer>
+ </section>
+</main>
+<dialog id="dialog" aria-labelledby="modalHeading"><div class="dialog-top"><h2 id="modalHeading"></h2><button id="closeModal" data-icon="close" class="iconBtn" aria-label="关闭"></button></div><div id="modal"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="drop" hidden><div>放下一个工况文件 <small>文本 BKP、INP 或 AURA JSON · 文件仅在本机读取</small></div></div>
+<script>function startNickel(){
+'use strict';
+// web/nickel/math.js
+const mod3=(()=>{
+function requireState(ok, message) {
+  if (!ok) throw new RangeError(message);
+}
+function root(f, lo, hi, tol=1e-11) {
+  let a = f(lo), b = f(hi);
+  if (!a && a===0) return lo;
+  if (!b && b===0) return hi;
+  requireState(Number.isFinite(a+b) && a*b < 0, 'No physical root in ['+lo+', '+hi+']. Check the specification.');
+  for(let k=0;k<94;k++){
+    const x=(lo+hi)/2, y=f(x);
+    requireState(Number.isFinite(y),'Nonfinite residual.');
+    if (y===0 || hi-lo<tol || x===lo || x===hi) return x;
+    if ((y>0)===(a>0)) lo=x; else hi=x;
+  }
+  throw new Error('Bisection did not converge.');
+}
+const clip=(x,l,h)=>Math.max(l, Math.min(h,x));
+const sum=xs=>xs.reduce((a,b)=>a+b,0);
+const maxAbs=xs=>Math.max(...xs.map(Math.abs));
+function linear(matrix, rhs) {
+  const b=rhs.slice(), A=matrix.map(r=>r.slice()), n=b.length;
+  for(let j=0;j<n;j++){
+    let p=j;
+    for(let i=j+1;i<n;i++) if(Math.abs(A[i][j])>Math.abs(A[p][j])) p=i;
+    [A[j],A[p]]=[A[p],A[j]]; [b[j],b[p]]=[b[p],b[j]];
+    requireState(Math.abs(A[j][j])>1e-15, 'Singular set of specifications.');
+    for(let i=j+1;i<n;i++){
+      if (A[i][j]===0) continue;
+      const r=A[i][j]/A[j][j];
+      for(let k=j+1;k<n;k++) A[i][k]-=r*A[j][k];
+      b[i]-=r*b[j];
+    }
+  }
+  for(let i=n-1;i>=0;i--){
+    for(let k=i+1;k<n;k++) b[i]-=A[i][k]*b[k];
+    b[i]/=A[i][i];
+  }
+  return b;
+}
+function checkFinite(obj, where='result') {
+  if (typeof obj==='number') requireState(Number.isFinite(obj),where+' is not finite.');
+  else if(obj && typeof obj==='object') for(const [k,v] of Object.entries(obj)) checkFinite(v,where+'.'+k);
+  return obj;
+}
+
+return {requireState,sum,maxAbs,linear,root,clip,checkFinite};
+})();
+// web/nickel/inputs.js
+const mod2=(()=>{
+const {requireState}=mod3;
+// Single source for the browser form, batch studies and JSON validation.
+// UI percentages are converted to and from fractions only at the UI boundary.
+const defaults=Object.freeze({
+  rate:1000,Ni:4544,Co:104,Mg:20,Na:3,Fe:83,Al:13,Mn:8,Zn:11,acid:.1,density:1.020,
+  capture:.995,hold:.20,moisture:.0005,solventResidue:.0001,
+  endpoint:700,pre:.75,acPurge:.5,ratio:1.343073804361346,blend:.95,
+  acContacts:1,acDisplace:.9905,acLoss:.02,acWash:.60,guard:.000004692293606469136,
+  evapVF:.5929240706,primary:.994955933934277,secondary:.95,secondaryPurity:.90,columns:2,primaryRR:.02774937525,
+  solventFit:'joint',primaryP:1.01325,secondaryP:.6,preP:.5,evapP:.5,
+  preOut:.86,recycleOut:1,preCond:60,evapTrim:50,
+  waterAcid:6.224,waterNi:.934,waterSLE:'specified',waterPurge:.50,
+  waterLoss:.01,waterDisplace:.98,waterContacts:2,waterWash:.40,bulkNi:.50,
+  bulkSpec:'molal',bulkVF:.84199957715,bulkT:75,bulkLift:10,bulkOut:.6,pressureSpec:'fixed',finOut:.058,layout:'dual',
+  isoEff:.75,mechEff:.95,motor:.95,pumpEff:.75,approach:10,carnot:.35,midP:.03377046614,
+  nickelPrice:10,solventPrice:.9,heatPrice:8,electricPrice:.10,coolingPrice:.2,credit:0,purgeFee:0,hours:8000
+});
+const domains={
+  rate:[1,100000],Ni:[1000,12000],Co:[0,1000],Mg:[0,1000],Na:[0,1000],Fe:[0,1000],Al:[0,1000],Mn:[0,1000],Zn:[0,1000],
+  acid:[.01,.26],density:[1,1.2],capture:[.93,1],hold:[.05,.5],moisture:[0,.01],solventResidue:[0,.002],
+  endpoint:[100,3000],pre:[.45,.89],acPurge:[.2,.95],ratio:[.8,1.65],blend:[.85,.98],
+  acContacts:[1,2],acDisplace:[.7,1],acLoss:[0,.07],acWash:[.15,1.5],guard:[0,.001],
+  evapVF:[.2,.83],primary:[.97,.99999],secondary:[.50,.995],secondaryPurity:[.60,.95],columns:[1,2],primaryRR:[.003,.25],solventFit:['joint','legacy'],
+  primaryP:[.75,1.3],secondaryP:[.4,1],preP:[.30,.65],evapP:[.3,.65],preOut:[.5,1.5],recycleOut:[.65,1.8],preCond:[40,85],evapTrim:[0,300],
+  waterAcid:[1.101,6.224],waterNi:[.3,2.4],waterSLE:['specified','T1','T5'],waterPurge:[.10,1],
+  waterLoss:[0,.05],waterDisplace:[.75,1],waterContacts:[1,3],waterWash:[.1,1.2],bulkNi:[.12,2.75],bulkSpec:['molal','vapor'],bulkVF:[.40,.99],bulkT:[70,85],bulkLift:[5,16],bulkOut:[.45,1.15],pressureSpec:['fixed','lift'],finOut:[.045,.1],layout:['dual','warm'],
+  isoEff:[.4,1],mechEff:[.5,1],motor:[.5,1],pumpEff:[.4,1],approach:[5,15],carnot:[.1,.8],midP:[.025,.055],
+  nickelPrice:[0,100],solventPrice:[0,10],heatPrice:[0,100],electricPrice:[0,2],coolingPrice:[0,20],credit:[0,100],purgeFee:[0,2000],hours:[1,8760]
+};
+// Preserve the base pump setting unless the stage-12 pressure requires an
+// increase. The minimum spare head in this calculation is 0.01 bar.
+const columnFeedP=p=>Math.max(1.2,p.primaryP+11*.005+.01);
+function parameters(change={}){
+  requireState(change && typeof change==='object' && !Array.isArray(change),'Expected a parameter object.');
+  for (const k of Object.keys(change)) requireState(Object.hasOwn(defaults,k),'Unsupported field: '+k);
+  const p={...defaults,...change};
+  for (const [k,v] of Object.entries(p)) {
+    const d=domains[k];
+    if(typeof d[0]==='string') requireState(d.includes(v),'Unknown option for '+k);
+    else requireState(Number.isFinite(v)&&v>=d[0]&&v<=d[1]&&(!['acContacts','waterContacts','columns'].includes(k)||Number.isInteger(v)),
+      k+' ∉ ['+d.join(', ')+']');
+  }
+  return p;
+}
+
+return {parameters,columnFeedP,defaults,domains};
+})();
+// web/nickel/chemistry.js
+const mod5=(()=>{
+// Apparent components, kg/h. Analytical feed salts are neutral formulas.
+// Internally hydration is a stoichiometric transfer, not a component split.
+const {sum,requireState}=mod3;
+const AW={Ni:58.6934,Co:58.933195,Fe:55.845,Al:26.9815386,Mg:24.305,Mn:54.938045,Zn:65.38,Na:22.98976928,H:1.00794,O:15.9994,S:32.065,C:12.0107};
+const metals=['Ni','Co','Mg','Na','Fe','Al','Mn','Zn'];
+const charge={Ni:2,Co:2,Fe:3,Al:3,Mg:2,Mn:2,Zn:2,Na:1};
+const salts={Ni:'NiSO4',Co:'CoSO4',Mg:'MgSO4',Na:'Na2SO4',Fe:'Fe2(SO4)3',Al:'Al2(SO4)3',Mn:'MnSO4',Zn:'ZnSO4'};
+const formula={NiSO4:{Ni:1,S:1,O:4},H2SO4:{H:2,S:1,O:4},WATER:{H:2,O:1},ACETONE:{C:3,H:6,O:1},HEX:{Ni:1,S:1,O:10,H:12}};
+for(const e of metals.slice(1)){
+  const n=charge[e]===2?1:2, k=n*charge[e]/2;
+  formula[salts[e]]={[e]:n,S:k,O:4*k};
+}
+const MW={NiSO4:154.7536,H2SO4:98.07948,WATER:18.01528,ACETONE:58.08004,HEX:154.7536+6*18.01528,
+  CoSO4:154.9968,MgSO4:120.3686,Na2SO4:142.04314,'Fe2(SO4)3':399.8848,'Al2(SO4)3':342.15388,MnSO4:151.00165,ZnSO4:161.4536};
+const ids=['7786814','SULFURIC','WATER','ACETONE','10101970','COSO4','MGSO4','NA2SO4','FE2SO43','AL2SO43','MNSO4','ZNSO4'];
+const comps=Object.keys(MW), fixed=comps.filter(c=>!['HEX','ACETONE','WATER'].includes(c));
+const fn=MW.NiSO4/MW.HEX,fw=1-fn,niHex=AW.Ni/MW.HEX;
+const vec=(defaults={})=>({NiSO4:0,H2SO4:0,WATER:0,ACETONE:0,HEX:0,CoSO4:0,MgSO4:0,Na2SO4:0,'Fe2(SO4)3':0,'Al2(SO4)3':0,MnSO4:0,ZnSO4:0,...defaults});
+function add(...terms) {
+  const x=vec();
+  for (const t of terms) for(const k of comps) x[k]+=t[k]??0;
+  return x;
+}
+function mul(x,k){ const y=vec(); for(const c of comps)y[c]=(x[c]??0)*k; return y; }
+const sub=(x,y)=>add(x,mul(y,-1));
+const total=x=>sum(comps.map(c=>x[c]??0));
+const mol=x=>sum(comps.map(c=>(x[c]??0)/MW[c]));
+const asLiquid=kg=>vec({NiSO4:kg*fn,WATER:kg*fw});
+const metal=(x,e='Ni')=>(x[salts[e]]/MW[salts[e]]*formula[salts[e]][e]+(e==='Ni'?x.HEX/MW.HEX:0))*AW[e];
+const element=(x,e)=>sum(comps.map(c=>(x[c]??0)/MW[c]*(formula[c][e]??0)));
+const niMolal=x=>1000*x.NiSO4/MW.NiSO4/x.WATER;
+const acidMolal=x=>1000*x.H2SO4/MW.H2SO4/x.WATER;
+const ppm=(amount,stream)=>1e6*amount/total(stream);
+function recipe(p) {
+  const feed=vec({H2SO4:p.acid*MW.H2SO4/1000});
+  for (const e of metals) feed[salts[e]]=p[e]*1e-6*MW[salts[e]]/(formula[salts[e]][e]*AW[e]);
+  feed.WATER=p.density-total(feed);
+  requireState(feed.WATER>0,'Feed density leaves no free water.');
+  return mul(feed,1/p.density);
+}
+// Verify mass and individual elements across any reacting unit or plant.
+// For nonreacting devices additionally require every component to close.
+function closure(inputs,outputs,reacts=true){
+  const In=add(...inputs), Out=add(...outputs), delta=sub(Out,In), mass=total(delta);
+  const elements=Object.fromEntries(Object.keys(AW).map(e=>[e,element(delta,e)]));
+  const relative=Math.max(...Object.entries(elements).map(([e,r])=>Math.abs(r)/Math.max(1,element(In,e))));
+  const salt=Math.max(...(reacts?fixed.slice(1):comps).map(k=>Math.abs(delta[k])));
+  const floor=Math.min(...[...inputs,...outputs].flatMap(x=>comps.map(c=>x[c]??0)));
+  return {mass,elements,relative,salt,floor,pass: Math.abs(mass)<1e-5 && relative<2e-8 && salt<1e-5 && floor>=-1e-7};
+}
+
+return {AW,MW,fn,fw,niHex,comps,metals,salts,vec,add,sub,mul,total,mol,metal,asLiquid,recipe,ppm,acidMolal,niMolal,charge,formula,closure,ids};
+})();
+// web/nickel/pitzer.js
+const mod6=(()=>{
+// Aqueous NiSO4–H2SO4. Molality per kg of free water. Sibarani et al.
+// doi:10.1016/j.ces.2025.122282, Model 3 and T-1/T-5. Sippola 2015, Eq. 64.
+// The mixed solvent liquor never enters these equations.
+const {root, requireState, sum}=mod3;
+const R=8.31446261815324,T0=298.15;
+const LOW=[-1.0991e-11,-2.563e-12,1.943e-12,4.6333e-11,-5.0847e-11,-8.21969e-10,1.229405e-9,1.352261e-8,-2.5267769e-8,-2.02099617e-7,3.96566462e-7,2.937706971e-6,-4.53789571e-6,-4.5036975204e-5,3.6583601823e-5,.000636874599598,.000388260636404,-.007299499690937,-.029779077456514,-.060076477753119,1.925154014814667];
+const HIGH=[2.37816e-10,-2.849257e-9,-6.944757e-9,4.558555e-9,8.077957e-8,2.16991779e-7,-2.5045388e-7,-3.548684306e-6,-4.583768938e-6,3.4682122751e-5,8.7294451594e-5,-.000242107641309,-.000887171310131,.001130378079086,.006519840398744,-.001668087945272,-.036552745910311,-.028796057604906,.150044637187895,.462762985338493,.628023320520852];
+function harvie(x) {
+  const z=x<1?4*x**.2-2:40/9*x**(-.1)-22/9;
+  let b0=0,b1=0,b2=0;
+  for (const a of x<1?LOW:HIGH) { b2=b1; b1=b0; b0=z*b1-b2+a; }
+  return x/4-1+(b0-b2)/2;
+}
+const ap=[.797256081240/2,.0573389669896,.000977632177788,.00489973732417,-.00313151784342,.00179145971002,-.000920584241844,.000443862726879,-.000203661129991,.0000900924147948,-.0000388189392385,.0000164245088592,-.00000686031972567,.00000283455806377,-.00000115641433004,.000000461489672579,-.000000177069754948,.0000000612464488231,-.0000000175689013085];
+function slope(T) {
+  const x=(2*T-607.3)/139;
+  let a=1,b=x,y=ap[0]+ap[1]*x;
+  for(let i=2;i<ap.length;i++){ [a,b]=[b,2*x*b-a]; y+=ap[i]*b; }
+  return y+2.99e-8;
+}
+const hydrates={
+  hepta:[7,-12698,-11786.6,[-630.650,25.469,-288.690,115.110],[-10.165,-.136,8.651,6.950]],
+  alpha6:[6,-12407,-5491.8,[-630.130,25.459,-288.540,115.110],[-9.642,-.146,8.804,6.950]],
+  beta6:[6,-11677,2294.5,[-629.350,25.436,-288.540,115.110],[-10.094,-.195,8.804,6.950]],
+  mono:[1,2021,55541.8,[-626.090,25.363,-287.770,115.110],[-5.603,-.242,9.569,6.950]]
+};
+function logK(h,T) {
+  let H=h[2], S=(H-h[1])/T0, a=T0;
+  for(const [i,b] of [[3,Math.min(T,328)],[4,T]]){
+    if (b<=a) continue;
+    const c=h[i], A=c[0]*100, B=c[1]*10,C=c[2]/1000,D=c[3]*1e7;
+    H+=A*(b-a)+B/2*(b*b-a*a)+C/3*(b**3-a**3)-D*(1/b-1/a);
+    S+=A*Math.log(b/a)+B*(b-a)+C/2*(b*b-a*a)-D/2*(1/b**2-1/a**2);
+    a=b;
+  }
+  return (H/T-S)/R;
+}
+function g(x){return x<.001?1-2*x/3+x*x/4-x**3/15+x**4/72:2*(-Math.expm1(-x)-x*Math.exp(-x))/(x*x);}
+function activities(m,T,A,model){
+  const [n,h,s,b]=m, I=2*(n+s)+.5*(h+b), Z=2*(n+s)+h+b;
+  // Partial derivatives of G^ex/RT at fixed ionic strength plus its I derivative.
+  const c0=(41.1528/T-.09889)/4,c1=model===1?.01413/Math.sqrt(8):0,c2=(.137684-30.395/T)/Math.sqrt(8);
+  const c=n*s*c0+n*b*c1+h*s*c2,psi=model===5?598.862/T-3.73838+.0057*T:0;
+  function coeff(i) {
+    const z=Math.sqrt(i),J=6*A*z, e=(harvie(2*J)-.5*(harvie(J)+harvie(4*J)))/i;
+    return [-4*A*i/1.2*Math.log1p(1.2*z),e,
+      2*(.42504-78.7176/T+(6.98976-1210.68/T)*g(1.4*z)+(32161.923/T-153.4124)*g(12*z))+Z*c0,
+      2*(model===1?.30039+(2418.29/T-2.13079)*g(2*z):.47577+(1871.142/T-3.24522)*g(2*z))+Z*c1,
+      2*12.0425/T+Z*c2,2*(.24106+22.0454/T-.00035118*T+(.333982+39.296/T)*g(2*z))];
+  }
+  const F=([d,e,ns,nb,hs,hb])=>d+(n*h+s*b)*e+n*s*ns+n*b*nb+h*s*hs+h*b*hb+n*s*b*psi;
+  const co=coeff(I), [,e,ns,nb,hs,hb]=co,di=I*1e-5, q=(F(coeff(I+di))-F(coeff(I-di)))/(2*di);
+  const ln=[h*e+s*ns+b*nb+s*b*psi+2*(q+c), n*e+s*hs+b*hb+.5*q+c,
+    b*e+n*ns+h*hs+n*b*psi+2*(q+c),s*e+n*nb+h*hb+n*s*psi+.5*q+c];
+  return {ln,lnAw:-.01801528*(sum(m)+sum(m.map((v,i)=>v*ln[i]))-F(co)),I};
+}
+// The original 25 °C study used a fixed Aφ. Process-temperature screening
+// uses the temperature-dependent CRP94 correlation, including at 25 °C.
+function brine(n,a,model=1,T=T0,fixed=T===T0){
+  requireState(n>0&&a>=0&&T>=T0&&T<=373&&[1,5].includes(model)&&(!fixed||T===T0),'Aqueous Pitzer domain exceeded.');
+  const A=fixed?.3915:slope(T), lk=-(57092.9-1724.98*T+275.667*T*Math.log(T))/(R*T);
+  const ions=b=>[n,2*a-b,n+a-b,b], ceiling=Math.min(2*a,n+a);
+  const balance=b=>{
+    const m=ions(b), l=activities(m,T,A,model).ln;
+    return Math.log(m[1]*m[2]/b)+l[1]+l[2]-l[3]-lk;
+  };
+  const b=a===0?0:root(balance,ceiling*1e-14,ceiling*(1-1e-14),ceiling*2e-13);
+  const m=ions(b),{ln,lnAw,I}=activities(m,T,A,model);
+  const si=Object.fromEntries(Object.entries(hydrates).map(([k,h])=>[k,(Math.log(n*m[2])+ln[0]+ln[2]+h[0]*lnAw-logK(h,T))/Math.LN10]));
+  const phase=Object.keys(si).reduce((x,y)=>si[x]>si[y]?x:y);
+  return {model,T,n,a,bisulfate:b,ions:m,charge:2*n+m[1]-2*m[2]-b,lnGamma:ln,aw:Math.exp(lnAw),ionicStrength:I,si,phase,maxSI:si[phase]};
+}
+function saturatedNi(acid,model=1){
+  requireState(acid>=1.101&&acid<=6.224,'α-6H₂O saturation range is 1.101–6.224 mol/kg acid.');
+  return root(n=>brine(n,acid,model).si.alpha6,.04,3.5,1e-9);
+}
+
+return {brine,saturatedNi};
+})();
+// src/aqueous/water-if97.js
+const mod8=(()=>{
+// Independent implementation of IAPWS R7-97(2012), equations 7, 15–17, 30 and 31.
+// Numerical coefficients: official tables 2, 10, 11 and 34. Attribution: IAPWS.
+const waterIf97Source = { label: 'IAPWS-IF97 · R7-97(2012)',
+  url: 'https://iapws.org/technical-guidance/release/IF97-Rev.download', tables: [2, 10, 11, 34] };
+const gasConstant = 461.526;
+const liquid = [
+  [0,-2,.14632971213167],[0,-1,-.84548187169114],[0,0,-3.7563603672040],[0,1,3.3855169168385],
+  [0,2,-.95791963387872],[0,3,.15772038513228],[0,4,-.016616417199501],[0,5,.00081214629983568],
+  [1,-9,.00028319080123804],[1,-7,-.00060706301565874],[1,-1,-.018990068218419],[1,0,-.032529748770505],
+  [1,1,-.021841717175414],[1,3,-.000052838357969930],[2,-3,-.00047184321073267],[2,0,-.00030001780793026],
+  [2,1,.000047661393906987],[2,3,-.0000044141845330846],[2,17,-7.2694996297594e-16],[3,-4,-.000031679644845054],
+  [3,0,-.0000028270797985312],[3,6,-8.5205128120103e-10],[4,-5,-.0000022425281908000],[4,-2,-6.5171222895601e-7],
+  [4,10,-1.4341729937924e-13],[5,-8,-4.0516996860117e-7],[8,-11,-1.2734301741641e-9],[8,-6,-1.7424871230634e-10],
+  [21,-29,-6.8762131295531e-19],[23,-31,1.4478307828521e-20],[29,-38,2.6335781662795e-23],[30,-39,-1.1947622640071e-23],
+  [31,-40,1.8228094581404e-24],[32,-41,-9.3537087292458e-26]
+];
+const ideal = [[0,-9.6927686500217],[1,10.086655968018],[-5,-.0056087911283020],[-4,.071452738081455],
+  [-3,-.40710498223928],[-2,1.4240819171444],[-1,-4.3839511319450],[2,-.28408632460772],[3,.021268463753307]];
+const residual = [
+  [1,0,-.0017731742473213],[1,1,-.017834862292358],[1,2,-.045996013696365],[1,3,-.057581259083432],[1,6,-.050325278727930],
+  [2,1,-.000033032641670203],[2,2,-.00018948987516315],[2,4,-.0039392777243355],[2,7,-.043797295650573],[2,36,-.000026674547914087],
+  [3,0,2.0481737692309e-8],[3,1,4.3870667284435e-7],[3,3,-.000032277677238570],[3,6,-.0015033924542148],[3,35,-.040668253562649],
+  [4,1,-7.8847309559367e-10],[4,2,1.2790717852285e-8],[4,3,4.8225372718507e-7],[5,7,2.2922076337661e-6],
+  [6,3,-1.6714766451061e-11],[6,16,-.0021171472321355],[6,35,-23.895741934104],[7,0,-5.9059564324270e-18],
+  [7,11,-1.2621808899101e-6],[7,25,-.038946842435739],[8,8,1.1256211360459e-11],[8,36,-8.2311340897998],
+  [9,13,1.9809712802088e-8],[10,4,1.0406965210174e-19],[10,10,-1.0234747095929e-13],[10,14,-1.0018179379511e-9],
+  [16,29,-8.0882908646985e-11],[16,50,.10693031879409],[18,57,-.33662250574171],[20,20,8.9185845355421e-25],
+  [20,35,3.0629316876232e-13],[20,48,-4.2002467698208e-6],[21,21,-5.9056029685639e-26],[22,53,3.7826947613457e-6],
+  [23,39,-1.2768608934681e-15],[24,26,7.3087610595061e-29],[24,40,5.5414715350778e-17],[24,58,-9.4369707241210e-7]
+];
+const saturation = [0,1167.0521452767,-724213.16703206,-17.073846940092,12020.824702470,-3232555.0322333,
+  14.915108613530,-4823.2657361591,405113.40542057,-.23855557567849,650.17534844798];
+
+function waterSaturationPressure(temperatureK) {
+  if (!(temperatureK >= 273.15 && temperatureK <= 647.096)) throw new Error('Water saturation temperature must lie in 273.15–647.096 K.');
+  const n = saturation, theta = temperatureK + n[9] / (temperatureK - n[10]);
+  const a = theta ** 2 + n[1] * theta + n[2], b = n[3] * theta ** 2 + n[4] * theta + n[5], c = n[6] * theta ** 2 + n[7] * theta + n[8];
+  return (2 * c / (-b + Math.sqrt(b ** 2 - 4 * a * c))) ** 4 * 1e6;
+}
+
+function waterSaturationTemperature(pressurePa) {
+  if (!(pressurePa >= waterSaturationPressure(273.15) && pressurePa <= 22.064e6)) throw new Error('Water saturation pressure is outside the IF97 saturation domain.');
+  const n = saturation, beta = (pressurePa / 1e6) ** .25;
+  const e = beta ** 2 + n[3] * beta + n[6], f = n[1] * beta ** 2 + n[4] * beta + n[7], g = n[2] * beta ** 2 + n[5] * beta + n[8];
+  const d = 2 * g / (-f - Math.sqrt(f ** 2 - 4 * e * g));
+  return (n[10] + d - Math.sqrt((n[10] + d) ** 2 - 4 * (n[9] + n[10] * d))) / 2;
+}
+
+function waterIf97(temperatureK, pressurePa, phase) {
+  if (!(temperatureK >= 273.15 && temperatureK <= 1073.15 && pressurePa > 0 && pressurePa <= 100e6)) throw new Error('Water state lies outside the supported IF97 region 1/2 domain.');
+  let tau, pi, dt = 0, dtt = 0, dp = 0;
+  if (phase === 'liquid') {
+    if (!(temperatureK <= 623.15 && pressurePa >= waterSaturationPressure(temperatureK) * (1 - 1e-12))) throw new Error('Water liquid state is outside stable IF97 region 1.');
+    tau = 1386 / temperatureK; pi = pressurePa / 16.53e6;
+    for (const [i, j, n] of liquid) {
+      if (j) dt += n * (7.1 - pi) ** i * j * (tau - 1.222) ** (j - 1);
+      if (j && j !== 1) dtt += n * (7.1 - pi) ** i * j * (j - 1) * (tau - 1.222) ** (j - 2);
+      if (i) dp -= n * i * (7.1 - pi) ** (i - 1) * (tau - 1.222) ** j;
+    }
+  } else if (phase === 'vapor') {
+    const maxP = temperatureK <= 623.15 ? waterSaturationPressure(temperatureK) :
+      temperatureK < 863.15 ? (.34805185628969e3 - 1.1671859879975 * temperatureK + .0010192970039326 * temperatureK ** 2) * 1e6 : 100e6;
+    if (pressurePa > maxP * (1 + 1e-12)) throw new Error('Water vapor state is outside stable IF97 region 2.');
+    tau = 540 / temperatureK; pi = pressurePa / 1e6; dp = 1 / pi;
+    for (const [j, n] of ideal) {
+      if (j) dt += n * j * tau ** (j - 1);
+      if (j && j !== 1) dtt += n * j * (j - 1) * tau ** (j - 2);
+    }
+    for (const [i, j, n] of residual) {
+      if (j) dt += n * pi ** i * j * (tau - .5) ** (j - 1);
+      if (j && j !== 1) dtt += n * pi ** i * j * (j - 1) * (tau - .5) ** (j - 2);
+      dp += n * i * pi ** (i - 1) * (tau - .5) ** j;
+    }
+  } else throw new Error('Select liquid or vapor water.');
+  const enthalpyJPerKg = gasConstant * temperatureK * tau * dt, heatCapacityJPerKgK = -gasConstant * tau ** 2 * dtt;
+  const volumeM3PerKg = gasConstant * temperatureK / pressurePa * pi * dp;
+  return { phase, temperatureK, pressurePa, enthalpyJPerKg, heatCapacityJPerKgK, densityKgPerM3: 1 / volumeM3PerKg,
+    reference: 'IF97: saturated liquid triple-point internal energy and entropy zero', source: waterIf97Source };
+}
+
+return {waterIf97,waterSaturationPressure};
+})();
+// web/nickel/fluid.js
+const mod7=(()=>{
+// Recovery train. Temperature in K, pressure in bar, energy in J/mol
+// (numerically kJ/kmol). RK energies referenced to vapor at 298.15 K.
+// Binary pairs follow the two user-supplied acetone/water fits.
+const {requireState,root,clip}=mod3;
+const {MW,metals,charge,salts,formula}=mod5;
+const {waterIf97, waterSaturationPressure}=mod8;
+const R=8.31446261815324, T0=298.15;
+const exp=Math.exp,log=Math.log,sqrt=Math.sqrt;
+function nrtlPair(T,fit='joint'){
+  const [a,b,e,c,d,f]=fit==='joint'?
+    [-70.6905069827078,4120.536877110584,10.148990080521644,81.46224930561944,-4758.873113565173,-11.276536115386948]:
+    [-3.0768,1203.7292,0,7.9385,-2099.6736,0];
+  const aw=a+b/T+e*log(T), wa=c+d/T+f*log(T);
+  return {aw,wa,gaw:exp(-.30*aw),gwa:exp(-.30*wa),haw:R*(b-e*T),hwa:R*(d-f*T)};
+}
+function binary(T,x,fit='joint'){
+  const {aw,wa,gaw,gwa,haw,hwa}=nrtlPair(T,fit), w=1-x;
+  const dw=w+x*gaw,da=x+w*gwa, tw=x*gaw*aw/dw, ta=w*gwa*wa/da;
+  const lnA=ta+w*gaw*(aw-tw)/dw-x*ta/da,lnW=tw+x*gwa*(wa-ta)/da-w*tw/dw;
+  const excess=x*w*(haw*gaw/dw*(1-.3*(aw-tw))+hwa*gwa/da*(1-.3*(wa-ta)));
+  return {lnA,lnW,aA:x*exp(lnA),aW:w*exp(lnW),excess};
+}
+function acetonePs(T){
+  return exp(73.239148-5626.8388/T+.0062588787*T-8.0570521*log(T)+1.2744038e-17*T**6)*1e-5;
+}
+function waterPs(T){
+  const u=Math.max(T,319.26658);
+  const a=65.154421-6842.9073/u+.0027835112*u-6.1363762*log(u)+3.3116799e-18*u**6;
+  return exp(a+(1/u-1/T)*(6842.9073+.0027835112*u*u-6.1363762*u+6*3.3116799e-18*u**7))*1e-5;
+}
+const acVol=T=>R*10*508.1/47.0148*.2454841**(1+(1-T/508.1)**(2/7)); // cm³/mol
+function waterVol(T){
+  return MW.WATER*1000/waterIf97(T,waterSaturationPressure(T),'liquid').densityKgPerM3;
+}
+const acA=sqrt(.42748*508.1**2.5/47.0148),wA=sqrt(.42748*647.3**2.5/220.4832);
+const acB=.08664*508.1/47.0148,wB=.08664*647.3/220.4832;
+// Redlich–Kwong, classical mixing. Select gas root by iteration from Z=1.
+function rk(T,P,y){
+  const a=y*acA+(1-y)*wA, b=y*acB+(1-y)*wB, A=a*a*P/T**2.5, B=b*P/T;
+  let Z=1;
+  for(let i=0;i<8;i++){
+    const dz=((Z-1)*Z*Z+(A-B-B*B)*Z-A*B)/(Z*(3*Z-2)+A-B-B*B);
+    Z-=dz; if(Math.abs(dz)<1e-14) break;
+  }
+  requireState(Z>B && Z>.55,'Vapor root outside the low-pressure domain.');
+  const L=Math.log1p(B/Z), ab=A/B*L, l=log(Z-B), t=Z-1;
+  const phi=(ai,bi)=>exp(bi/b*t-l-ab*(2*ai/a-bi/b));
+  return {Z,phiA:phi(acA,acB),phiW:phi(wA,wB),dep:R*T*(t-1.5*ab),sDep:R*(l-.5*ab)};
+}
+const cpA=[6.301134,.26058643,-.00012526906,2.0377156e-8],cpW=[33.738112,-.0070175634,2.7296105e-5,-1.6646536e-8,4.2976136e-12,-4.169608e-16];
+function cpInt(T,c,entropy=false){
+  let s=entropy?c[0]*log(T/T0):0;
+  for(let i=entropy?1:0;i<c.length;i++){
+    const n=i+(entropy?0:1);
+    s+=c[i]*(T**n-T0**n)/n;
+  }
+  return s;
+}
+function vaporH(T,P,y){return y*cpInt(T,cpA)+(1-y)*cpInt(T,cpW)+rk(T,P,y).dep;}
+function vaporS(T,P,y){return y*cpInt(T,cpA,true)+(1-y)*cpInt(T,cpW,true)-R*log(P)+rk(T,P,y).sDep;}
+function compress(T,P,to,y,n,p){
+  requireState(to>P && to/P<=4,'Compressor pressure ratio must be above 1 and at most 4.');
+  const hin=vaporH(T,P,y), sin=vaporS(T,P,y);
+  const tsi=root(t=>vaporS(t,to,y)-sin,T,T+400);
+  const hout=hin+(vaporH(tsi,to,y)-hin)/p.isoEff;
+  const tout=root(t=>vaporH(t,to,y)-hout,tsi-1e-7,T+650);
+  const gasKW=n*(hout-hin)/3600,shaftKW=gasKW/p.mechEff;
+  return {T:tout,P:to,inletK:T,suctionBar:P,isentropicK:tsi,gasKW,shaftKW,electricKW:shaftKW/p.motor,volume:n*rk(T,P,y).Z*R*T/(100*P),residualKW:n*(vaporH(tout,to,y)-hout)/3600};
+}
+function pureAcH(T){
+  const ps=acetonePs(T);
+  return vaporH(T,ps,1)-6960*4.1868*((508.1-T)/(508.1-329.40))**.36374;
+}
+const liquidReference=waterIf97(T0,waterSaturationPressure(T0),'liquid').enthalpyJPerKg;
+function pureWaterH(T){
+  return -44010.375+(waterIf97(T,waterSaturationPressure(T),'liquid').enthalpyJPerKg-liquidReference)*MW.WATER/1000;
+}
+function inventory(stream) {
+  let m=0,q=0,z2=0,cp=0;
+  for(const e of metals){
+    const c=salts[e], k=(stream[c]??0)/MW[c]*formula[c][e], z=charge[e];
+    m+=k; q+=z*k; z2+=z*z*k;
+    cp+=k*({Ni:6.1,Co:38,Mg:40,Na:46.4,Fe:26,Al:45,Mn:50,Zn:46}[e]);
+  }
+  const acid=(stream.H2SO4??0)/MW.H2SO4;
+  return {m,q,z2,acid,cp,sulfate:q*.5+acid};
+}
+function dilute(sol,n) {
+  return sol?{m:sol.m/n,q:sol.q/n,z2:sol.z2/n,acid:sol.acid/n,sulfate:sol.sulfate/n,cp:sol.cp/n}:null;
+}
+// Helgeson and Kirkham, Am. J. Sci. 274 (1974), Eq. 47, Table 14.
+// Temperature in kelvin and density in g/cm³. Table 15 is a separate check.
+function waterPermittivity(T,d=MW.WATER/waterVol(T)){
+  const c0=439.109592+T*(-2.33277456+T*(4.61662109e-3+T*(-4.03643333e-6+T*1.31604037e-9)));
+  const c1=-218.995148+T*(1.00498361+T*(-1.35650709e-3+T*5.94046919e-7));
+  const c2=18.2898246+T*(-.208896146+T*.000160491325);
+  return c0+d*(c1+d*(c2+d*(154.8868-T*.0613941874-d*61.3542375)));
+}
+function dielectric(T,x) {
+  const d=1/T-1/T0, w=1-x;
+  const vw=waterVol(T),ew=waterPermittivity(T,MW.WATER/vw), ea=20.82882+7831.274*d;
+  const eps=(x*MW.ACETONE*ea+w*MW.WATER*ew)/(x*MW.ACETONE+w*MW.WATER);
+  const vol=acVol(T)*x+vw*w;
+  const bjerrum=1.67100947e-5/(eps*T);
+  const ap=sqrt(2*Math.PI*6.02214076e29/vol)*bjerrum**1.5/3;
+  const born=1.67100947e-5/(6e-10*T)*(1/eps-1/ew);
+  return {ap,born};
+}
+// Equivalent-fraction mixing. All non-H metal pairs have zero short-range
+// parameters here. Powers of z and concentrations are still counted separately.
+const ghb=exp(.2*5.366),gbh=exp(-.2*11.011),rho=14.9;
+function acidState(T,x,inv,fit){
+  const w=1-x, {m,q,z2,acid,sulfate}=inv,{ap,born}=dielectric(T,x);
+  const {aw,wa,gaw,gwa,haw,hwa}=nrtlPair(T,fit);
+  // HSO4− ⇌ H+ + SO4²−. Standard free energies on the molal scale,
+  // then converted to mole-fraction basis for the activity calculation.
+  const dg=11380, dh=-21930, dc=-209;
+  const lnK=(dh/T0-dg/T0-dh/T+dc*(log(T/T0)-1+T0/T))/R-log(1000/MW.WATER);
+  function at(b){
+    const h=2*acid-b, s=sulfate-b, Q=h+q;
+    const N=1+m+h+b+s, I=.5*(z2+h+4*s+b)/N, sq=sqrt(I);
+    const pdh0=2*ap*I*sq/(1+rho*sq);
+    const pdhZ=born-ap*(2/rho*Math.log1p(rho*sq)+sq/(1+rho*sq));
+    const ghw=1+b/Q*(ghb-1),gbw=1+h/Q*(ghb-1);
+    const gwh=1+b/Q*(gbh-1),gwb=1+h/Q*(gbh-1);
+    const thw=-5*log(ghw),tbw=-5*log(gbw),twh=-5*log(gwh),twb=-5*log(gwb);
+    const Dw=w+x*gaw+h*ghw+b*gbw+q+2*s, Da=x+w*gwa+2*Q;
+    const Dh=w*gwh+x+Q,Db=w*gwb+x+Q;
+    const tw=(x*gaw*aw+h*ghw*thw+b*gbw*tbw)/Dw,ta=w*gwa*wa/Da;
+    const th=w*gwh*twh/Dh,tb=w*gwb*twb/Db;
+    const hTerm=h*th/Dh,bTerm=b*tb/Db,wTerm=w*tw/Dw,aTerm=x*ta/Da;
+    const lnH=th+w*ghw*(thw-tw)/Dw-aTerm-bTerm-ghw*thw-twh+pdh0+pdhZ;
+    const lnB=tb+w*gbw*(tbw-tw)/Dw-aTerm-hTerm-gbw*tbw-twb+pdh0+pdhZ;
+    const lnS=-2*(wTerm+aTerm+hTerm)+pdh0+4*pdhZ;
+    const lnA=ta+w*gaw*(aw-tw)/Dw-aTerm-hTerm-bTerm+pdh0;
+    const lnW=tw-wTerm+x*gwa*(wa-ta)/Da+h*gwh*(twh-th)/Dh+b*gwb*(twb-tb)/Db+pdh0;
+    const excess=x*w*(haw*gaw/Dw*(1-.3*(aw-tw))+hwa*gwa/Da*(1-.3*(wa-ta)));
+    return {h,b,s,N,I,lnH,lnB,lnS,lnA,lnW,excess,aA:x/N*exp(lnA),aW:w/N*exp(lnW)};
+  }
+  // Strong-acid limit: first proton released completely, negligible OH−.
+  // Resolve bisulfate explicitly. Neutral acid vapor is excluded.
+  let b=.9*Math.min(2*acid,sulfate),state,err=Infinity;
+  for(let i=0;i<45;i++){
+    state=at(b);
+    const {lnH,lnB,lnS,N}=state;
+    const k=exp(lnK-lnH-lnS+lnB)*N;
+    // At fixed activities, take the stable smaller quadratic root.
+    const z=2*acid+sulfate+k,bs=4*acid*sulfate/(z+sqrt(z*z-8*acid*sulfate));
+    err=Math.abs(bs-b)/acid;
+    if(err<2e-11) break;
+    const mix=i<5?.92:.65;
+    b+=mix*(bs-b);
+  }
+  requireState(err<1e-8,'Electrolyte speciation did not converge.');
+  const {N,I}=state;
+  const electro=t=>{
+    const f=dielectric(t,x);
+    return 2*I*N*(f.born-2*f.ap/rho*Math.log1p(rho*sqrt(I)));
+  };
+  const longHeat=-R*T*T*(electro(T+.005)-electro(T-.005))/.01;
+  // Reference salt inventory is fully dissociated in water at 25 °C.
+  const ionHeat=21930*b+(inv.cp-293*state.s-84*b)*(T-T0);
+  state.excess+=longHeat+ionHeat;
+  state.ionicHeat=ionHeat; state.longHeat=longHeat; state.error=err;
+  return state;
+}
+function liquid(T,P,x,inv,fit='joint'){
+  requireState(T>270&&T<445&&x>=0&&x<=1,'Liquid state outside recovery model domain.');
+  const a=inv?.acid>1e-16?acidState(T,x,inv,fit):binary(T,x,fit);
+  a.hL=x*pureAcH(T)+(1-x)*pureWaterH(T,P)+a.excess;
+  return a;
+}
+function vle(T,P,x,inv,fit='joint'){
+  const l=liquid(T,P,x,inv,fit), pa=acetonePs(T),pw=waterPs(T);
+  const a=l.aA*pa*rk(T,pa,1).phiA*exp(acVol(T)*(P-pa)*.1/(R*T));
+  const w=l.aW*pw*rk(T,pw,0).phiW*exp(waterVol(T)*(P-pw)*.1/(R*T));
+  let y=a/(a+w),total;
+  for(let i=0;i<6;i++){
+    const v=rk(T,P,y),ay=a/v.phiA,wy=w/v.phiW;
+    total=ay+wy;
+    const ynew=ay/total;
+    if(Math.abs(ynew-y)<1e-12) break;
+    y=ynew;
+  }
+  return {...l,T,P,x,y,hV:vaporH(T,P,y),residual:log(total/P)};
+}
+function bubble(P,x,inv,fit='joint',guess){
+  let T=guess??clip(373.15-45*(1-exp(-11*x))+27*log(P),285,397),s;
+  for(let i=0;i<12;i++){
+    const st=vle(T,P,x,inv,fit);
+    if(Math.abs(st.residual)<2e-11) return st;
+    const slope=s?(st.residual-s.residual)/(st.T-s.T):(.036-.006*x)*((360/T)**2);
+    T=clip(T-clip(st.residual/slope,-25,25),273,430);s=st;
+  }
+  throw new Error('Bubble point did not converge at '+P+' bar.');
+}
+function aqueousPressure(T,inv,fit='joint'){
+  let P=waterPs(T);
+  for(let j=0;j<9;j++){
+    const r=vle(T,P,0,inv,fit).residual;
+    if(Math.abs(r)<1e-11) return P;
+    P*=exp(r);
+  }
+  throw new Error('Water bubble pressure did not converge.');
+}
+
+return {bubble,dilute,inventory,liquid,vaporH,T0,waterVol,acVol,compress,aqueousPressure,waterPs};
+})();
+// web/nickel/columns.js
+const mod9=(()=>{
+// Two-phase MESH with nonvolatile electrolytes and two volatile components.
+// 20 stages including a total condenser and a kettle reboiler. Every internal
+// link closes total, acetone and energy balances. Salt flux below the feed is
+// the feed salt flux. Unknowns: x2..x19, V2..V20, plus optional xD.
+const {MW,mol}=mod5;
+const {columnFeedP}=mod2;
+const {clip,linear,maxAbs,requireState,sum}=mod3;
+const {bubble,liquid,dilute,inventory}=mod7;
+
+function column(feed,p,primary,feedT,seed=null){
+  const ac=feed.ACETONE/MW.ACETONE, w=feed.WATER/MW.WATER, F=ac+w, z=ac/F;
+  const inv=primary?inventory(feed):null;
+  const stop=primary?12:10,Ptop=primary?p.primaryP:p.secondaryP,dp=primary?.005:.02/19;
+  const fit=p.solventFit,rec=primary?p.primary:p.secondary;
+  const purity=p.secondaryPurity,xdFixed=purity/MW.ACETONE/(purity/MW.ACETONE+(1-purity)/MW.WATER);
+  const hF=liquid(feedT,primary?columnFeedP(p):1.15,z,dilute(inv,F),fit).hL;
+  const zD=rec*z;
+  const size=primary?38:37;
+  const cc=primary?1:Math.max(.00002, z);
+  const initial=()=>{
+    if(seed?.length===size) return seed.slice();
+    const xd=primary?clip(.837+.7*(z-.282)+.35*(p.primaryRR-.02775),.74,.94):xdFixed;
+    const d=zD/xd,b=1-d,xb=(z-zD)/b;
+    const v2=d*(1+(primary?p.primaryRR:4.15));
+    const a=Array(size).fill(0);
+    if(primary)a[37]=xd;
+    for(let i=2;i<=20;i++){
+      a[i+16]=primary?(i===2?v2:i<=stop?d*1.021:i<18?d*1.38:i===18?1.21*d:d*1.16):
+        i<=stop?(i===2?v2:v2*.92):.023+v2;
+    }
+    let below=xb;
+    for(let i=19;i>=2;i--){
+      if(i<stop){
+        a[i-2]=primary?(i===2?.55:.49):(i===2?.078:i===3?.0075:z*1.54);
+      }else{
+        const v=a[i+17], l=b+v;
+        const y=bubble(Ptop+dp*i,below,dilute(inv,F*(i===19?b:b+a[i+18])),fit).y;
+        below=(b*xb+v*y)/l;
+        a[i-2]=below;
+      }
+    }
+    return a;
+  };
+  function evaluate(a,prev) {
+    const xd=primary?a[37]:xdFixed,d=zD/xd,b=1-d,xb=(z-zD)/b;
+    requireState(xd>z && xd<1 && xb>=0 && xb<1 && d>0 && b>0,'Infeasible distillate recovery specification.');
+    const V=i=>i>20?0:a[i+16];
+    const stages=[null];
+    for(let i=1;i<=20;i++){
+      const x=i===1?xd:i===20?xb:a[i-2], v=i===1?0:V(i), l=V(i+1)+(i<stop?-d:b);
+      const old=prev?.stages[i],den=i<stop||!primary?1:l;
+      requireState(x>0 && x<1 && l>0 && (i===1 || v>0),'Tray composition or flow is nonphysical.');
+      const eq=old?.x===x && old.den===den?old.eq:
+        bubble(Ptop+(i-1)*dp,x,i>=stop?dilute(inv,l*F):null,fit,old?.eq.T);
+      stages.push({x,l,v,den,eq});
+    }
+    const top=stages[1],second=stages[2];
+    const qc=V(2)*(top.eq.hL-second.eq.hV), hD=d*top.eq.hL;
+    const residual=[second.eq.y-xd];
+    for(let j=3;j<=20;j++){
+      const up=stages[j-1],s=stages[j],hasFeed=j>stop;
+      residual.push((s.v*s.eq.y-up.l*up.x-zD+(hasFeed?z:0))/cc);
+      residual.push((s.v*s.eq.hV-up.l*up.eq.hL-hD+qc+(hasFeed?hF:0))/(40000*(primary?1:Math.max(.01,cc))));
+    }
+    if(primary) residual.push((V(2)-d*(1+p.primaryRR))/d);
+    return {residual,stages,xd,xb,d,b,qc,qr:hD+b*stages[20].eq.hL-hF-qc};
+  }
+  let a=initial(),value=evaluate(a),iteration=0;
+  const norm=r=>sum(r.map(v=>v*v));
+  while (maxAbs(value.residual)>2e-9 && iteration<45){
+    iteration++;
+    const J=Array.from({length:size},()=>new Float64Array(size));
+    for(let k=0;k<size;k++){
+      const step=1e-6*Math.max(.0001,Math.abs(a[k]));
+      const moved=a.slice(); moved[k]+=step;
+      const test=evaluate(moved,value);
+      for(let j=0;j<size;j++) J[j][k]=(test.residual[j]-value.residual[j])/step;
+    }
+    const delta=linear(J,value.residual.map(v=>-v)), sse=norm(value.residual);
+    let step=1;
+    for(;step>=1/65536;step*=.5){
+      const other=a.map((v,i)=>v+step*delta[i]);
+      try{
+        const next=evaluate(other,value);
+        if(norm(next.residual)<sse) {a=other;value=next;break;}
+      }catch(err){ if(!(err instanceof RangeError))throw err; }
+    }
+    if(step<1/65536) break;
+  }
+  const {stages,xd,xb,d,b,qc,qr,residual}=value, rr=stages[1].l/d;
+  requireState(maxAbs(residual)<=2e-9 && qr>0 && qc<0 && rr>0,
+    (primary?'RECOV':'WREC')+' failed equilibrium or energy convergence. Residual '+maxAbs(residual).toExponential(3));
+  const distA=ac*rec*MW.ACETONE, distW=F*d*(1-xd)*MW.WATER;
+  const trays=stages.slice(1).map(({x,l,v,eq},i)=>{
+    const salts=i+1>=stop?mol(feed)-F:0;
+    return {stage:i+1,T:eq.T-273.15,P:eq.P,x:x*l*F/(l*F+salts),y:i===0?null:eq.y,
+      vapor:v*F,liquid:l*F+salts,xSolvent:x,bubbleResidual:eq.residual};
+  });
+  return {seed:a,iteration,distA,distW,reflux:rr,purity:distA/(distA+distW),recovery:rec,
+    boilup:stages[20].v*F,top:trays[0].T,bottom:trays[19].T,
+    condenser:qc*F/3600,reboiler:qr*F/3600,stages:trays,residual:maxAbs(residual),
+    heatBalance:(qc+qr+hF-d*stages[1].eq.hL-b*stages[20].eq.hL)*F/3600};
+}
+
+return {column};
+})();
+// web/nickel/enthalpy.js
+const mod10=(()=>{
+// Enthalpies in kW relative to ideal solvent vapors and fully dissociated
+// sulfate inventories at 298.15 K. The solid datum uses that same basis.
+const {MW,metals,formula,salts,vec,sub,total,mol}=mod5;
+const {bubble,liquid,dilute,inventory,vaporH,T0,waterVol,acVol}=mod7;
+const {root,requireState,clip}=mod3;
+const {columnFeedP}=mod2;
+const volatileMoles=s=>s.WATER/MW.WATER+s.ACETONE/MW.ACETONE;
+const acMoleFraction=s=>s.ACETONE/MW.ACETONE/volatileMoles(s);
+function solidH(t){
+  const T=t+273.15;
+  return -2683817+54000+909270+6*57800*4.1868+69.435*(T-T0)+.4335*(T*T-T0*T0);
+}
+function hLiquid(s,t,P,p){
+  const n=volatileMoles(s);
+  requireState(n>1e-14||total(s)-s.HEX<1e-9,'A dissolved stream is missing its solvent.');
+  const h=n>1e-14?n*liquid(t+273.15,P,acMoleFraction(s),dilute(inventory(s),n),p.solventFit).hL:0;
+  return (h+s.HEX/MW.HEX*solidH(t))/3600;
+}
+function hVapor(s,t,P) {
+  return volatileMoles(s)*vaporH(t+273.15,P,acMoleFraction(s))/3600;
+}
+function volumeL(s,t) {
+  // m³/h, additive solvent and apparent solute volumes. Only used for pump work.
+  const T=t+273.15;
+  let v=s.WATER/MW.WATER*waterVol(T)+s.ACETONE/MW.ACETONE*acVol(T);
+  v+=s.HEX/2.07+s.H2SO4/MW.H2SO4*40;
+  for(const e of metals)v+=s[salts[e]]/MW[salts[e]]*formula[salts[e]][e]*(-5);
+  requireState(v>0,'Nonpositive pump suction volume.');
+  return v*.001;
+}
+function pump(s,t,from,to,p) {
+  const kw=volumeL(s,t)*(to-from)*100/3600/p.pumpEff;
+  requireState(kw>=0,'Pump outlet pressure must exceed the suction pressure.');
+  return {gasKW:kw,shaftKW:kw,electricKW:kw/p.motor};
+}
+function liquidTemperature(s,H,P,p,guess=30){
+  let t=guess;
+  for(let i=0;i<9;i++){
+    const err=hLiquid(s,t,P,p)-H;
+    if(Math.abs(err)<1e-9*Math.max(1,p.rate/1000))return t;
+    const gradient=(hLiquid(s,t+.01,P,p)-hLiquid(s,t-.01,P,p))/.02;
+    t=clip(t-err/gradient,.1,142);
+  }
+  throw new Error('Liquid enthalpy inversion failed.');
+}
+// Feed conditioning is evaluated within the column recycle solve. The
+// desolventizer condensate is returned cold to the combined filter liquors.
+function recoveryFeed(s,p){
+  const hf=hLiquid(s.FILTRATE,25,1.01325,p)+hLiquid(s.WASHLIQ,25,1.01325,p)+
+    hLiquid(s.OFFLIQ,5,.14,p)+pump(s.OFFLIQ,5,.14,1.01325,p).gasKW;
+  const t=liquidTemperature(s.RECFEED,hf,1.01325,p,25);
+  const out=columnFeedP(p);
+  const pumped=hLiquid(s.COLFEED,t,1.01325,p)+pump(s.COLFEED,t,1.01325,out,p).gasKW;
+  return liquidTemperature(s.COLFEED,pumped,out,p,t)+273.15;
+}
+// Equilibrium at fixed vapor molar flow. The involatile solutes stay in
+// the liquid; binary vapor equilibrium and enthalpy use the same RK model.
+function atVapor(s,P,V,p,guess){
+  const n=volatileMoles(s),L=n-V, a=s.ACETONE/MW.ACETONE;
+  requireState(V>=0 && L>0,'Vapor fraction left no solvent.');
+  const inv=dilute(inventory(s),L);
+  let eq,T=guess;
+  const f=x=>{
+    eq=bubble(P,x,inv,p.solventFit,T);T=eq.T;
+    return L*x+V*eq.y-a;
+  };
+  if(V===0||a===0) f(a/n);
+  else{
+    let l=Math.max(0,(a-V)/L),h=Math.min(1,a/L),b=f(l),c=f(h);
+    for(let i=0;i<58;i++){
+      const test=(l*c-h*b)/(c-b);
+      const x=i%7===6?(l+h)/2:clip(test,l,h),d=f(x);
+      if(Math.abs(d)<1e-11*n)break;
+      if(d<0){l=x;b=d;}else{h=x;c=d;}
+    }
+    requireState(Math.abs(L*eq.x+V*eq.y-a)<1e-8*n,'Phase split failed to close.');
+  }
+  const t=eq.T-273.15, H=(L*eq.hL+V*eq.hV+s.HEX/MW.HEX*solidH(t))/3600;
+  return {T:t,P,H,vf:V/mol(s),x:eq.x,y:eq.y};
+}
+function partial(s,P,H,p,maxV){
+  let a=atVapor(s,P,0,p), b=atVapor(s,P,maxV,p);
+  if(H<a.H)return {T:liquidTemperature(s,H,P,p,a.T),P,H,vf:0};
+  requireState(H<b.H+1e-7,'Heat duty exceeds the two-phase interval.');
+  for(let i=0;i<24;i++){
+    const k=(H-a.H)/(b.H-a.H),guess=a.T+k*(b.T-a.T);
+    const mid=atVapor(s,P,(a.vf+k*(b.vf-a.vf))*mol(s),p,guess+273.15);
+    if(Math.abs(mid.H-H)<1e-7*Math.max(1,p.rate/1000))return mid;
+    if(mid.H<H)a=mid;else b=mid;
+  }
+  throw new Error('Pressure–enthalpy flash did not converge.');
+}
+
+return {recoveryFeed,hLiquid,hVapor,liquidTemperature,partial,pump,acMoleFraction,volatileMoles,atVapor};
+})();
+// web/nickel/network.js
+const mod11=(()=>{
+const {closure}=mod5;
+const {requireState}=mod3;
+// Block ID, operation, inlets and outlets. Split the two equipment trains
+// from the shared filter/wash/dryer so each variant has one connected graph.
+const common=`
+DESOLV Sep WASHED PRODUCT,OFFLIQ
+W-DISS RStoic WETCAKE,WASHIN W-SLURRY
+WASH Sep W-SLURRY WASHED,WASHLIQ`;
+const solvent=`
+P-FHX HeatX PCON,FEED P-CHOT,P-FEED
+P-MHX HeatX P-SUP,P-FEED P-HOT,P-2PH
+P-EV Flash2 P-2PH PVAP,PCON
+P-CMP Compr PVAP P-SUP
+P-COND Heater P-HOT PCOND
+PW-P Pump PCOND PWOUT
+P-CW Heater P-CHOT PCW
+P-CH Heater PCW PCH
+P-P Pump PCH PFEED
+M-AQ Mixer AQCOLD,PFEED CRYFEED
+ASC RStoic SOLVENT,CRYFEED SLURRY
+FILTER Sep SLURRY WETCAKE,FILTRATE
+D-EVAP Heater OFFLIQ D-VAP
+D-COND Heater D-VAP D-LIQ
+D-P Pump D-LIQ D-RET
+COLLECT Mixer FILTRATE,WASHLIQ,D-RET RECFEED
+GUARD Sep RECFEED COLFEED,FINES
+P-FEED Pump COLFEED PUMPED
+RECOV Column PUMPED ACDIST,BOTTOMS
+P-REC Pump ACDIST REC-P
+S-AQ FSplit BOTTOMS AQREC,PURGE
+A-LET Valve AQREC A-LOW
+A-MHX HeatX A-SUP,A-LOW A-HOT,A-2PH
+EVAP Flash2 A-2PH EVVAP,AQCON
+A-CMP Compr EVVAP A-SUP
+AQ-CW Heater AQCON AQWARM
+AQ-CH Heater AQWARM AQCHILL
+AQ-P Pump AQCHILL AQCOLD
+COND-W Heater A-HOT CONDENS
+CW-P Pump CONDENS WATOUT
+W-HX HeatX W-BOT,WATOUT W-COOL,W-PRE
+WREC Column W-PRE SACD,W-BOT
+SAC-P Pump SACD SACRET
+WW-CW Heater W-COOL WWCOLD
+WW-P Pump WWCOLD WWOUT
+M-SOL Mixer REC-P,MAKEUP,SACRET BLEND
+CW-REC Heater BLEND WARMAC
+CH-REC Heater WARMAC COOLAC
+S-SOL FSplit COOLAC SOLVENT,WASHIN`;
+const evaporative=`
+FEED-HX HeatX B-HOT,FEED B-COOL,E-PRE
+E-BULK Flash2 E-PRE BULKVAP,BULKLIQ
+B-CMP Compr BULKVAP B-SUP
+B-HX Heater B-SUP B-HOT
+B-COND Heater B-COOL BCOND
+E-COOL Heater BULKLIQ BCOOL
+B-P Pump BCOOL BFLOW
+M-AQ Mixer RETURN,BFLOW CRYFEED
+ASC RStoic CRYFEED CRYRAW
+E-FIN Flash2 CRYRAW FINVAP,SLOW
+E-P Pump SLOW SLURRY
+F-CMP1 Compr FINVAP F-MID
+F-CMP2 Compr F-MID F-SUP
+F-HX Heater F-SUP F-HOT
+F-COND Heater F-HOT FCOND
+FILTER Sep SLURRY WETCAKE,RAWFILT
+GUARD Sep RAWFILT FILTRATE,FINES
+R-SPL FSplit FILTRATE R-LOW,PURGE
+COLLECT Mixer WASHLIQ,R-LOW RECFEED
+R-P Pump RECFEED RETURN
+D-EVAP Heater OFFLIQ DRYVAP
+D-COND Heater DRYVAP DCOND
+D-LIFT Pump DCOND D-LIFTED
+L-COLL Mixer FCOND,D-LIFTED L-COND
+L-P Pump L-COND L-RET
+W-COLL Mixer BCOND,L-RET WCLEAN
+W-SPL FSplit WCLEAN W-LOW,WATOUT
+W-P Pump W-LOW WASHIN`;
+function network(route,p) {
+  const ac=route==='ASC', rows=(ac?solvent:evaporative)+common;
+  const graph=Object.fromEntries(rows.trim().split('\n').map(line=>{
+    const [id,type,s,t]=line.split(' ');
+    return [id,{id,type,inputs:s.split(','),outputs:t.split(',')}];
+  }));
+  if(ac&&p.acContacts===2){
+    graph['W-DISS'].inputs[1]='WRTN'; graph.WASH.outputs[0]='W-CAKE1';
+    graph.WDIS2={id:'WDIS2',type:'RStoic',inputs:['W-CAKE1','WASHIN'],outputs:['W-SL2']};
+    graph.WASH2={id:'WASH2',type:'Sep',inputs:['W-SL2'],outputs:['WASHED','WRTN']};
+  }
+  if(ac&&p.columns===1){
+    for(const k of ['W-HX','WREC','SAC-P']) delete graph[k];
+    graph['M-SOL'].inputs.pop(); graph['WW-CW'].inputs=['WATOUT'];
+  }
+  if(!ac&&p.layout==='warm'){
+    for(const k of ['F-CMP1','F-CMP2','F-HX','E-COOL']) delete graph[k];
+    graph['F-COND'].inputs=['FINVAP'];graph['B-P'].inputs=['BULKLIQ'];
+  }
+  return graph;
+}
+function auditNetwork(route,p,s){
+  const graph=network(route,p),ins=new Set(),outs=new Set();
+  for(const block of Object.values(graph)){
+    const {inputs,outputs,id,type}=block;
+    for(const [keys,seen] of [[inputs,ins],[outputs,outs]]) for(const k of keys){
+      requireState(!seen.has(k)&&s[k],'Missing or duplicate stream '+k);
+      seen.add(k);
+    }
+    const a=closure(inputs.map(n=>s[n]),outputs.map(n=>s[n]),type==='RStoic');
+    requireState(a.pass,'Material balance failed in '+id+': '+JSON.stringify(a));
+    block.balance=a;
+  }
+  const sources=[...ins].filter(k=>!outs.has(k)),sinks=[...outs].filter(k=>!ins.has(k));
+  const balance=closure(sources.map(k=>s[k]),sinks.map(k=>s[k]));
+  requireState(balance.pass && sources.length===(route==='ASC'?2:1) && sinks.length===(route==='ASC'?5:4),'Plant boundary failed.');
+  return {graph,balance,sources,sinks};
+}
+
+return {auditNetwork,network};
+})();
+// web/nickel/material.js
+const mod4=(()=>{
+// Independent steady-state material solves. Normalize on solid product only.
+// Neither the apparatus nor any of its reference results is needed at runtime.
+const {AW,MW,fn,fw,niHex,comps,metals,salts,vec,add,sub,mul,total,mol,metal,asLiquid,recipe,ppm,acidMolal,niMolal}=mod5;
+const {maxAbs,requireState,linear,root}=mod3;
+const {brine,saturatedNi}=mod6;
+const {bubble,dilute,inventory}=mod7;
+const {column}=mod9;
+const {recoveryFeed}=mod10;
+const {auditNetwork}=mod11;
+const delta=(x,y)=>maxAbs(comps.map(c=>x[c]-y[c]));
+function contact(cake,rinse,loss,displace,hold) {
+  const sold=cake.HEX, dissolved=sold*loss, solid=sold-dissolved;
+  const old=mul({...cake,HEX:0},1-displace), pool=add(rinse,asLiquid(dissolved));
+  const split=(hold*solid-total(old))/total(pool);
+  requireState(split>=0&&split<=1,'Insufficient rinse for the cake liquid hold-up.');
+  const wet=add(old,mul(pool,split),{HEX:solid});
+  const slurry=add(cake,pool,{HEX:-dissolved}),effluent=sub(slurry,wet);
+  return {wet,slurry,effluent,dissolved,split};
+}
+function wash(p,ac,mother,gross) {
+  const captured=gross*p.capture,hold=p.hold*captured;
+  const wet=add(mul(mother,hold/total(mother)),{HEX:captured});
+  const stages=ac?p.acContacts:p.waterContacts, loss=ac?1-(1-p.acLoss)**(1/stages):p.waterLoss;
+  const displace=ac?p.acDisplace:p.waterDisplace;
+  const s={WETCAKE:wet};
+  const calls=[];
+  if(ac){
+    const frac=blendFraction(p.blend);
+    s.WASHIN=mul(vec({WATER:1-frac,ACETONE:frac}),p.acWash*captured);
+    if(stages===1) {
+      const t=contact(wet,s.WASHIN,loss,displace,p.hold);
+      calls.push(t); s['W-SLURRY']=t.slurry; s.WASHED=t.wet; s.WASHLIQ=t.effluent;
+    }else{
+      let recycle=s.WASHIN, a,b;
+      for(let i=0;i<100;i++){
+        a=contact(wet,recycle,loss,displace,p.hold);
+        b=contact(a.wet,s.WASHIN,loss,displace,p.hold);
+        if(delta(b.effluent,recycle)<1e-10) break;
+        requireState(i<99,'Countercurrent wash failed to converge.');
+        recycle=b.effluent;
+      }
+      calls.push(a,b);
+      Object.assign(s,{'W-SLURRY':a.slurry,'W-CAKE1':a.wet,'W-SL2':b.slurry,WRTN:b.effluent,WASHED:b.wet,WASHLIQ:a.effluent});
+    }
+  } else {
+    let current=wet;
+    s.WASHIN=vec(); s.WASHLIQ=vec();
+    for(let i=0;i<stages;i++){
+      const rinse=vec({WATER:p.waterWash*current.HEX});
+      const t=contact(current,rinse,loss,displace,p.hold);
+      current=t.wet; calls.push(t);
+      s.WASHIN=add(s.WASHIN,rinse);s.WASHLIQ=add(s.WASHLIQ,t.effluent);
+    }
+    s.WASHED=current; s['W-SLURRY']=add(current,s.WASHLIQ);
+  }
+  const prod={...s.WASHED,ACETONE:0,WATER:0}, residual=ac?p.solventResidue:0;
+  const kg=total(prod)/(1-residual-p.moisture);
+  prod.WATER=p.moisture*kg; prod.ACETONE=residual*kg;
+  s.PRODUCT=prod; s.OFFLIQ=sub(s.WASHED,prod);
+  requireState(s.OFFLIQ.WATER>=0&&s.OFFLIQ.ACETONE>=0,'Drying targets exceed entrained solvent or water.');
+  return {s,calls};
+}
+const blendFraction=vol=>.784*vol/(.784*vol+.997*(1-vol));
+function aliases(s,groups){
+  for(const g of groups){
+    const [src,...targets]=g.split(' ');
+    for(const k of targets) s[k]=s[src];
+  }
+}
+function waterMaterial(p){
+  const n=p.waterSLE==='specified'?p.waterNi:saturatedNi(p.waterAcid,p.waterSLE==='T1'?1:5);
+  const gross=p.rate/(p.capture*(1-p.waterLoss)**p.waterContacts),fresh=recipe(p);
+  const unit=vec({WATER:1,NiSO4:n*MW.NiSO4/1000,H2SO4:p.waterAcid*MW.H2SO4/1000});
+  // Inert sulfate salts follow acid through the splitter and both contacts.
+  for(const e of metals.slice(1)) unit[salts[e]]=unit.H2SO4*fresh[salts[e]]/fresh.H2SO4;
+  function train(water) {
+    const mother=mul(unit,water),{s,calls}=wash(p,false,mother,gross);
+    const fines=vec({HEX:gross*(1-p.capture)});
+    const filtrate=sub(mother,{...s.WETCAKE,HEX:0});
+    const low=mul(filtrate,1-p.waterPurge), back=add(low,s.WASHLIQ);
+    return {s,calls,mother,fines,low,filtrate,back};
+  }
+  // Affine balances for NiSO4 and H2SO4. Use well-scaled differences so
+  // the solution remains accurate at small and large production rates.
+  const a=train(p.rate), b=train(2*p.rate);
+  const balance=(obj,key)=>obj.mother[key]+(key==='NiSO4'?gross*fn:0)-obj.back[key];
+  const keys=['NiSO4','H2SO4'];
+  const [F,dW]=linear(keys.map(k=>[fresh[k],(balance(a,k)-balance(b,k))/p.rate]),keys.map(k=>balance(a,k)));
+  const W=p.rate+dW;
+  requireState(F>0&&W>0,'Impossible nickel/acid balance. Check feed and mother liquor composition.');
+  const {s,calls,mother,fines,low,filtrate,back}=train(W);
+  requireState(filtrate.WATER>0,'No free filtrate at this cake hold-up.');
+  s.FEED=mul(fresh,F);
+  const bulk=p.bulkSpec==='vapor'?p.bulkVF*mol(s.FEED)*MW.WATER:s.FEED.WATER-s.FEED.NiSO4/MW.NiSO4*1000/p.bulkNi;
+  s.BULKVAP=vec({WATER:bulk});s.BULKLIQ=sub(s.FEED,s.BULKVAP);
+  s.RETURN=back; s.CRYFEED=add(s.BULKLIQ,s.RETURN);
+  s.CRYRAW=add(sub(s.CRYFEED,asLiquid(gross)),{HEX:gross});
+  s.FINVAP=vec({WATER:s.CRYRAW.WATER-W});
+  requireState(bulk>0&&s.FINVAP.WATER>0,'Evaporation split leaves a negative vapor load.');
+  s.SLOW=add(mother,{HEX:gross}); s.FINES=fines;
+  s.FILTRATE=filtrate; s.RAWFILT=add(filtrate,fines);s.PURGE=mul(filtrate,p.waterPurge);
+  s['R-LOW']=low; s['L-COND']=add(s.FINVAP,s.OFFLIQ);
+  s.WCLEAN=add(s['L-COND'],s.BULKVAP); s.WATOUT=sub(s.WCLEAN,s.WASHIN);
+  aliases(s,['FEED E-PRE','BULKVAP B-SUP B-HOT B-COOL BCOND','BULKLIQ BFLOW','SLOW SLURRY','RETURN RECFEED','WASHIN W-LOW',
+    'OFFLIQ DRYVAP DCOND D-LIFTED','L-COND L-RET','FINVAP FCOND']);
+  if(p.layout==='dual')aliases(s,['BULKLIQ BCOOL','FINVAP F-MID F-SUP F-HOT']);
+  return {s,mother,calls,iterations:1,method:'linear',residual:delta(s.CRYRAW,add(s.SLOW,s.FINVAP))};
+}
+// Apparent vapor fraction fixes total vapor. Solve liquid acetone by
+// equating A in the two products to A in the inlet at its bubble point.
+function recycleFlash(feed,p) {
+  const n=mol(feed)*p.evapVF, a=feed.ACETONE/MW.ACETONE, w=feed.WATER/MW.WATER, L=a+w-n;
+  requireState(L>a && n>a,'Infeasible recycle evaporation fraction.');
+  const inv=dilute(inventory(feed),L);
+  let t,eq;
+  const residual=x=>{
+    eq=bubble(p.evapP,x,inv,p.solventFit,t);t=eq.T;
+    return L*x+n*eq.y-a;
+  };
+  let x=0,lo=0,hi=a/L;
+  // Secant with a physical bracket. x is on a solvent-only basis.
+  let f=-a,g=residual(hi);
+  for(let i=0;i<35;i++){
+    x=(lo*g-hi*f)/(g-f);
+    const v=residual(x);
+    if(Math.abs(v)<1e-12*Math.max(1,a))break;
+    if(v>0){hi=x;g=v;}else{lo=x;f=v;}
+  }
+  const defect=L*x+n*eq.y-a;
+  requireState(Math.abs(defect)<1e-9*Math.max(1,a),'Recycle flash did not converge.');
+  const vap=vec({ACETONE:(a-L*x)*MW.ACETONE,WATER:(n-a+L*x)*MW.WATER});
+  return {vap,liq:sub(feed,vap),T:eq.T,y:eq.y,x,defect};
+}
+function acetoneMaterial(p){
+  const fresh=mul(recipe(p),50000),cut=vec({WATER:p.pre*fresh.WATER});
+  const pre=sub(fresh,cut),purity=blendFraction(p.blend),c=p.endpoint/1e6;
+  let aq=vec(),topPurity=purity+.005,seed,s,calls,ml,flash,passes=0,trips=0,residual=Infinity;
+  // Outer design loop solves the actual top composition, not a stored split.
+  for(let round=0;round<45;round++){
+    for(let j=0;j<230;j++){
+      trips++;
+      const cry=add(aq,pre),acetone=p.ratio*cry.WATER;
+      const solvent=vec({ACETONE:acetone,WATER:acetone*(1/purity-1)});
+      const feed=add(cry,solvent);
+      const gross=(metal(feed)-c*total(feed))/(niHex-c);
+      requireState(gross>0 && gross*fn<feed.NiSO4 && gross*fw<feed.WATER,'No feasible hydrate formation at this specified endpoint.');
+      ml=sub(feed,asLiquid(gross));
+      const washOut=wash(p,true,ml,gross); s=washOut.s;calls=washOut.calls;
+      s.FEED=fresh;s.PVAP=cut;s.PCON=pre;s.CRYFEED=cry;s.SOLVENT=solvent;
+      s.SLURRY=add(ml,{HEX:gross});s.FILTRATE=sub(s.SLURRY,s.WETCAKE);
+      s.RECFEED=add(s.FILTRATE,s.WASHLIQ,s.OFFLIQ);
+      s.COLFEED=mul({...s.RECFEED,HEX:0},1-p.guard);s.FINES=sub(s.RECFEED,s.COLFEED);
+      const a=s.COLFEED.ACETONE*p.primary;
+      s.ACDIST=vec({ACETONE:a,WATER:a*(1/topPurity-1)});
+      s.BOTTOMS=sub(s.COLFEED,s.ACDIST);
+      requireState(s.BOTTOMS.WATER>0,'Recovery column needs more feed water.');
+      s.PURGE=mul(s.BOTTOMS,p.acPurge);s.AQREC=mul(s.BOTTOMS,1-p.acPurge);
+      flash=recycleFlash(s.AQREC,p);
+      s.AQCON=flash.liq; s.EVVAP=flash.vap;
+      residual=delta(aq,s.AQCON);
+      aq=s.AQCON;
+      if(residual<2e-9)break;
+      requireState(j<229,'Aqueous recycle did not converge.');
+    }
+    const col=column(s.COLFEED,p,true,recoveryFeed(s,p),seed);
+    passes+=col.iteration;seed=col.seed;
+    if(Math.abs(col.purity-topPurity)<2e-12)break;
+    topPurity=col.purity;
+    requireState(round<44,'Solvent column / recycle did not converge.');
+  }
+  s.BLEND=add(s.SOLVENT,s.WASHIN);
+  let sec=vec();
+  if(p.columns===2){
+    const a=s.EVVAP.ACETONE*p.secondary;
+    sec=vec({ACETONE:a,WATER:a*(1/p.secondaryPurity-1)});
+    s.SACD=sec;s['W-BOT']=sub(s.EVVAP,sec);
+    aliases(s,['SACD SACRET','W-BOT W-COOL WWCOLD','EVVAP W-PRE']);
+  }else s.WWCOLD=s.EVVAP;
+  s.MAKEUP=sub(s.BLEND,add(s.ACDIST,sec));
+  requireState(s.MAKEUP.WATER>=-1e-9 && s.MAKEUP.ACETONE>=-1e-9,'Recovered solvent is wetter than the blend specification. Increase primary reflux or lower blend strength.');
+  aliases(s,['PCON P-CHOT PCW PCH PFEED','PVAP P-SUP P-HOT PCOND PWOUT','FEED P-FEED P-2PH','AQREC A-LOW A-2PH',
+    'EVVAP A-SUP A-HOT CONDENS WATOUT','AQCON AQWARM AQCHILL AQCOLD','COLFEED PUMPED','ACDIST REC-P',
+    'BLEND WARMAC COOLAC','OFFLIQ D-VAP D-LIQ D-RET','WWCOLD WWOUT']);
+  const scale=p.rate/s.PRODUCT.HEX;
+  for(const k of Object.keys(s))s[k]=mul(s[k],scale);
+  calls=calls.map(t=>({...t,wet:mul(t.wet,scale),slurry:mul(t.slurry,scale),effluent:mul(t.effluent,scale),dissolved:t.dissolved*scale}));
+  const main=column(s.PUMPED,p,true,recoveryFeed(s,p),seed);
+  const columns={RECOV:main};
+  if(p.columns===2) columns.WREC=column(s['W-PRE'],p,false,348.15);
+  return {s,mother:mul(ml,scale),calls,iterations:trips,columnSteps:passes,method:'recycle',residual:residual*scale,columns,
+    flash:{T:flash.T,y:flash.y,x:flash.x,defect:flash.defect*scale}};
+}
+function material(route,p){
+  requireState(['ASC','MVR'].includes(route),'Unknown route.');
+  const ac=route==='ASC', m=ac?acetoneMaterial(p):waterMaterial(p);
+  const {s,mother}=m,product=s.PRODUCT,base=p.rate/1000;
+  const qc=auditNetwork(route,p,s);
+  const trace=Object.fromEntries(metals.slice(1).map(e=>[e,ppm(metal(product,e),product)]));
+  const values={crystals:product.HEX,product:total(product),feed:total(s.FEED),freshNi:metal(s.FEED)/base,
+    crystalRecovery:p.rate*niHex/metal(s.FEED),productNi:metal(product)/base,
+    purge:total(s.PURGE)/base/1000,purgeNi:metal(s.PURGE)/base,finesNi:metal(s.FINES)/base,
+    losses:(metal(s.PURGE)+metal(s.FINES))/base,makeup:ac?s.MAKEUP.ACETONE/base:0,
+    productAcid:ppm(product.H2SO4,product),productWater:ppm(product.WATER,product),productAcetone:ppm(product.ACETONE,product),
+    traceTotal:Object.values(trace).reduce((a,b)=>a+b),wastewater:ac?ppm(s.WWOUT.ACETONE,s.WWOUT):0,
+    endpoint:ppm(metal(mother),mother),motherNi:niMolal(mother),motherAcid:acidMolal(mother),
+    waterRemoved:ac?s.PVAP.WATER/s.FEED.WATER:s.BULKVAP.WATER/s.FEED.WATER,
+    wash:total(s.WASHIN)/base,evaporation:ac?s.PVAP.WATER+s.EVVAP.WATER:s.BULKVAP.WATER+s.FINVAP.WATER};
+  requireState(Math.abs(product.HEX-p.rate)<1e-6&&Math.abs(values.freshNi-values.losses-values.productNi)<1e-6,'Production rate or nickel balance failed.');
+  const screens=[];
+  function screen(key,st,T,fixed=false){
+    screens.push({key,points:[1,5].map(model=>brine(niMolal(st),acidMolal(st),model,T,fixed))});
+  }
+  if(ac)screen('PFEED',s.PFEED,298.15);
+  else{
+    screen('BULKLIQ',s.BULKLIQ,273.15+p.bulkT);
+    if(p.layout==='dual')screen('BCOOL',s.BCOOL,298.15);
+    screen('MOTHER',mother,298.15,true);
+  }
+  return {...m,...qc,values,trace,screens};
+}
+
+return {material};
+})();
+// web/nickel/energy.js
+const mod12=(()=>{
+// All stream states: T in °C, P absolute bar, H kW, vf mol/mol apparent.
+// Use explicit enthalpy matching for internal exchangers and adiabatic mixers.
+const {total,mol,MW}=mod5;
+const {compress,inventory,dilute,aqueousPressure,bubble,waterPs}=mod7;
+const {hLiquid,hVapor,liquidTemperature,partial,pump,acMoleFraction,volatileMoles}=mod10;
+const {requireState,sum}=mod3;
+const {waterSaturationPressure}=mod8;
+const {columnFeedP}=mod2;
+function energy(route,p,m) {
+  const {s,graph,columns}=m, ac=route==='ASC',dual=p.layout==='dual',states={},rotating={},hx={},warnings=[];
+  const insH=ids=>sum(ids.map(n=>states[n].H));
+  const l=(id,T,P=1.01325)=>states[id]={T,P,H:hLiquid(s[id],T,P,p),vf:0};
+  const v=(id,T,P)=>states[id]={T,P,H:hVapor(s[id],T,P),vf:1};
+  const match=(id,H,P,guess)=>l(id,liquidTemperature(s[id],H,P,p,guess),P);
+  const mix=(id,P,guess)=>match(graph[id].outputs[0],insH(graph[id].inputs),P,guess);
+  function lift(id,P) {
+    const source=graph[id].inputs[0], dest=graph[id].outputs[0],a=states[source];
+    const z=rotating[id]=pump(s[source],a.T,a.P,P,p);
+    return match(dest,a.H+z.gasKW,P,a.T);
+  }
+  function compressor(id,P) {
+    const source=graph[id].inputs[0], dest=graph[id].outputs[0],a=states[source],st=s[source];
+    const z=rotating[id]=compress(a.T+273.15,a.P,P,acMoleFraction(st),volatileMoles(st),p);
+    return v(dest,z.T-273.15,P);
+  }
+  function exchanger(id) {
+    const b=graph[id],[hi,ci]=b.inputs.map(n=>states[n]),[ho,co]=b.outputs.map(n=>states[n]);
+    const duty=hi.H-ho.H,approach=Math.min(hi.T-co.T,ho.T-ci.T);
+    requireState(duty>=0 && approach>0,id+' has temperature crossover.');
+    if (approach<p.approach-1e-5) warnings.push({code:'approach',id,value:approach});
+    hx[id]={duty,approach};
+  }
+  l('FEED',25);
+  for(const n of ['W-SLURRY','WASHED','WASHLIQ','PRODUCT','OFFLIQ'])l(n,25);
+  if(ac){
+    l('MAKEUP',25,1.3);
+    const pre=s.PCON, inv=dilute(inventory(pre),volatileMoles(pre));
+    const temp=bubble(p.preP,0,inv,p.solventFit).T-273.15;
+    l('PCON',temp,p.preP); v('PVAP',temp,p.preP);
+    l('P-CHOT',37,p.preP);
+    match('P-FEED',states.FEED.H+states.PCON.H-states['P-CHOT'].H,p.preP,36);
+    exchanger('P-FHX');
+    compressor('P-CMP',p.preOut);
+    requireState(waterPs(p.preCond+273.15)<p.preOut-.02,'Compressor discharge cannot condense at the chosen temperature.');
+    l('P-HOT',p.preCond,p.preOut-.02);
+    const h=states['P-FEED'].H+states['P-SUP'].H-states['P-HOT'].H;
+    states['P-2PH']=partial(s.FEED,p.preP,h,p,Math.min(mol(s.PVAP)*1.1,volatileMoles(s.FEED)*.98));
+    exchanger('P-MHX');
+    l('PCW',35,p.preP-.02);l('PCH',25,p.preP-.04);lift('P-P',1.01325);
+    l('PCOND',35,.48);lift('PW-P',1.2);
+    const main=columns.RECOV;
+    l('ACDIST',main.top,p.primaryP);l('BOTTOMS',main.bottom,p.primaryP+.095);
+    lift('P-REC',1.3);
+    l('PURGE',main.bottom,p.primaryP+.095);l('AQREC',main.bottom,p.primaryP+.095);
+    states['A-LOW']=partial(s.AQREC,p.evapP,states.AQREC.H,p,mol(s.EVVAP));
+    const tt=m.flash.T-273.15;
+    v('EVVAP',tt,p.evapP);l('AQCON',tt,p.evapP);
+    compressor('A-CMP',p.recycleOut);
+    const h2=states.EVVAP.H+states.AQCON.H-p.evapTrim*p.rate/1000;
+    states['A-2PH']=partial(s.AQREC,p.evapP,h2,p,mol(s.EVVAP)*1.00001);
+    const ah=states['A-SUP'].H+states['A-LOW'].H-h2;
+    states['A-HOT']=partial(s.EVVAP,p.recycleOut-.02,ah,p,volatileMoles(s.EVVAP)*.985);
+    exchanger('A-MHX');
+    l('AQWARM',35,p.evapP-.02);l('AQCHILL',25,p.evapP-.04);lift('AQ-P',1.2);
+    mix('M-AQ',1.01325,25);
+    l('CONDENS',35,.48);lift('CW-P',1.2);
+    if(p.columns===2){
+      l('W-PRE',75,1.15);
+      l('SACD',columns.WREC.top,p.secondaryP);l('W-BOT',columns.WREC.bottom,p.secondaryP+.02);
+      match('W-COOL',states['W-BOT'].H+states.WATOUT.H-states['W-PRE'].H,p.secondaryP,46);
+      exchanger('W-HX');lift('SAC-P',1.3);
+    }
+    l('WWCOLD',35,p.columns===2?p.secondaryP-.02:.58);lift('WW-P',1.2);
+    mix('M-SOL',1.3,56);
+    l('WARMAC',35,1.25);
+    for(const n of ['COOLAC','SOLVENT','WASHIN'])l(n,25,1.2);
+    l('SLURRY',25);
+    l('FILTRATE',25);l('WETCAKE',25);
+    if(p.acContacts===2)for(const k of ['WRTN','W-SL2','W-CAKE1'])l(k,25);
+    v('D-VAP',40,.15);l('D-LIQ',5,.14);lift('D-P',1.01325);
+    const collect=mix('COLLECT',1.01325,25);
+    for(const n of ['FINES','COLFEED']) l(n,collect.T);
+    lift('P-FEED',columnFeedP(p));
+  }else{
+    l('E-PRE',65,.95);
+    const bp=aqueousPressure(p.bulkT+273.15,dilute(inventory(s.BULKLIQ),volatileMoles(s.BULKLIQ)));
+    const fp=aqueousPressure(298.15,dilute(inventory(m.mother),volatileMoles(m.mother)));
+    const tc=p.bulkT+p.bulkLift,pc=waterPs(tc+273.15);
+    // Same pressure policy as the 10 K matched-lift operating study.
+    // Preserve the difference to IF97 saturation pressure at 85 °C.
+    const pout=p.pressureSpec==='fixed'?p.bulkOut:.6+(waterSaturationPressure(tc+273.15)-waterSaturationPressure(358.15))/1e5;
+    requireState(pout>=pc-1e-7,'Warm compressor pressure is too low for the requested lift.');
+    l('BULKLIQ',p.bulkT,bp);v('BULKVAP',p.bulkT,bp);compressor('B-CMP',pout);
+    l('B-HOT',tc,pc);
+    // The total pressure drop from B-CMP to the FEED-HX hot outlet is
+    // 0.04 bar in both the constant-pressure and variable-lift decks.
+    // For a user-specified larger drop at the condenser, avoid pressure gain.
+    match('B-COOL',states['B-HOT'].H+states.FEED.H-states['E-PRE'].H,Math.min(pout-.04,pc),38);
+    exchanger('FEED-HX');
+    l('BCOND',35,.25);
+    if(dual) l('BCOOL',25,.25);
+    lift('B-P',1.01325);
+    l('CRYRAW',25); v('FINVAP',25,fp);l('SLOW',25,fp);
+    const slurry=lift('E-P',1.01325);
+    for(const k of ['WETCAKE','RAWFILT','FILTRATE','FINES','PURGE','R-LOW'])l(k,slurry.T);
+    const cold=dual?waterPs(308.15):Math.min(.0195,fp*.99);
+    requireState(cold>waterPs((dual?34:16)+273.15),'Cold condensate would remain partly vapor.');
+    if(dual){
+      requireState(p.finOut>=cold,'Cold compressor pressure is too low to condense at 35 °C.');
+      compressor('F-CMP1',p.midP);compressor('F-CMP2',p.finOut);
+      l('F-HOT',35,cold);
+    }
+    l('FCOND',dual?34:16,cold);
+    v('DRYVAP',40,.05);l('DCOND',5,.0095);lift('D-LIFT',cold);
+    mix('L-COLL',cold,dual?33:15);
+    lift('L-P',.25);const wc=mix('W-COLL',.25,34);
+    l('W-LOW',wc.T,.25);l('WATOUT',wc.T,.25);
+    lift('W-P',1.01325);
+    mix('COLLECT',1.01325,25);lift('R-P',1.2);
+    mix('M-AQ',1.01325,dual?25:50);
+  }
+  const duties={},tol=3e-6*Math.max(1,p.rate/1000);
+  let largest=0;
+  for(const block of Object.values(graph)){
+    const {id,inputs,outputs,type}=block;
+    const net=insH(outputs)-insH(inputs);
+    let duty=0;
+    if(type==='Column'){
+      duty=columns[id].condenser+columns[id].reboiler;
+      duties[id+'/reboiler']=columns[id].reboiler;duties[id+'/condenser']=columns[id].condenser;
+    }else if(['Heater','RStoic','Flash2','Sep'].includes(type)){
+      duty=net;duties[id]=net;
+    }
+    const work=rotating[id]?.gasKW??0,residual=net-work-duty;
+    block.energy={duty,work,residual,electric:rotating[id]?.electricKW??0,internal:hx[id]?.duty??0};
+    largest=Math.max(largest,Math.abs(residual));
+    requireState(Math.abs(residual)<tol,id+' energy residual '+residual+' kW.');
+  }
+  const netH=insH(m.sinks)-insH(m.sources), external=sum(Object.values(duties)),work=sum(Object.values(rotating).map(k=>k.gasKW));
+  const residual=netH-external-work;
+  requireState(Math.abs(residual)<1e-5*Math.max(1,p.rate/1000),'Plant energy residual '+residual+' kW.');
+  return {states,rotating,duties,hx,warnings,closure:{netH,external,work,residual,largest}};
+}
+
+return {energy};
+})();
+// web/nickel/utilities.js
+const mod13=(()=>{
+// Pinch targets at fixed process states. Signed duty q>0 means heat is needed.
+// Heat already exchanged in a HeatX is excluded from the cascade.
+const {sum,requireState,root,clip}=mod3;
+const {mol,MW,total}=mod5;
+const {waterPs,aqueousPressure,dilute,inventory}=mod7;
+const {atVapor,hLiquid,hVapor,volatileMoles}=mod10;
+const {waterIf97,waterSaturationPressure}=mod8;
+function segments(route,p,m,e){
+  const seg=[],done=new Set(),{s,graph}=m,{states:t,duties:q}=e;
+  function range(id,u,v,heat){
+    if(Math.abs(heat)<1e-8) return;
+    seg.push({id,lo:Math.min(u,v),hi:Math.max(u,v),q:heat});
+  }
+  const point=(id,T,heat)=>range(id,T,T,heat);
+  if(route==='MVR'){
+    function condenser(id){
+      const [a,b]=[t[graph[id].inputs[0]],t[graph[id].outputs[0]]];
+      const Tc=b.T+273.15,ps=waterSaturationPressure(Tc);
+      const hi=waterIf97(a.T+273.15,ps,'vapor').enthalpyJPerKg,hv=waterIf97(Tc,ps,'vapor').enthalpyJPerKg,hl=waterIf97(Tc,ps,'liquid').enthalpyJPerKg;
+      const sensible=q[id]*(hi-hv)/(hi-hl);
+      range(id,a.T,b.T,sensible);point(id,b.T,q[id]-sensible);
+      done.add(id);
+    }
+    condenser('B-HX');
+    if(p.layout==='dual')condenser('F-HX');
+    point('ASC + E-FIN',25,q.ASC+q['E-FIN']);
+    done.add('ASC');done.add('E-FIN');
+    // Reconstruct the sensible and boiling segments at the discharge pressure.
+    const feed=s.FEED,bulk=t.BULKLIQ,evaporated=mol(s.BULKVAP);
+    const start=atVapor(feed,bulk.P,0,p);
+    requireState(start.T>65,'The warm evaporator feed would already be boiling.');
+    range('E-BULK',65,start.T,start.H-t['E-PRE'].H);
+    let last=start;
+    // Pinch temperatures must be explicit enthalpy breakpoints. A uniform
+    // vapor-fraction grid alone shifts a large latent interval across the pinch.
+    const knots=Array.from({length:36},(_,i)=>({V:evaporated*(i+1)/36}));
+    const pinch=t['B-HOT'].T-p.approach;
+    if(pinch>start.T+1e-8 && pinch<bulk.T-1e-8){
+      const V=root(v=>atVapor(feed,bulk.P,v,p,pinch+273.15).T-pinch,0,evaporated,evaporated*1e-11);
+      knots.push({V,temperature:pinch}); knots.sort((a,b)=>a.V-b.V);
+    }
+    for(const {V,temperature} of knots){
+      const now=atVapor(feed,bulk.P,V,p,last.T+273.15);
+      point('E-BULK',temperature??(V===evaporated?bulk.T:now.T),now.H-last.H);last=now;
+    }
+    done.add('E-BULK');
+    if(p.layout==='dual'){
+      const v=s.BULKLIQ, P=t.BCOOL.P;
+      // Let down the hot concentrate before following its cooling curve.
+      const onset=atVapor(v,P,0,p);
+      const initial=Math.min(t.BULKLIQ.H,onset.H);
+      const tb=Math.min(onset.T,bulk.T);
+      if(t.BULKLIQ.H>initial)point('E-COOL',tb,initial-t.BULKLIQ.H);
+      let h=initial,u=tb;
+      while(u>25+1e-9){
+        const low=Math.max(25,Math.ceil(u/2.5-1)*2.5);
+        const h2=hLiquid(v,low,P,p);
+        range('E-COOL',low,u,h2-h);u=low;h=h2;
+      }
+      done.add('E-COOL');
+    }
+    for(const id of ['D-COND','D-EVAP',...(p.layout==='warm'?['F-COND']:[])]){
+      const a=graph[id].inputs[0], b=graph[id].outputs[0], from=t[a],to=t[b], st=s[b];
+      const boil=root(x=>waterPs(x+273.15)-to.P,.1,80);
+      const hv=hVapor(st,boil,to.P), hl=hLiquid(st,boil,to.P,p);
+      if(q[id]>0){
+        range(id,from.T,boil,hl-from.H);point(id,boil,hv-hl);range(id,boil,to.T,to.H-hv);
+      }else{
+        range(id,from.T,boil,hv-from.H);point(id,boil,hl-hv);range(id,boil,to.T,to.H-hl);
+      }
+      done.add(id);
+    }
+  }
+  for(const [key,duty] of Object.entries(q)){
+    if(done.has(key)||Math.abs(duty)<1e-8)continue;
+    const [id,part]=key.split('/'),block=graph[id];
+    const states=[...block.inputs,...block.outputs].map(k=>t[k]),temps=states.map(a=>a.T);
+    if(part)point(key,part==='reboiler'?m.columns[id].bottom:m.columns[id].top,duty);
+    else if(block.type==='RStoic')point(id,t[block.outputs[0]].T,duty);
+    else if(block.type==='Heater'&&Math.abs(states[0].vf-states[1].vf)<1e-6)range(id,...temps,duty);
+    else point(id,duty>0?Math.max(...temps):Math.min(...temps),duty);
+  }
+  const err=sum(seg.map(a=>a.q))-e.closure.external;
+  requireState(Math.abs(err)<1e-5*Math.max(1,p.rate/1000),'Heat-curve residual '+err+' kW.');
+  return seg;
+}
+// For the specified 5–15 K approach the water cooling curve is always above
+// all three refrigeration levels. These ordered sinks permit a direct
+// lexicographic solution of the cascade LP: minimize steam, then take as much
+// cooling as feasible at each successively colder level. Check both sides
+// of every latent step and enforce zero residual at the final level.
+function cascade(seg,p) {
+  const dt=p.approach, rT=[25-dt,15-dt,5-dt],cop=rT.map(T=>p.carnot*(T+273.15)/(40-T));
+  const shifted=seg.map(({id,lo,hi,q})=>{
+    const d=Math.sign(q)*dt/2;
+    return {id,a:lo+d,b:hi+d,q};
+  });
+  const utility=[[120-dt/2,120-dt/2],[20+dt/2,30+dt/2],...rT.map(t=>[t+dt/2,t+dt/2])];
+  const knots=[...new Set([...shifted.flatMap(k=>[k.a,k.b]),...utility.flat()].map(x=>+x.toFixed(7)))].sort((a,b)=>b-a);
+  function portion(a,b,T,above) {
+    if(b-a<1e-6)return (above?T<a-1e-7:T<=a+1e-7)?1:0;
+    return clip((b-T)/(b-a),0,1);
+  }
+  const events=knots.flatMap(T=>[true,false].map(above=>{
+    const base=-sum(shifted.map(({a,b,q})=>portion(a,b,T,above)*q));
+    return {T,above,base,u:utility.map(([a,b])=>portion(a,b,T,above))};
+  }));
+  const heat=Math.max(0,...events.filter(k=>k.u[0]).map(k=>-k.base));
+  for(const r of events)r.available=r.base+heat*r.u[0];
+  const sinks=[];
+  for(let i=1;i<=4;i++){
+    const qty=Math.max(0,Math.min(...events.filter(k=>k.u[i]>1e-10).map(k=>k.available/k.u[i])));
+    sinks.push(qty);
+    for(const r of events)r.available-=r.u[i]*qty;
+  }
+  const min=Math.min(...events.map(r=>r.available)),last=events.at(-1).available;
+  requireState(min> -1e-5 && Math.abs(last)<1e-5,'Insufficient utility temperature range for this heat cascade.');
+  const refrigeration=sum(cop.map((c,i)=>sinks[i+1]/c));
+  return {heat,cooling:sinks[0],refrigeration,cop,levels:rT,loads:sinks.slice(1),min,last,
+    recovered:sum(seg.map(s=>Math.max(0,s.q)))-heat,
+    events:events.map(({T,above,available})=>({T,above,available}))};
+}
+function utilities(route,p,m,e){
+  const intervals=segments(route,p,m,e), h=cascade(intervals,p);
+  const machines=sum(Object.values(e.rotating).map(k=>k.electricKW));
+  const base=p.rate/1000,elec=machines+h.refrigeration;
+  return {...h,intervals,machines,values:{externalHeat:h.heat*.0036/base,cooling:h.cooling*.0036/base,
+    electricity:elec/base,refrigeration:h.refrigeration/base,machines:machines/base,recovered:h.recovered*.0036/base}};
+}
+function economy(p,v) {
+  const costs={
+    nickel:v.freshNi*p.nickelPrice,solvent:v.makeup*p.solventPrice,heat:v.externalHeat*p.heatPrice,
+    power:v.electricity*p.electricPrice,cooling:v.cooling*p.coolingPrice,
+    treatment:v.purge*p.purgeFee,credit:-v.purgeNi*p.credit
+  };
+  const conversion=costs.heat+costs.solvent+costs.power+costs.cooling;
+  const resource=costs.nickel+conversion;
+  const net=resource+costs.treatment+costs.credit;
+  return {costs,values:{conversion,resource,net,annual:net*p.hours*p.rate/1000}};
+}
+
+return {economy,utilities};
+})();
+// web/nickel/solve.js
+const mod1=(()=>{
+const {parameters}=mod2;
+const {material}=mod4;
+const {energy}=mod12;
+const {economy,utilities}=mod13;
+const {checkFinite}=mod3;
+// Water-outlet comparator from the archived study's reference design.
+const referenceAcetone=558.0365604370937;
+function solve(route,change={}){
+  const p=parameters(change),m=material(route,p),e=energy(route,p,m);
+  const u=utilities(route,p,m,e),v={...m.values,...u.values},eco=economy(p,v);
+  const warnings=[...e.warnings];
+  if(v.productAcid>50) warnings.push({code:'acid',value:v.productAcid});
+  if(route==='ASC'&&v.wastewater>referenceAcetone) warnings.push({code:'water',value:v.wastewater});
+  if(route==='ASC'&&Math.abs(v.wastewater-referenceAcetone)<=1.2) warnings.push({code:'near',value:v.wastewater});
+  if(route==='ASC'&&p.solventFit==='joint'&&m.columns.RECOV.bottom>87.45) warnings.push({code:'fit',value:m.columns.RECOV.bottom});
+  for(const {key,points} of m.screens) if(key!=='MOTHER'&&points.some(r=>r.maxSI>0))warnings.push({code:'si',id:key,value:Math.max(...points.map(r=>r.maxSI))});
+  return checkFinite({route,p,values:{...v,...eco.values},costs:eco.costs,m,e,u,warnings});
+}
+function compare(p){
+  const asc=solve('ASC',p),mvr=solve('MVR',p),a=asc.values,b=mvr.values;
+  const gap=b.net-a.net,den=b.purgeNi-a.purgeNi;
+  return {asc,mvr,gap,breakEven:Math.abs(den)>1e-9?asc.p.credit+gap/den:null};
+}
+
+return {solve};
+})();
+// web/nickel/import.js
+const mod14=(()=>{
+// Read a narrowly defined Aspen Plus text input family. No execution of
+// embedded code, no result tables, no transfers and no directory lookups.
+const {parameters,defaults}=mod2;
+const {AW,MW,fn,ids,comps,metals,vec,total,mol,metal,niMolal,acidMolal}=mod5;
+const {network}=mod11;
+const {material}=mod4;
+const {requireState,clip}=mod3;
+const format='aura-nickel/1';
+const maxBytes=12*1024*1024;
+function serialize(p,route){
+  requireState(route==='ASC'||route==='MVR','Unknown route');
+  return JSON.stringify({format,route,inputs:parameters(p)},null,2);
+}
+const num='([-+]?(?:[0-9]+\\.?[0-9]*|\\.[0-9]+)(?:E[+-]?\\d+)?)';
+const rx=body=>new RegExp(body+num+'(?= |$)');
+const tidy=s=>s.replace(/\s+/g,' ').trim();
+const close=(v,t,eps=1e-6)=>Math.abs(v-t)<eps;
+const rounded=(v,d=8)=>Number(v.toFixed(d));
+function value(s,re,label){
+  const found=re.exec(s||'');
+  requireState(found && Number.isFinite(Number(found[1])),'缺少可识别的输入 · '+label);
+  return Number(found[1]);
+}
+function attr(s,k){return value(s,rx('(?:^| )'+k+'='),k);}
+function setOnce(o,k,v){requireState(!Object.hasOwn(o,k),'重复的输入记录 · '+k);o[k]=v;}
+function sections(data,bkp){
+  const blocks=Object.create(null),streams=Object.create(null),links=Object.create(null);
+  let fit='',props='';
+  if(bkp){
+    requireState(/^MM +"41\.0"/.test(data),'仅支持当前系列的 Aspen Plus 41.0 文本备份。');
+    const parts=data.split('?');
+    const usesMet=parts.some((tag,i)=>tag.length<70&&tidy(tag)==='SETUP "UNITS-SET" SET1'&&/BASESET\s*=\s*MET\b/.test(parts[i+1]));
+    const okUnits=body=>body.includes('METCBAR_MOLE')||(usesMet&&body.includes('SET1_MOLE'));
+    for(let i=0;i<parts.length-1;i++){
+      const tag=parts[i].length<150?tidy(parts[i]).replaceAll('"',''):'';
+      if(!/^(BLOCK |STREAM MATERIAL |FLOWSHEET GLOBAL$|PROPERTIES MAIN$|PROPERTIES PARAMETERS BINARY T-DEPENDENT NRTL-1$)/.test(tag))continue;
+      const clean=tidy(parts[i+1]).replace(/DESCRIPTION DESCRIPTION = "[^"]*"/g,'').replaceAll('"','');
+      const body=tidy(clean.replace(/ <[-\d]+>/g,'').replace(/ *= */g,'='));
+      const [key,type,id,...rest]=tag.split(' ');
+      if(key==='BLOCK' && !rest.length && id){
+        requireState(okUnits(body)&&!/(?:^| )(?:PRES|PRES1|PRES-HOT|PRES-COLD) = [^ ]+ <20> (?!<5>)/.test(clean)&&
+          !/ TEMP = [^ ]+ <22> (?!<4>)/.test(clean),'单位不匹配 · '+id);
+        setOnce(blocks,id,{type,body});
+      }else if(key==='STREAM'&&['FEED','MAKEUP'].includes(id)){
+        requireState(okUnits(body) && !/ FLOW=[^ ]+ (?!<-89> <3>)/.test(clean.replace(/ *= */g,'=')),'进料必须采用 kmol/h');
+        setOnce(streams,id,body);
+      }else if(key==='FLOWSHEET'){
+        for(const m of body.matchAll(/BLOCK BLKID=([^ ]+) [^\\]*? IN=\( ([^()]+?) \) OUT=\( ([^()]+?) \)/g)){
+          const names=s=>s.split(' ').filter((_,j)=>!(j%2));
+          setOnce(links,m[1],[names(m[2]),names(m[3])]);
+        }
+      }else if(tag==='PROPERTIES MAIN')props=body;
+      else if(tag.endsWith(' NRTL-1'))fit=body;
+    }
+  }else{
+    requireState(/^IN-UNITS\s+MET\s+PRESSURE=bar\s+TEMPERATURE=C\b/m.test(data),'只接受 MET、bar、°C 格式的 INP。');
+    const records=data.replace(/^\s*;[^\n]*/gm,'').replace(/&\s*\r?\n\s*/g,' ').split(/\n(?=[A-Z])/);
+    for(const text of records){
+      const body=tidy(text.replace(/DESCRIPTION\s+'[^']*'/g,'').replace(/\s*=\s*/g,'='));
+      const [key,id,type]=body.split(' ');
+      if(key==='BLOCK'&&id&&type)setOnce(blocks,id,{type,body});
+      if(key==='STREAM'&&['FEED','MAKEUP'].includes(id))setOnce(streams,id,body);
+      if(key==='FLOWSHEET')for(const row of body.split(' BLOCK ').slice(1)){
+        const pair=/^(\S+) IN=(.+?) OUT=(.*)$/.exec(row);
+        requireState(pair,'无法识别 INP 的流程连接。');
+        setOnce(links,pair[1],[pair[2].split(' '),pair[3].split(' ')]);
+      }
+      if(key==='PROPERTIES')props=body;
+      if(key==='PROP-DATA'&&id==='NRTL-1')fit=body;
+    }
+  }
+  requireState(props.includes('ENRTL-RK') && streams.FEED && blocks.ASC && blocks.FILTER && blocks.DESOLV,'仅支持 AURA 的硫酸镍六水合物结晶系列。');
+  const ac=!!blocks.RECOV,route=ac?'ASC':'MVR',p=ac?{columns:blocks.WREC?2:1,acContacts:blocks.WASH2?2:1}:{layout:blocks['E-COOL']?'dual':'warm'};
+  const graph=network(route,p);
+  const excluded=[];
+  if(!ac)for(const id of ['Q01','Q02','Q05','Q06']){
+    if(blocks[id]?.type==='HEATER'&&links[id]?.[0].join()===id+'I'&&links[id]?.[1].join()===id+'O'){
+      excluded.push(id);delete blocks[id];delete links[id];
+    }
+  }
+  const same=(a,b)=>a.slice().sort().join()===b.slice().sort().join();
+  requireState(same(Object.keys(graph),Object.keys(blocks))&&same(Object.keys(graph),Object.keys(links)),'流程拓扑或设备集合不在已支持的系列中。');
+  for(const [id,b] of Object.entries(graph)){
+    const [ins,outs]=links[id],expect={Column:'RADFRAC',Valve:'HEATER'}[b.type]||b.type.toUpperCase();
+    requireState(expect===blocks[id].type&&same(ins,b.inputs)&&same(outs,b.outputs),'设备类型或连接不匹配 · '+id);
+    if(expect==='RSTOIC'){
+      const body=blocks[id].body;
+      const forward=id==='ASC';
+      const need=forward?['7786814 MIXED -1','WATER MIXED -6','10101970 CISOLID 1']:
+        ['10101970 CISOLID -1','7786814 MIXED 1','WATER MIXED 6'];
+      let actual=[];
+      if(bkp){
+        actual=[...body.matchAll(/STOIC-CID1?=(\S+) STOIC-SSID1?=(\S+) COEF1?=(\S+)/g)]
+          .map(([,cid,sub,x])=>cid+' '+sub+' '+Number(x));
+      }else{
+        const eq=body.match(/ STOIC 1 (.+?) CONV /)?.[1];
+        let sub;
+        if(eq)for(const term of eq.split(' / ')){
+          const parts=term.split(' ');
+          if(parts.length===3)sub=parts.shift();
+          actual.push(parts[0]+' '+sub+' '+Number(parts[1]));
+        }
+      }
+      requireState(same(actual,need)&&attr(body,'TEMP')===25,'六水合物反应计量或反应温度不匹配 · '+id);
+    }
+  }
+  function stream(key){
+    const body=streams[key]||'',st=vec();
+    requireState(body.includes('MOLE-FLOW')&&attr(body,'TEMP')===25 && !body.includes('MASS-FLOW'),'缺少常温摩尔流量 · '+key);
+    const rows=bkp?body.matchAll(new RegExp('SSID1=MIXED CID=([^ ]+) FLOW='+num,'g')):
+      body.split('MOLE-FLOW ')[1].split('SUBSTREAM')[0].matchAll(new RegExp('(?:^|/ )([^ ]+) '+num,'g'));
+    const seen=new Set();
+    for(const [,name,n] of rows){
+      const c=comps[ids.indexOf(name)];
+      requireState((!!c||Number(n)===0)&&Number(n)>=0&&!seen.has(name),'未知、重复或负值组分 · '+name);
+      seen.add(name);
+      if(c)st[c]=Number(n)*MW[c];
+    }
+    requireState(st.WATER>0&&st.HEX===0,'进料无效 · '+key);
+    return st;
+  }
+  function get(id,k){
+    const s=blocks[id].body;
+    if(!bkp){
+      if(k==='CONV')return value(s,rx(' CONV 1 (?:CISOLID 10101970|MIXED 7786814) '),id);
+      if(k==='PRES1')return value(s,rx(' P-SPEC 1 '),id);
+      if(k==='FEED-STAGE')return value(s,rx(' FEEDS (?:PUMPED|W-PRE) '),id);
+      if(k==='VALUE')return attr(s,id==='A-MHX'?'DUTY':'T-HOT');
+      if(k.startsWith('BASIS-'))k=k.replace('BASIS-','MOLE-');
+    }
+    return attr(s,k);
+  }
+  const split=(id,sid)=>value(blocks[id].body,rx(bkp?' SID='+sid+' FRAC=':' FRAC '+sid+' '),id);
+  function cut(id,key,name,solid=false){
+    const phase=solid?'CISOLID':'MIXED',body=blocks[id].body;
+    if(bkp)return value(body,rx(' PARAM-STREAM='+key+' SUBSTREAM='+phase+' COMPS='+name+' FRACS='),id+' / '+name);
+    const x=body.split('FRAC STREAM='+key+' SUBSTREAM='+phase+' COMPS=')[1];
+    requireState(x,'无分离规格 · '+id);
+    const [list,v]=x.split(' FRACS='),j=list.split(' ').indexOf(name);
+    requireState(j>=0&&v&&Number.isFinite(Number(v.split(' ')[j])),'无分离规格 · '+id+' / '+name);
+    return Number(v.split(' ')[j]);
+  }
+  function solventFit(){
+    let coeff;
+    if(bkp)coeff=Array.from({length:10},(_,i)=>attr(fit,'UVAL'+(i+1)));
+    else{
+      const row=(a,b)=>fit.split('BPVAL '+a+' '+b+' ')[1]?.split(' ').slice(0,6).map(Number);
+      const a=row('ACETONE','WATER'),b=row('WATER','ACETONE');
+      requireState(a&&b&&a[2]===b[2]&&a[3]===b[3],'找不到成对的 NRTL-1 参数。');
+      coeff=[a[0],b[0],a[1],b[1],a[2],a[3],a[4],b[4],a[5],b[5]];
+    }
+    const match=arr=>arr.every((v,i)=>close(coeff[i],v,1e-5));
+    if(match([-70.690507,81.462249,4120.536877,-4758.873114,.3,0,10.14899,-11.276536,0,0]))return 'joint';
+    if(match([-3.0768,7.9385,1203.7292,-2099.6736,.3,0,0,0,0,0]))return 'legacy';
+    throw new Error('暂不支持这组丙酮–水 NRTL 系数。');
+  }
+  return {ac,route,p,stream,get,split,cut,solventFit,blocks,bkp,excluded};
+}
+// Work from specified stoichiometry, component splits and external flows.
+// Do not use the design text, tear-stream guesses or last simulation results.
+function identify(d){
+  const {ac,route,p,stream,get,split,cut,solventFit,blocks,bkp}=d;
+  const feed=stream('FEED'),litres=total(feed)/defaults.density;
+  for(const key of metals)p[key]=rounded(metal(feed,key)/litres*1e6,4);
+  p.acid=rounded(feed.H2SO4/MW.H2SO4*1000/litres);
+  requireState(feed.ACETONE===0&&feed.NiSO4>0&&feed.H2SO4>0,'不支持含溶剂进料或缺少主盐与酸的原液。');
+  const cmp=ac?'P-CMP':'B-CMP';
+  p.isoEff=get(cmp,'SEFF');p.mechEff=get(cmp,'MEFF');
+  p.pumpEff=get(ac?'P-FEED':'B-P','EFF');
+  const v=get('ASC','CONV'),f=cut('FILTER','WETCAKE','7786814');
+  p.capture=cut('FILTER','WETCAKE','10101970',true);
+  requireState(v>0&&v<1&&f>0&&f<1&&close(f,cut('FILTER','WETCAKE','WATER'))&&close(f,cut('FILTER','WETCAKE','SULFURIC')),'过滤器和结晶转化率不相容。');
+  const two=p.acContacts===2,loss=get('W-DISS','CONV'),end=two?'W-CAKE1':'WASHED';
+  const purge=1-(ac?split('S-AQ','AQREC'):split('R-SPL','R-LOW'));
+  if(ac){
+    p.acPurge=purge;p.guard=cut('GUARD','FINES','WATER');
+    p.acDisplace=rounded(1-cut(two?'WASH2':'WASH','WASHED','SULFURIC'));
+    if(two)requireState(close(loss,get('WDIS2','CONV')),'两级洗涤的溶损率不同。');
+    p.acLoss=rounded(1-(1-loss)**p.acContacts);
+    p.pre=rounded(get('P-EV','VFRAC')*mol(feed)*MW.WATER/feed.WATER);
+    p.preP=get('P-EV','PRES');p.preOut=get('P-CMP','PRES');p.preCond=get('P-MHX','VALUE');
+    p.recycleOut=get('A-CMP','PRES');p.evapP=get('EVAP','PRES');p.evapVF=get('EVAP','VFRAC');
+    p.primaryP=get('RECOV','PRES1');p.primaryRR=get('RECOV','BASIS-RR');
+    p.solventFit=solventFit();
+    if(p.columns===2)p.secondaryP=get('WREC','PRES1');
+    for(const id of (p.columns===2?['RECOV','WREC']:['RECOV'])){
+      requireState(get(id,'NSTAGE')===20&&get(id,'FEED-STAGE')===(id==='RECOV'?12:10)&&
+        close(get(id,'DP-STAGE'),id==='RECOV'?.005:.02/19)&&blocks[id].body.includes('CONDENSER=TOTAL')&&
+        blocks[id].body.includes('REBOILER=KETTLE'),'不支持该塔配置 · '+id);
+    }
+  }else{
+    p.waterPurge=purge;p.waterContacts=2;
+    p.waterLoss=rounded(1-Math.sqrt(1-loss));
+    p.waterDisplace=rounded(1-Math.sqrt(cut('WASH','WASHED','SULFURIC')));
+    p.bulkSpec='vapor';p.pressureSpec='fixed';p.waterSLE='specified';
+    p.bulkT=get('E-BULK','TEMP');p.bulkVF=get('E-BULK','VFRAC');
+    p.bulkLift=rounded(get('B-HX','TEMP')-p.bulkT,6);p.bulkOut=get('B-CMP','PRES');
+    if(p.layout==='dual'){p.midP=get('F-CMP1','PRES');p.finOut=get('F-CMP2','PRES');}
+  }
+  // With the fixed SEP ratios read from the deck the nonvolatile balance is
+  // linear. Two counter-current contacts require an internal wash return.
+  const mother=vec();
+  let gross;
+  for(const [key,cid] of [['NiSO4','7786814'],['H2SO4','SULFURIC']]){
+    const ni=key==='NiSO4',motherPart=ni?1-v:1,dissolved=ni?v*p.capture*loss:0;
+    const wet=motherPart*f,r1=cut('WASH',end,cid);
+    let retained=(wet+dissolved)*r1,diss=dissolved;
+    if(two){
+      const r2=cut('WASH2','WASHED',cid),second=dissolved*(1-loss);
+      retained=r2*(retained+second)/(1-r1*(1-r2));
+      diss+=second;
+    }
+    const back=ac?(1-purge)*(1-p.guard)*(motherPart+diss-retained):
+      (1-purge)*(motherPart-wet)+wet+diss-retained;
+    requireState(back>=0&&back<1,'循环物料衡算无解 · '+cid);
+    const incoming=feed[key]/(1-back);
+    mother[key]=incoming*motherPart;
+    if(ni)gross=incoming*v/fn;
+  }
+  const production=gross*p.capture*(1-loss)**(two?2:1);
+  p.rate=close(production,Math.round(production),.001)?Math.round(production):rounded(production,4);
+  const liquor=gross*p.capture*defaults.hold/f;
+  if(ac){
+    const c=1e6*metal(mother)/liquor;
+    p.endpoint=close(c,Math.round(c),.05)?Math.round(c):rounded(c,4);
+  }else{
+    const trace=total(feed)-feed.NiSO4-feed.H2SO4-feed.WATER;
+    mother.WATER=liquor-total(mother)-trace*mother.H2SO4/feed.H2SO4;
+    p.waterNi=rounded(niMolal(mother),6);
+    p.waterAcid=rounded(acidMolal(mother),6);
+  }
+  const derived=['rate',...metals,'acid',...(ac?['endpoint','acLoss','acDisplace','pre','primary']:['waterNi','waterAcid','waterDisplace','waterLoss','bulkLift'])];
+  const checks={feed:total(feed),conversion:v,filter:f};
+  if(ac){
+    const makeup=stream('MAKEUP');
+    const mixed=mol(makeup)+get('RECOV','BASIS-D')+(p.columns===2?get('WREC','BASIS-D'):0);
+    const p0=parameters(p);
+    const frac=.784*p0.blend/(.784*p0.blend+.997*(1-p0.blend));
+    const input=mixed/(1/MW.ACETONE+(1/frac-1)/MW.WATER);
+    const washGuess=input/frac*split('S-SOL','WASHIN')/gross/p.capture;
+    p.acWash=close(washGuess,defaults.acWash,.0004)?defaults.acWash:rounded(washGuess,5);
+    derived.push('acWash');
+    // Match the explicit makeup stream with a scalar inverse solve. A
+    // confirmation solve subsequently checks the recorded D specification.
+    const multiplier=p.columns===2?purge+(1-purge)*(1-p0.secondary):1;
+    const slope=multiplier*input;
+    const estimate=1-(makeup.ACETONE-input*p.guard-p.rate*p0.solventResidue)/slope;
+    let x=clip(estimate,.970001,.999989),prev,prevF;
+    for(let i=0;i<6;i++){
+      const m=material('ASC',parameters({...p,primary:x}));
+      const err=m.s.MAKEUP.ACETONE-makeup.ACETONE;
+      if(Math.abs(err)<1e-7*Math.max(1,p.rate/1000))break;
+      const next=i?x-err*(x-prev)/(err-prevF):x+err/slope;
+      requireState(Number.isFinite(next)&&i!==5,'无法从补加物流反算主塔回收率。');
+      prev=x;prevF=err;x=clip(next,.97,.99999);
+    }
+    checks.inferredRecovery=x;
+    // Snap only to documented design setpoints within the numerical
+    // uncertainty of this inverse calculation. Report the unsnapped value.
+    const setpoints=[defaults.primary,.999,.99977,.99981,.99985];
+    p.primary=setpoints.find(y=>close(x,y,1e-6))??rounded(x,10);
+    checks.distillate=get('RECOV','BASIS-D');
+    checks.makeup=makeup.ACETONE;
+    if(p.columns===2)checks.secondaryD=get('WREC','BASIS-D');
+  }
+  const inputs=parameters(p),m=material(route,inputs);
+  checks.feedError=total(m.s.FEED)/checks.feed-1;
+  if(ac){
+    checks.distillateError=mol(m.s.ACDIST)/checks.distillate-1;
+    checks.makeupError=m.s.MAKEUP.ACETONE-checks.makeup;
+    if(p.columns===2)checks.secondaryError=mol(m.s.SACD)/checks.secondaryD-1;
+  }
+  requireState(Math.abs(checks.feedError)<.002&&Math.abs(checks.distillateError??0)<.002&&Math.abs(checks.secondaryError??0)<.02,'重建后进料或馏出量与文件规格不一致，请检查模型版本和外部设计条件。');
+  const read=Object.keys(p).filter(k=>!derived.includes(k));
+  return {route,inputs,read,derived,checks,kind:bkp?'BKP':'INP',assumed:Object.keys(defaults).filter(k=>!Object.hasOwn(p,k)),units:Object.keys(blocks).length,excluded:d.excluded};
+}
+function readProject(text){
+  requireState(typeof text==='string'&&text.length<=maxBytes,'文件大于 12 MiB。');
+  const input=text.replace(/^\uFEFF/,'').trimStart();
+  if(input.startsWith('{')){
+    let data;
+    try{data=JSON.parse(input);}catch{throw new RangeError('项目 JSON 无法解析。');}
+    requireState(data?.format===format&&['ASC','MVR'].includes(data.route)&&data.inputs&&
+      Object.keys(defaults).every(k=>Object.hasOwn(data.inputs,k)),'需要完整的 AURA Nickel v1 项目。');
+    return {kind:'JSON',route:data.route,inputs:parameters(data.inputs),read:Object.keys(defaults),derived:[],assumed:[],checks:{}};
+  }
+  const bkp=input.startsWith('MM ');
+  requireState(bkp||/^IN-UNITS\b/m.test(input),'请选择本项目的文本 BKP、INP 或 AURA JSON。');
+  return identify(sections(input,bkp));
+}
+
+return {readProject,maxBytes,serialize};
+})();
+// web/nickel/labels.js
+const mod15=(()=>{
+const {defaults,domains}=mod2;
+const names={ASC:'丙酮反溶剂',MVR:'水系 MVR'};
+const titles={
+ rate:'干晶体产量',Ni:'镍 Ni',Co:'钴 Co',Mg:'镁 Mg',Na:'钠 Na',Fe:'铁 Fe',Al:'铝 Al',Mn:'锰 Mn',Zn:'锌 Zn',acid:'进料硫酸',density:'进料密度',
+ capture:'晶体捕集率',hold:'滤饼持液比',moisture:'产品游离水',solventResidue:'产品残留丙酮',
+ endpoint:'母液残镍',pre:'预蒸发除水率',acPurge:'塔底排放率',ratio:'丙酮 / 进料水',blend:'丙酮体积分数',
+ acContacts:'洗涤级数',acDisplace:'每级置换率',acLoss:'总溶损率',acWash:'洗液 / 捕集晶体',guard:'保护过滤器带液',
+ evapVF:'循环蒸发汽化率',primary:'主塔丙酮回收率',secondary:'副塔丙酮回收率',secondaryPurity:'副塔馏出液纯度',columns:'精馏配置',primaryRR:'主塔摩尔回流比',
+ solventFit:'溶剂物性',primaryP:'主塔顶压',secondaryP:'副塔顶压',preP:'预蒸发压力',evapP:'循环蒸发压力',
+ preOut:'预蒸发压缩机出口',recycleOut:'循环压缩机出口',preCond:'预蒸发冷凝液温度',evapTrim:'循环补热',
+ waterAcid:'母液硫酸',waterNi:'母液硫酸镍',waterSLE:'母液终点',waterPurge:'滤液排放率',
+ waterLoss:'每级溶损率',waterDisplace:'每级置换率',waterContacts:'洗涤级数',waterWash:'每级洗液 / 晶体',
+ bulkNi:'热段硫酸镍',bulkSpec:'热段控制方式',bulkVF:'热段汽化率',bulkT:'热段蒸发温度',bulkLift:'热段冷凝温升',bulkOut:'热段压缩机出口',pressureSpec:'热段排压',finOut:'冷段末级出口',layout:'蒸发配置',
+ isoEff:'压缩机等熵效率',mechEff:'机械效率',motor:'电机效率',pumpEff:'泵效率',approach:'最小换热温差',carnot:'制冷卡诺效率比',midP:'冷段级间压力',
+ nickelPrice:'原料镍',solventPrice:'补加丙酮',heatPrice:'外供热',electricPrice:'电价',coolingPrice:'循环冷却水',credit:'排液镍回收抵扣',purgeFee:'排液处理费',hours:'年运行小时'
+};
+const choices={
+ acContacts:{1:'单级洗涤',2:'两级逆流'},waterContacts:{1:'一级',2:'两级错流',3:'三级错流'},
+ columns:{1:'单塔',2:'双塔'},solventFit:{joint:'联合拟合',legacy:'早期拟合'},
+ waterSLE:{specified:'指定浓度',T1:'α-六水 · T1',T5:'α-六水 · T5'},layout:{dual:'双段压缩',warm:'仅热段压缩'},
+ pressureSpec:{fixed:'指定压力',lift:'随温升调整'},bulkSpec:{molal:'出口浓度',vapor:'汽化率'}
+};
+const units={
+ 'kg/h':'rate','mg/L':'Ni Co Mg Na Fe Al Mn Zn','mol/L':'acid','kg/L':'density',
+ 'kg/kg':'hold ratio acWash waterWash','mg/kg':'endpoint moisture solventResidue','ppm':'guard',
+ '%':'capture pre acPurge blend acDisplace acLoss evapVF primary secondary secondaryPurity waterPurge waterLoss waterDisplace bulkVF isoEff mechEff motor pumpEff carnot',
+ bar:'primaryP secondaryP preP evapP preOut recycleOut bulkOut finOut midP','°C':'preCond bulkT','kWh/t':'evapTrim',
+ 'mol/kg':'waterNi waterAcid bulkNi',K:'bulkLift approach','$/kg':'nickelPrice solventPrice credit','$/GJ':'heatPrice coolingPrice','$/kWh':'electricPrice','$/t':'purgeFee',h:'hours'
+};
+const unit=Object.fromEntries(Object.entries(units).flatMap(([u,s])=>s.split(' ').map(k=>[k,u])));
+const scale=k=>unit[k]==='%'?100:['guard','moisture','solventResidue'].includes(k)?1e6:1;
+const inputNumber=(v,k)=>Number((v*scale(k)).toPrecision(12));
+const display=(v,k)=>choices[k]?.[v]??inputNumber(v,k);
+function fields(route){
+ const ac=route==='ASC';
+ return [
+ ['工艺设定',ac?'rate endpoint pre primary primaryRR columns':'rate layout bulkT bulkLift pressureSpec bulkOut bulkSpec bulkNi bulkVF waterSLE waterAcid waterNi'],
+ ['原液组成','Ni acid density Co Fe Mg Al Zn Mn Na'],
+ ['过滤与洗涤',ac?'capture hold acContacts acDisplace acLoss acWash moisture solventResidue guard':'capture hold waterContacts waterDisplace waterLoss waterWash moisture'],
+ ...(ac?[['溶剂与循环','solventFit ratio blend acPurge evapVF secondary secondaryPurity'],
+ ['操作条件','primaryP secondaryP preP preOut preCond evapP recycleOut evapTrim']]:[['循环与压缩','waterPurge midP finOut']]),
+ ['设备与换热','approach isoEff mechEff motor pumpEff carnot'],
+ ['价格与运行','nickelPrice solventPrice heatPrice electricPrice coolingPrice credit purgeFee hours']
+ ].map(([label,keys])=>({label,keys:keys.split(' ')}));
+}
+const enabled=(p,k)=>({
+ secondary:p.columns===2,secondaryPurity:p.columns===2,secondaryP:p.columns===2,
+ bulkNi:p.bulkSpec==='molal',bulkVF:p.bulkSpec==='vapor',waterNi:p.waterSLE==='specified',
+ bulkOut:p.pressureSpec==='fixed',midP:p.layout==='dual',finOut:p.layout==='dual'
+}[k]??true);
+const metrics={
+ crystals:['干晶体产量','kg/h',2],product:['含夹带物产品','kg/h',2],feed:['新鲜原液','kg/h',1],freshNi:['原料镍','kg/t',3],crystalRecovery:['晶体镍回收率','%',2],
+ productNi:['产品总镍','kg/t',3],purge:['排放母液','t/t',3],purgeNi:['排液镍','kg/t',3],finesNi:['细晶损失镍','kg/t',3],
+ losses:['合计镍损失','kg/t',3],makeup:['补加丙酮','kg/t',3],productAcid:['产品残酸','mg/kg',2],productWater:['游离水','mg/kg',2],productAcetone:['产品残丙酮','mg/kg',2],
+ traceTotal:['七种杂质金属合计','mg/kg',3],wastewater:['出水丙酮','mg/kg',2],endpoint:['母液镍','mg/kg',2],motherNi:['母液硫酸镍','mol/kg',4],motherAcid:['母液硫酸','mol/kg',4],
+ waterRemoved:['前段除水率','%',2],wash:['洗液用量','kg/t',2],evaporation:['蒸发水量','kg/h',1],
+ externalHeat:['外供热','GJ/t',3],cooling:['循环水冷却','GJ/t',3],electricity:['总电耗','kWh/t',1],refrigeration:['制冷电耗','kWh/t',1],machines:['压缩机与泵电耗','kWh/t',1],recovered:['公用工程热回收','GJ/t',3],
+ conversion:['转化成本','$/t',2],resource:['资源成本','$/t',2],net:['净成本','$/t',2],annual:['年净成本','$/年',0]
+};
+const costLabels={nickel:'原料镍',solvent:'补加丙酮',heat:'外供热',power:'电力',cooling:'循环冷却',treatment:'排液处理',credit:'镍回收抵扣'};
+const phaseNames={alpha6:'α-六水',beta6:'β-六水',hepta:'七水',mono:'一水'};
+const unitNames={
+ ASC:'结晶反应器',FILTER:'晶体过滤器',WASH:'洗涤分离',WASH2:'二级洗涤',DESOLV:'产品干燥',GUARD:'保护过滤器',
+ 'P-EV':'预蒸发器','E-BULK':'热段蒸发器','E-FIN':'冷段闪蒸器',EVAP:'循环蒸发器',RECOV:'丙酮主塔',WREC:'凝液回收塔',
+ 'P-CMP':'预蒸发压缩机','A-CMP':'循环压缩机','B-CMP':'热段压缩机','F-CMP1':'冷段一级压缩机','F-CMP2':'冷段二级压缩机',
+ 'M-AQ':'母液混合','S-AQ':'塔底分流','R-SPL':'滤液分流','M-SOL':'溶剂调配','S-SOL':'溶剂分流','W-SPL':'洗水分流',
+ 'W-DISS':'洗涤溶损',WDIS2:'二级溶损',COLLECT:'回流收集','A-LET':'减压闪蒸','FEED-HX':'进料预热','B-HX':'热段冷凝','F-HX':'冷段冷凝',
+ 'D-EVAP':'干燥汽化','D-COND':'干燥冷凝','L-COLL':'冷凝液汇流','W-COLL':'洗水汇流','P-MHX':'预蒸发换热','P-FHX':'进料预热','A-MHX':'循环换热','W-HX':'副塔预热'
+};
+const generic={Mixer:'混合器',FSplit:'分流器',Pump:'输送泵',Compr:'压缩机',HeatX:'换热器',Heater:'加热 / 冷却',Flash2:'闪蒸器',RStoic:'化学计量反应',Sep:'分离器',Column:'精馏塔',Valve:'节流'};
+const unitLabel=b=>unitNames[b.id]||generic[b.type];
+const hints={
+ rate:'六水合硫酸镍晶体，不含夹带液',endpoint:'按含全部溶剂和溶质的母液计，使用指定终点',primary:'按进主塔的丙酮计',blend:'体积分数按 0.784 与 0.997 kg/L 换算',
+ ratio:'进入结晶器的纯丙酮质量与 CRYFEED 自由水质量之比',hold:'每千克捕集晶体所持液体质量',pre:'新鲜进料中被预蒸发的水分数',acLoss:'两级时总溶损按相同分率分给每级',
+ evapVF:'按表观总摩尔流量计',bulkVF:'按表观总摩尔流量计',secondaryPurity:'质量分数',bulkLift:'热段冷凝温度减蒸发温度',
+ waterSLE:'可按 25 °C 下 α-六水合物的 SI = 0 反求镍浓度',approach:'热量级联的最小温差，另检查已指定的换热器端差',
+ credit:'仅对排液镍计价，细晶不计抵扣',purgeFee:'按每吨排液计',density:'质量浓度换算为各硫酸盐进料所用的原液密度'
+};
+function message(err){
+ const s=String(err?.message||err);
+ const field=s.split(' ∉ ')[0];
+ if(Object.hasOwn(defaults,field)&&s.includes(' ∉ '))return titles[field]+' 允许范围为 '+domains[field].map(x=>inputNumber(x,field)).join(' – ')+' '+(unit[field]||'');
+ const text=[
+ ['A dissolved stream','产品中仍有溶解盐，不能将游离水和残留溶剂同时设为零。请保留可用溶剂或调高游离水。'],
+ ['Compressor pressure ratio','压缩机出口压力需要高于入口，单级压比上限为 4。请检查各级排压。'],
+ ['Heat duty exceeds','换热负荷超过两相区间。请检查温度、压力和汽化率。'],
+ ['RECOV failed','主塔未满足相平衡与热量平衡。请检查回流比、回收率和丙酮比例。'],
+ ['WREC failed','副塔未满足相平衡与热量平衡。请检查回收率和馏出液纯度。'],
+ ['Bubble point did not','当前工况下泡点求解未收敛。请检查压力与组成。'],
+ ['Warm compressor','热段压缩机排压不足。将热段排压改为“随温升调整”，或降低冷凝温升。'],
+ ['Cold compressor','冷段排压不足以在 35 °C 冷凝。提高末级出口压力。'],
+ ['Cold condensate','冷凝液仍含蒸气，需要调整终点或冷凝条件。'],
+ ['Compressor discharge','所选排压不能在指定温度下冷凝。请提高排压或降低冷凝温度。'],
+ ['Recovered solvent','回收溶剂携水超出配液目标。请提高主塔回流比或降低配液体积分数。'],
+ ['Insufficient rinse','洗液不足以达到持液要求。请提高洗液用量或减小滤饼持液比。'],
+ ['No feasible hydrate','按当前残镍无法形成晶体。请降低终点、提高进料镍浓度或加强预蒸发。'],
+ ['Evaporation split','蒸发分配使一段蒸气流量为负。请降低热段浓度或汽化率。'],
+ ['Drying targets','指定干燥残留超过滤饼持液，请减少水或丙酮残留。'],
+ ['Infeasible recycle','指定闪蒸汽化率与可用溶剂量不相容。'],
+ ['Impossible nickel','原液与母液组成无法同时满足镍和酸平衡。'],
+ ['No free filtrate','滤饼带液超过可用母液，无法分出自由滤液。'],
+ ['Insufficient utility','热量级联无法闭合。请检查换热温差及公用工程温度等级。'],
+ ['No physical root','当前规格下找不到物理解，请调整温度、压力或分离规格。']
+ ].find(([s0])=>s.startsWith(s0));
+ return text?text[1]:s;
+}
+
+return {message,names,fields,unit,titles,scale,display,inputNumber,choices,hints,enabled,metrics,unitLabel,costLabels,phaseNames};
+})();
+// web/nickel/worker.js
+const mod0=(()=>{
+const {solve}=mod1;
+const {readProject}=mod14;
+const {parameters}=mod2;
+const {message}=mod15;
+
+function attempt(route,p,brief=false){
+ try{
+   const r=solve(route,p);
+   return brief?{values:r.values,flags:r.warnings.map(x=>x.code)}:r;
+ }catch(error){return {route,error:message(error)};}
+}
+function runTask(data,send){
+ const {job,kind,p}=data;
+ const reply=(type,result)=>send({job,type,result});
+ try{
+   if(kind==='read')reply('imported',readProject(data.text));
+   else if(kind==='solve'){
+     parameters(p);
+     const order=data.route==='MVR'?['MVR','ASC']:['ASC','MVR'];
+     for(const route of order)reply('route',attempt(route,p));
+     reply('done',null);
+   }else if(kind==='sweep'){
+     const {key,from,to,count,route}=data;
+     if(!Number.isInteger(count)||count<2||count>51||from===to||!['ASC','MVR'].includes(route))throw Error('请选择 2–51 个点和不同的起点与终点。');
+     parameters({...p,[key]:from});parameters({...p,[key]:to});
+     for(let i=0;i<count;i++){
+       const x=i===count-1?to:from+(to-from)*i/(count-1);
+       const result=attempt(route,{...p,[key]:x},true);
+       reply('point',{x,...result});
+     }
+     reply('swept',null);
+   }else throw Error('未知任务。');
+ }catch(error){reply('error',message(error));}
+}
+if(typeof self!=='undefined'&&typeof window==='undefined')self.onmessage=e=>runTask(e.data,v=>self.postMessage(v));
+
+return {runTask};
+})();
+if(typeof window==='undefined')return;
+// web/nickel/view.js
+const mod18=(()=>{
+const {metrics}=mod15;
+const paths={
+ upload:'M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4M7 9l5-5 5 5M12 4v11',
+ download:'M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4M7 10l5 5 5-5M12 15V4',
+ sliders:'M3 6h5m5 0h8M3 12h10m5 0h3M3 18h3m5 0h10M8 4v4h5V4ZM13 10v4h5v-4ZM6 16v4h5v-4Z',
+ info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 11v5m0-9v.3',
+ play:'M6 4l13 8-13 8Z',close:'M5 5l14 14M19 5 5 19',arrow:'M4 12h15m-5-5 5 5-5 5',
+ check:'M4 12l5 5L20 6',stop:'M5 5h14v14H5Z',alert:'M10.6 4a1.6 1.6 0 0 1 2.8 0l8 14a1.5 1.5 0 0 1-1.4 2H4a1.5 1.5 0 0 1-1.4-2ZM12 10v4m0 2v.1',
+ plus:'M4 12h16M12 4v16',minus:'M4 12h16',fit:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',
+ flow:'M2 4h7v6H2zM15 14h7v6h-7zM9 7h9v7m-3-3 3 3 3-3',
+ compare:'M4 5h16M4 10h10M4 15h13M4 20h8',study:'M3 3v18h18M6 15l4-5 4 3 7-8',
+ grid:'M3 4h18v16H3zM3 9h18M3 14h18M10 9v11',energy:'M14 2 4 14h7l-1 8 10-12h-7z',
+ flask:'M8 3h8M10 3v6L4 18q-1 3 2 3h12q3 0 2-3l-6-9V3M7 14h10',
+ shield:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5ZM8 12l3 3 5-6',save:'M6 3H4v18h16V8l-5-5H6Zm1 0v6h8V3M8 21v-7h8v7'
+};
+const icon=k=>`<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[k]}"/></svg>`;
+const esc=s=>String(s??'').replace(/[<>"'&]/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
+const formatters=new Map();
+function fmt(v,d=2){
+ if(!Number.isFinite(v))return '—';
+ if(!formatters.has(d))formatters.set(d,new Intl.NumberFormat('en-US',{maximumFractionDigits:d,minimumFractionDigits:d}));
+ return formatters.get(d).format(Math.abs(v)<.5*10**(-d)?0:v);
+}
+const sci=v=>Number.isFinite(v)?(v===0?'0':v.toExponential(2)):'—';
+const fine=(v,d=4)=>Math.abs(v)<10**-d&&v!==0?sci(v):fmt(v,d);
+const val=(k,v)=>metrics[k][1]==='%'?100*v:v;
+const metric=(k,v)=>fmt(val(k,v),metrics[k][2]);
+const option=(key,label,cur)=>`<option value="${esc(key)}" ${String(key)===String(cur)?'selected':''}>${esc(label)}</option>`;
+const table=(headers,rows,cls='')=>`<div class="scroll"><table class="${cls}"><thead><tr>${headers.map(x=>'<th scope="col">'+x+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
+const chip=(k,action='stream',label=k)=>`<button class="chip" data-${action}="${esc(k)}">${esc(label)}</button>`;
+const pairs=rows=>`<dl class="pairs">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+const pane=(title,body='',side='',cls='')=>`<section class="pane ${cls}"><div class="section-title"><h2>${title}</h2>${side}</div>${body}</section>`;
+const note=(s,mode='')=>`<div class="note ${mode}">${icon(mode==='warn'?'alert':'info')}<div>${s}</div></div>`;
+function warningText(w){
+ const v=fmt(w.value,2);
+ return ({
+ acid:`产品残酸 ${v} mg/kg，高于研究筛选值 50 mg/kg。`,
+ water:`出水丙酮 ${v} mg/kg，高于研究比较值 558.04 mg/kg。`,
+ near:`出水丙酮 ${v} mg/kg，接近 558.04 mg/kg 比较值。建议用原模型复核。`,
+ fit:`主塔釜温 ${v} °C 超出丙酮–水联合拟合上限 87.45 °C，涉及外推。`,
+ si:`${w.id} 的最高饱和指数为 ${v}，需核对提前析晶风险。`,
+ approach:`${w.id} 最小端温差 ${v} K，低于换热目标。`
+ })[w.code]||w.code;
+}
+function warnings(r){
+ return r.warnings.length?note(r.warnings.map(w=>`<div>${esc(warningText(w))}</div>`).join(''),'warn'):'';
+}
+
+return {fmt,esc,fine,sci,option,chip,pairs,pane,note,table,icon,metric,val,warnings,warningText};
+})();
+// web/nickel/diagram.js
+const mod19=(()=>{
+// Process overview, with stream taps to the full balance. The drawing groups
+// heat exchangers and pumps. All equipment remains accessible in the table.
+const {fmt}=mod18;
+const {unitLabel}=mod15;
+const {total}=mod5;
+const barrel='M-23-21Q0-34 23-21V20Q0 33-23 20Z';
+const chamber='M-26-18Q0-29 26-18V14L10 28H-10L-26 14Z';
+const glyphs={
+ evap:`<path d="${barrel}"/><path class="light" d="M-22 3Q-12 0 0 3T22 3V19Q0 31-22 19Z"/><path d="M-14 15H11q7 0 0-5h-22q-7 0 0-5h23M-11-7l3-4 3 4m-3-4v9M4-10l3-4 3 4m-3-4v9M0-27v-6h10"/>`,
+ cry:`<path d="${chamber}"/><path class="light" d="M-25 1H25V14L10 27H-10L-25 14Z"/><path d="M0-24v34m-14-4L13 14M-13 14l27-8M-30-13v21m60-21v21M-6-32H6v8H-6Z"/><path class="ink" d="M-19 6h2m4 10h1m17 4h3m8-16h2m-5 12h1"/>`,
+ filter:`<path d="M-30-4 0-23 30-4 0 20Z"/><path class="light" d="M-28-3H28L0 19Z"/><path d="M-29-4H29M-14-4l-3 10m12-10-4 16M5-4 1 17M15-4l-3 14M0 20v7"/>`,
+ wash:`<path d="M-29-9H29V8L10 20H-10L-29 8Z"/><path class="light" d="M-27 4H27V8L10 19H-10L-27 8Z"/><path d="M0-31v9m-19 0h38m-19 0-3 6m5-6 3 6m10-6 4 6m-35-6-4 6M-29 4h58M-10 20v6m20-6v6M-20-4h39"/>`,
+ dryer:`<rect x="-32" y="-17" width="64" height="34" rx="13"/><path d="M-20-17v34M20-17v34M-13 6 13-6M-13-6 13 6M-19 18l-4 7m42-7 4 7M7-17v-10h8"/>`,
+ tower:`<rect x="-14" y="-35" width="28" height="70" rx="12"/><path class="light" d="M-13 19H13V24Q13 34 0 34T-13 24Z"/><path d="M-14-21H7m-14 8H14M-14-5H7m-14 8H14M-14 11H7m-14 8H14M0-35v-5h23v18h-9M0 35v5h23V23h-9"/><circle cx="23" cy="-31" r="6"/><circle cx="23" cy="31" r="6"/>`,
+ mix:`<circle r="21"/><path d="M-11-11 0 0l11-11M0 0v12"/>`,
+ split:`<circle r="19"/><path d="M-11 9 0 0l11 9M0 0v-12"/>`,
+ pump:`<path d="M-22-20 22-11V11L-22 20Z"/><path d="M-14 0h26M5-6l7 6-7 6"/>`
+};
+// Narrow screens use a vertical overview. Zooming opens the detailed drawing.
+function portrait(r,selected){
+ const ac=r.route==='ASC',dual=r.p.layout==='dual',two=r.p.columns===2;
+ const {s}=r.m,{states}=r.e;
+ const pipes=[],tags=[],units=[];
+ const pipe=(d,type='main',arrow=true)=>pipes.push(`<path d="${d}" class="pipe ${type}" ${arrow?'marker-end="url(#arr-'+type+')"':''}/>`);
+ const label=(x,y,k,t,role='main')=>tags.push(`<g role="button" class="tap" tabindex="0" data-stream="${k}" aria-label="查看物流 ${k}"><text x="${x}" y="${y}" class="${role}">${t}</text></g>`);
+ const device=(id,x,y,shape,t,sub,left=false)=>{
+   const a=left?30:0,h=left?0:38;
+   units.push(`<g transform="translate(${x} ${y})" class="unit ${selected===id?'picked':''}" role="button" tabindex="0" data-block="${id}" aria-label="${id} ${unitLabel(r.m.graph[id])}">
+    <rect class="hit" x="${left?-26:-48}" y="-28" width="${left?143:96}" height="${left?56:87}" rx="7"/>
+    <g class="symbol" transform="scale(.68)">${glyphs[shape]}</g>
+    <text class="unit-name" style="text-anchor:${left?'start':'middle'}" x="${a}" y="${h-3}">${t}</text>
+    <text class="unit-tag" style="text-anchor:${left?'start':'middle'}" x="${a}" y="${h+15}">${sub}</text></g>`);
+ };
+ const arrows=['main','return','water','waste'].map(k=>`<marker id="arr-${k}" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path class="head ${k}" d="M0 0 7 3 0 6Z"/></marker>`).join('');
+ const mass=k=>fmt(total(s[k]),0)+' kg/h';
+ label(76,20,'FEED','原液 '+fmt(total(s.FEED)/1000,1)+' t/h');
+ label(76,449,'PRODUCT','产品 '+mass('PRODUCT'));
+ for(const [a,b] of [[11,41],[84,120],[162,205],[240,283],[320,366],[397,449]])pipe('M42 '+a+'V'+b);
+ const pre=ac?'PCON':'BULKLIQ';
+ device(ac?'P-EV':'E-BULK',42,63,'evap',ac?'预蒸发':'热段蒸发',fmt(states[pre].T,1)+' °C',true);
+ device('ASC',42,143,'cry',ac?'反溶剂结晶':'蒸发结晶',ac?'25 °C':'ASC + E-FIN',true);
+ device('FILTER',42,222,'filter','晶体过滤',fmt(r.p.capture*100,1)+'% 捕集',true);
+ device('WASH',42,301,'wash','晶体洗涤',ac?(r.p.acContacts===1?'单级洗涤':'两级逆流'):r.p.waterContacts+' 级错流',true);
+ device('DESOLV',42,382,'dryer','产品干燥','DESOLV',true);
+ if(ac){
+   device('M-SOL',275,46,'mix','配液','M-SOL');
+   device('EVAP',275,156,'evap','循环蒸发','EVAP');
+   device('RECOV',275,269,'tower','主塔回收','RECOV');
+   if(two)device('WREC',275,381,'tower','副塔回收','WREC');
+   pipe('M258 46H169V94H44','return');
+   pipe('M169 94V263H44','return');
+   label(130,85,'SOLVENT','丙酮','return');label(89,257,'WASHIN','洗液','return');
+   pipe('M256 156H190V111H44','water');
+   label(193,143,'AQCOLD','回用','water');
+   pipe('M57 228H63V244H218V269H258','water');
+   pipe('M57 309H63V325H218V269','water',false);
+   pipe('M63 382V406H218V325','water',false);
+   label(130,347,'RECFEED','收集液','water');
+   pipe('M274 242V224H232V156H255');
+   pipe('M232 224H182','waste');label(177,214,'PURGE','排液','waste');
+   pipe('M293 246H345V46H292','return');
+   if(two){
+     pipe('M296 156H326V379H299');
+     pipe('M294 355H345V246','return',false);
+     pipe('M257 381H233V438','waste');label(206,455,'WWOUT','出水','waste');
+   }else{pipe('M296 156H326V381H251','waste');label(238,409,'WWOUT','出水','waste');}
+ }else{
+   device('B-CMP',269,46,'pump','热段压缩',fmt(r.e.rotating['B-CMP'].electricKW,1)+' kW');
+   device(dual?'F-CMP2':'F-COND',269,153,dual?'pump':'evap',dual?'冷段压缩':'冷段冷凝',dual?'F-CMP1 / 2':'F-COND');
+   device('R-SPL',269,266,'split','滤液分流','R-SPL');
+   device('COLLECT',269,378,'mix','母液收集','COLLECT');
+   pipe('M59 43H206V46H251','water');
+   pipe('M60 121H217V153H251','water');
+   pipe('M288 46H345V339H44','water');
+   pipe('M290 153H345','water',false);
+   label(136,359,'WASHIN','洗水','water');
+   pipe('M345 339V429','waste');label(314,448,'WATOUT','余水','waste');
+   pipe('M57 228H63V245H217V266H253','water');
+   pipe('M284 266H324','waste');label(290,248,'PURGE','排液','waste');
+   pipe('M269 282H219V355H269V359','return');
+   pipe('M58 309H64V324H190V378H250','return');
+   pipe('M252 385H172V103H44','return');
+   label(106,97,'RETURN','母液','return');
+ }
+ return `<div class="map portrait" id="drawing"><svg viewBox="0 0 370 464" aria-label="竖向流程简图"><defs>${arrows}</defs>${pipes.join('')}${units.join('')}${tags.join('')}</svg></div>`;
+}
+function diagram(r,selected,zoom){
+ if(typeof matchMedia==='function'&&matchMedia('(max-width: 670px)').matches&&zoom===100)return portrait(r,selected);
+ const ac=r.route==='ASC',two=r.p.columns===2,dual=r.p.layout==='dual';
+ const {graph,s}=r.m,{states}=r.e;
+ const pipes=[],tags=[],units=[];
+ const pipe=(d,role='main',arrow=true)=>pipes.push(`<path class="pipe ${role}" d="${d}" ${arrow?'marker-end="url(#arr-'+role+')"':''}/>`);
+ function label(x,y,t,k,anchor='middle',role=''){
+   const content=`<text x="${x}" y="${y}" class="${role}" text-anchor="${anchor}">${t}</text>`;
+   tags.push(k?`<g role="button" class="tap" tabindex="0" aria-label="查看物流 ${k}" data-stream="${k}"><title>${k} · ${fmt(total(s[k]),2)} kg/h</title>${content}</g>`:content);
+ }
+ function device(id,x,y,shape,line2='',name=''){
+   const b=graph[id],on=id===selected;
+   const shift=shape==='tower'?56:shape==='mix'||shape==='split'?41:48;
+   units.push(`<g transform="translate(${x} ${y})" class="unit ${on?'picked':''}" data-block="${id}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${id} ${unitLabel(b)}">
+    <title>${id} · ${unitLabel(b)}</title>
+    <rect class="hit" x="-54" y="-42" width="108" height="${shift+68}" rx="7"/>
+    <g class="symbol">${glyphs[shape]}</g><text class="unit-name" y="${shift}">${name||unitLabel(b)}</text>
+    <text class="unit-tag" y="${shift+18}">${line2||id}</text></g>`);
+ }
+ const temp=k=>fmt(states[k].T,1)+' °C';
+ const arrows=['main','return','water','waste'].map(k=>`<marker id="arr-${k}" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path class="head ${k}" d="M0 0 7 3 0 6Z"/></marker>`).join('');
+ const xpre=145,cr=327,filter=502,wash=679,dry=859,y=119;
+ pipe('M47 119H118');pipe('M169 119H296');pipe('M356 119H467');pipe('M534 119H645');pipe('M710 119H823');pipe('M893 119H999');
+ label(75,106,'原液','FEED');label(75,142,fmt(total(s.FEED)/1000,1)+' t/h','FEED');
+ label(239,106,'浓缩液',ac?'PFEED':'BFLOW');label(410,106,'浆料','SLURRY');
+ label(590,106,'湿滤饼','WETCAKE');label(765,106,'洗后滤饼','WASHED');
+ label(949,106,'产品','PRODUCT');label(949,142,fmt(total(s.PRODUCT),1)+' kg/h','PRODUCT');
+ device(ac?'P-EV':'E-BULK',xpre,y,'evap',temp(ac?'PCON':'BULKLIQ'));
+ device('ASC',cr,y,'cry',ac?'ASC · 25 °C':'ASC + E-FIN',ac?'反溶剂结晶':'蒸发结晶');
+ device('FILTER',filter,y,'filter',fmt(r.p.capture*100,1)+'% 捕集');
+ device('WASH',wash,y,'wash',ac?(r.p.acContacts===1?'单级洗涤':'两级逆流'):r.p.waterContacts+' 级错流','晶体洗涤');
+ device('DESOLV',dry,y,'dryer','DESOLV');
+ if(ac){
+   pipe('M34 278V35H679V84','return');pipe('M327 35V83','return');
+   label(172,27,'回收溶剂 + 补加','BLEND','middle','return');
+   label(372,66,'丙酮','SOLVENT','middle','return');label(720,51,'洗液','WASHIN','middle','return');
+   pipe('M502 150V219H859V273','water');pipe('M679 147V219','water',false);pipe('M859 147V219','water',false);
+   label(554,211,'滤液','FILTRATE','middle','water');label(714,211,'洗涤液','WASHLIQ','middle','water');label(921,202,'干燥冷凝液','D-RET','middle','water');
+   device('COLLECT',859,298,'mix','COLLECT','液相收集');
+   pipe('M837 298H680');label(760,286,'除细晶后进塔','PUMPED');
+   device('RECOV',648,298,'tower','RECOV · 20 级','丙酮主塔');
+   pipe('M631 298H423');label(513,286,'塔底液','BOTTOMS');
+   pipe('M513 298V365','waste');label(513,382,'排液','PURGE','middle','waste');
+   device('EVAP',397,298,'evap',temp('AQCON'));
+   pipe('M397 269V219H243V122','water');
+   label(319,209,'水相回流','AQCOLD','middle','water');
+   if(two){
+     pipe('M372 298H253');label(311,286,'凝液','W-PRE');
+     device('WREC',223,298,'tower','WREC · 20 级','凝液回收塔');
+     pipe('M208 298H60','return');
+     pipe('M194 324H135V371','waste');label(135,387,'出水','WWOUT','middle','waste');
+     label(138,286,'副塔馏出','SACRET','middle','return');
+   }else{
+     pipe('M372 298H195','waste');label(275,286,'出水','WWOUT','middle','waste');
+   }
+   pipe('M680 270H709V404H34V322','return');
+   label(339,395,'主塔馏出液回用','REC-P','middle','return');
+   device('M-SOL',34,298,'mix','M-SOL','配液');
+ }else{
+   pipe('M145 86V56H511','water');
+   pipe('M327 84V20H511','water');
+   pipe('M859 85V20H518','water');
+   pipe('M515 20V56H677','water');
+   pipe('M679 56V85','return');
+   pipe('M679 56H810','waste');
+   label(220,46,'热段冷凝水','BCOND','middle','water');
+   label(425,44,dual?'冷段压缩冷凝':'冷段直接冷凝','FCOND','middle','water');
+   label(763,42,'余水','WATOUT','middle','waste');
+   label(601,45,'洗水分配','WASHIN','middle','return');
+   label(933,36,'干燥冷凝水','D-LIFTED','middle','water');
+   pipe('M502 149V268','water');label(535,230,'滤液','FILTRATE','middle','water');
+   device('R-SPL',502,293,'split','R-SPL','滤液分流');
+   pipe('M525 293H641','waste');label(583,282,'排液','PURGE','middle','waste');
+   pipe('M479 293H353','return');label(413,282,'回流滤液','R-LOW','middle','return');
+   pipe('M679 148V392H327V318','return');label(495,382,'洗涤流出液回用','WASHLIQ','middle','return');
+   device('COLLECT',327,293,'mix','COLLECT','液相收集');
+   pipe('M303 293H227V122','return');label(225,239,'母液回用','RETURN','middle','return');
+   pipes.push('<rect class="detailBox" x="30" y="235" width="166" height="138" rx="6"/><rect class="detailBox" x="752" y="235" width="207" height="138" rx="6"/>');
+   device('B-CMP',113,293,'pump',fmt(r.e.rotating['B-CMP'].electricKW,1)+' kW','热段压缩');
+   if(dual)device('F-CMP2',855,293,'pump',fmt(r.e.rotating['F-CMP2'].electricKW+r.e.rotating['F-CMP1'].electricKW,1)+' kW','冷段两级压缩');
+   else {label(855,290,'冷段直接冷凝','FCOND');label(855,316,temp('FCOND'),'FCOND');}
+ }
+ return `<div class="map" id="drawing"><svg viewBox="-30 0 1060 426" style="width:${zoom}%" aria-label="${ac?'丙酮反溶剂':'水系 MVR'}流程简图"><defs>${arrows}</defs>${pipes.join('')}${units.join('')}${tags.join('')}</svg></div>`;
+}
+
+return {diagram};
+})();
+// web/nickel/pages.js
+const mod17=(()=>{
+const {comps,total,mol,metal,MW}=mod5;
+const {fmt,esc,fine,sci,option,chip,pairs,pane,note,table,icon,metric,val,warnings}=mod18;
+const {names,metrics,unitLabel,costLabels,phaseNames,titles,enabled,unit,inputNumber}=mod15;
+const {diagram}=mod19;
+const tabTitle={flow:'流程图',streams:'物流',devices:'设备与能量',phase:'物性与分离',compare:'路线对比',study:'灵敏度',qc:'核验'};
+const tabs=()=>Object.entries(tabTitle);
+function kpis(r,keys=['crystalRecovery','productAcid','electricity','net']){
+ return `<div class="kpis">${keys.map(k=>{
+  const [title,u]=metrics[k];
+  return `<div><div class="cap">${title}</div><div class="kval"><strong>${metric(k,r.values[k])}</strong> <span>${u}</span></div></div>`;
+ }).join('')}</div>`;
+}
+const stateType=(state,s)=>state.vf===1?'蒸气':state.vf>1e-8?'汽液':s.HEX>0?'含固':'液相';
+const streamKeys=r=>[...new Set([...r.m.sources,...r.m.sinks,...Object.values(r.m.graph).flatMap(b=>b.outputs)])];
+function streamInfo(r,k){
+ const s=r.m.s[k],a=r.e.states[k],kg=total(s),find=side=>Object.values(r.m.graph).find(b=>b[side].includes(k))?.id;
+ const src=find('outputs'),dest=find('inputs');
+ return `<div class="padded"><div class="path">${src?chip(src,'block'):'外部输入'} ${icon('arrow')} <strong>${k}</strong> ${icon('arrow')} ${dest?chip(dest,'block'):'外部输出'}</div>
+ ${pairs([['质量流量',fmt(kg,3)+' kg/h'],['摩尔流量',fmt(mol(s),4)+' kmol/h'],['温度',fmt(a.T,3)+' °C'],['绝压',fmt(a.P,6)+' bar'],['气相摩尔分率',fmt(a.vf,6)],['相对焓流',fmt(a.H,3)+' kW'],['镍元素',fine(metal(s),5)+' kg/h'],['相态',stateType(a,s)]])}</div>
+ ${table(['表观组分','kg/h','kmol/h','质量 %','mg/kg'],comps.map(c=>[c==='HEX'?'NiSO₄·6H₂O (s)':c,fine(s[c],6),fine(s[c]/MW[c],7),kg?fine(s[c]*100/kg,6):'—',kg?fine(1e6*s[c]/kg,3):'—']))}`;
+}
+const summaryTable=(r,keys)=>table(['物流','相态','流量 kg/h','温度 °C','压力 bar','Ni kg/h','丙酮 kg/h','焓流 kW'],keys.map(k=>{
+ const a=r.e.states[k],v=r.m.s[k];
+ return [chip(k),stateType(a,v),fine(total(v),2),fmt(a.T),fmt(a.P,5),fine(metal(v),3),fine(v.ACETONE,3),fmt(a.H,2)];
+}),'streams');
+function blockDetails(r,id,inline=false){
+ const b=r.m.graph[id],e=b.energy,rot=r.e.rotating[id],hx=r.e.hx[id],c=r.m.columns?.[id];
+ const entries=[['热负荷',fmt(e.duty,3)+' kW'],['输入电功率',fmt(e.electric,3)+' kW'],['质量残差',sci(b.balance.mass)+' kg/h'],['能量残差',sci(e.residual)+' kW']];
+ if(rot)entries.push(['轴功率',fmt(rot.shaftKW,3)+' kW']);
+ if(rot?.volume)entries.push(['吸气体积流量',fmt(rot.volume,1)+' m³/h'],['压比',fmt(rot.P/rot.suctionBar,3)],['排气温度',fmt(rot.T-273.15,2)+' °C']);
+ if(hx)entries.push(['交换热量',fmt(hx.duty,2)+' kW'],['最小端温差',fmt(hx.approach,2)+' K']);
+ if(c)entries.push(['摩尔回流比',fmt(c.reflux,6)],['馏出液丙酮',fmt(c.purity*100,3)+' wt%'],['再沸器',fmt(c.reboiler,2)+' kW'],['冷凝器',fmt(c.condenser,2)+' kW']);
+ if(id==='ASC')entries.push(['结晶量',fmt((r.m.s.CRYRAW||r.m.s.SLURRY).HEX,3)+' kg/h'],['终点母液 Ni',fmt(r.values.endpoint,2)+' mg/kg']);
+ const links=`<div class="path">${b.inputs.map(k=>chip(k)).join(' + ')} ${icon('arrow')} ${b.outputs.map(k=>chip(k)).join(' + ')}</div>`;
+ return `<div class="padded">${links}${pairs(entries)}</div>${inline?'':summaryTable(r,[...b.inputs,...b.outputs])}`;
+}
+function flow(r,ui){
+ const {graph}=r.m,selected=graph[ui.block]?ui.block:'ASC',keys=Object.keys(graph);
+ const zoom=`<div class="zoom"><button data-do="out" class="iconBtn" aria-label="缩小">${icon('minus')}</button><button data-do="fit" title="还原图幅">${ui.zoom}%</button><button data-do="in" class="iconBtn" aria-label="放大">${icon('plus')}</button></div>`;
+ const title=`工艺流程 <span class="sub">${keys.length} 台设备 · ${streamKeys(r).length} 股物流</span>`;
+ const legend=`<div class="legend"><span>主流程</span><span class="ret">回用</span><span class="water">液相支路</span><span class="waste">排放</span><small>简图合并辅助设备，可点选编号或物流</small></div>`;
+ const select=`<select id="devicePick" aria-label="设备明细">${keys.map(k=>option(k,k+' · '+unitLabel(graph[k]),selected)).join('')}</select>`;
+ return pane(title,diagram(r,selected,ui.zoom)+legend,zoom,'sheet')+
+ pane(unitLabel(graph[selected])+' <span class="sub">'+selected+'</span>',blockDetails(r,selected,true),select,'inspector')+warnings(r);
+}
+function streams(r,ui){
+ const keys=streamKeys(r),boundary=[...r.m.sources,...r.m.sinks];
+ const filter=`<select id="filter" aria-label="物流范围">${[['all','全部物流'],['edge','系统边界'],['solids','含固物流'],['ni','含镍物流'],['ac','含丙酮物流'],['vap','含蒸气物流']].map(([k,t])=>option(k,t,ui.filter)).join('')}</select>`;
+ const list=keys.filter(k=>({all:true,edge:boundary.includes(k),solids:r.m.s[k].HEX>0,ni:metal(r.m.s[k])>0,ac:r.m.s[k].ACETONE>0,vap:r.e.states[k].vf>1e-8}[ui.filter]));
+ return pane('物流明细 <span class="sub">'+list.length+' / '+keys.length+'</span>',list.length?summaryTable(r,list):'<p class="empty">当前路线没有该类物流。</p>',filter)+pane('产品杂质',table(['元素','mg/kg 产品'],Object.entries(r.m.trace).map(([k,v])=>[k,fine(v,5)])));
+}
+function devices(r){
+ const {e,u,m}=r;
+ const heat=pane('热量级联',`<div class="padded">${pairs([['外供蒸汽 · 120 °C',fmt(u.heat,2)+' kW'],['循环水 · 20→30 °C',fmt(u.cooling,2)+' kW'],['制冷机用电',fmt(u.refrigeration,2)+' kW'],['压缩机与泵用电',fmt(u.machines,2)+' kW']])}</div>`+
+ table(['制冷温度 °C','制冷量 kW','COP','用电 kW'],u.levels.map((t,i)=>[fmt(t,1),fmt(u.loads[i]),fmt(u.cop[i],3),fmt(u.loads[i]/u.cop[i])]))+
+ `<details class="fold"><summary>查看各温度节点的剩余热量</summary>${table(['平移温度 °C','位置','剩余热量 kW'],u.events.map(x=>[fmt(x.T,4),x.above?'上侧':'下侧',fmt(x.available,4)]))}</details>`);
+ const machines=pane('压缩机工况',table(['设备','吸气 bar','排气 bar','吸气 m³/h','排温 °C','轴功 kW','电功率 kW'],Object.entries(e.rotating).filter(([,v])=>v.volume).map(([k,v])=>[chip(k,'block'),fmt(v.suctionBar,5),fmt(v.P,5),fmt(v.volume,1),fmt(v.T-273.15,1),fmt(v.shaftKW),fmt(v.electricKW)])));
+ return heat+machines+pane('设备衡算',table(['设备','类型','净热负荷 kW','内部换热 kW','电功率 kW','Δm kg/h','ΔE kW'],Object.values(m.graph).map(b=>[chip(b.id,'block'),unitLabel(b),fmt(b.energy.duty,3),fmt(e.hx[b.id]?.duty,3),fmt(b.energy.electric,3),sci(b.balance.mass),sci(b.energy.residual)])))+note('正热负荷表示吸热。内部换热在设备表分列，公用工程按分温度区间的热量级联计算。');
+}
+// Leave gaps wherever an infeasible point interrupted a series.
+function chart(data,xlabel,ylabel){
+ const pairs=data.filter(p=>Number.isFinite(p.y));
+ if(!pairs.length)return '<p class="empty">当前区间没有已收敛点。</p>';
+ const xs=data.map(p=>p.x),ys=pairs.map(p=>p.y);
+ let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ if(x0===x1){x0-=.5;x1+=.5;}
+ const pad=(y1-y0)*.12||Math.abs(y1)*.01||.5;
+ y1+=pad;y0-=pad;
+ const X=x=>90+640*(x-x0)/(x1-x0),Y=y=>207-168*(y-y0)/(y1-y0);
+ const tick=(v,span)=>Math.abs(v)>1e6||span<.00001?v.toExponential(3):fmt(v,Math.min(7,Math.max(0,Math.ceil(-Math.log10(span))+2)));
+ const axes=Array.from({length:5},(_,i)=>{
+   const x=x0+(x1-x0)*i/4,y=y0+(y1-y0)*i/4;
+   return `<line x1="90" x2="730" y1="${Y(y)}" y2="${Y(y)}"/><text x="79" y="${Y(y)+5}" text-anchor="end">${tick(y,y1-y0)}</text><text x="${X(x)}" y="232" text-anchor="middle">${tick(x,x1-x0)}</text>`;
+ }).join('');
+ const line=data.map((p,i)=>Number.isFinite(p.y)?(Number.isFinite(data[i-1]?.y)?'L':'M')+X(p.x)+' '+Y(p.y):'').join(' ');
+ return `<div class="scroll"><svg class="plot" role="img" aria-label="${esc(ylabel)} 随 ${esc(xlabel)} 变化" viewBox="0 0 790 266">
+ <text x="90" y="21">${esc(ylabel)}</text>${axes}<path d="${line}"/>
+ ${pairs.map(p=>`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4"><title>${esc(xlabel)} ${p.x} · ${esc(ylabel)} ${fmt(p.y,5)}</title></circle>`).join('')}
+ <text x="408" y="259" text-anchor="middle">${esc(xlabel)}</text></svg></div>`;
+}
+function phase(r,ui){
+ const {m}=r;
+ const screens=m.screens.flatMap(({key,points})=>points.map(pt=>[key,'T'+pt.model,fmt(pt.T-273.15,1),fmt(pt.n,4),fmt(pt.a,4),fmt(pt.aw,5),...Object.keys(phaseNames).map(k=>`<span class="${pt.si[k]>1e-6?'amber':''}">${fmt(pt.si[k],4)}</span>`)]));
+ const saturation=pane('水相饱和指数',table(['水相','模型','°C','m Ni','m 酸','aw',...Object.values(phaseNames)],screens)+
+ `<p class="footnote">浓度以每千克自由水的摩尔数计。SI 大于 0 表示相对该水合物过饱和。Pitzer 筛查只计 NiSO₄–H₂SO₄–H₂O，未包括丙酮和七种微量盐。</p>`);
+ if(r.route==='MVR'){
+   const keys=['BULKVAP','BULKLIQ','CRYRAW','FINVAP','SLOW','FCOND'];
+   return saturation+pane('两段蒸发',summaryTable(r,keys))+note('热段和冷段压力由水活度与饱和蒸气压求解。指定浓度时，水相 SI 仅用于检查。选用 T1 或 T5 后，按 25 °C 下 α-六水合物 SI = 0 反算终点。');
+ }
+ const id=m.columns[ui.column]?ui.column:'RECOV',c=m.columns[id];
+ const controls=`<div class="tools"><select id="column" aria-label="精馏塔">${Object.keys(m.columns).map(k=>option(k,k,id)).join('')}</select>
+ <select id="profile" aria-label="塔板曲线">${Object.entries({T:'温度 °C',x:'液相丙酮 x',y:'气相丙酮 y',liquid:'液流 kmol/h',vapor:'汽流 kmol/h'}).map(([k,v])=>option(k,v,ui.profile)).join('')}</select></div>`;
+ const title={T:'温度 / °C',x:'液相丙酮摩尔分率',y:'气相丙酮摩尔分率',liquid:'液相流量 / kmol/h',vapor:'气相流量 / kmol/h'}[ui.profile];
+ return pane('精馏塔剖面',`<div class="padded">${pairs([['丙酮回收率',fmt(c.recovery*100,5)+'%'],['馏出液纯度',fmt(c.purity*100,3)+' wt%'],['摩尔回流比',fmt(c.reflux,6)],['MESH 最大残差',sci(c.residual)]])}</div>`+
+ chart(c.stages.map(t=>({x:t.stage,y:t[ui.profile]})),'级号 · 第 1 级为全凝器',title)+
+ table(['级号','温度 °C','压力 bar','液相丙酮 x','气相丙酮 y','液流 kmol/h','汽流 kmol/h'],c.stages.map(t=>[t.stage,fmt(t.T,3),fmt(t.P,5),fine(t.x,6),fine(t.y,6),fmt(t.liquid,3),fmt(t.vapor,3)])),controls)+saturation+warnings(r);
+}
+function qc(r){
+ const {m,e}=r,bal=m.balance;
+ const qc=pane('全厂衡算',`<div class="padded">${pairs([['总质量残差',sci(bal.mass)+' kg/h'],['能量残差',sci(e.closure.residual)+' kW'],['镍元素残差',sci(bal.elements.Ni)+' kmol/h'],['最大设备能量残差',sci(e.closure.largest)+' kW'],['循环 / 分配残差',sci(m.residual)+' kg/h'],['物料迭代',m.iterations+' 次'],['热量级联末端',sci(r.u.last)+' kW'],['最小组分流量',fine(bal.floor,6)+' kg/h']])}</div>`+
+ `<div class="padded compact"><p>边界进料　${m.sources.map(k=>chip(k)).join(' ')}</p><p>边界出料　${m.sinks.map(k=>chip(k)).join(' ')}</p></div>`);
+ return qc+warnings(r)+pane('元素守恒',table(['元素','出 − 入 · kmol/h'],Object.entries(bal.elements).map(([k,v])=>[k,sci(v)])))+
+ pane('产品与母液',table(['指标','数值','单位'],['crystals','product','productWater','productAcetone','productAcid','traceTotal','productNi','endpoint','motherNi','motherAcid','wastewater'].map(k=>[metrics[k][0],metric(k,r.values[k]),metrics[k][1]])))+
+ note('收敛与守恒只检验方程是否得到数值解。母液组成、析晶速率、洗涤效果和成品规格仍需实验或现场数据验证。');
+}
+function compare(results,ui){
+ const {ASC:a,MVR:b}=results;
+ if(!a||!b)return '<div class="empty">正在求解两条路线…</div>';
+ if(a.error||b.error)return failure(a.error?a:b)+note('需要两条路线都收敛才能计算差额。已收敛路线仍可单独查看。');
+ const gap=b.values.net-a.values.net,delta=b.values.purgeNi-a.values.purgeNi,eq=Math.abs(delta)>1e-8?a.p.credit+gap/delta:null;
+ const diff=`<div class="lead">${Math.abs(gap)<.005?'两条路线的净成本相当':`${gap>0?'丙酮反溶剂':'水系 MVR'}每吨净成本低 <b>$${fmt(Math.abs(gap))}</b>`}</div>`;
+ const eqText=eq===null?'两路线排液镍接近，无法确定抵扣平衡点。':eq<0?'当前其余条件下，非负排液镍抵扣区间没有成本交点。':`其余条件不变，排液镍抵扣到 <b>$${fmt(eq,3)}/kg Ni</b> 时两条路线净成本相等。`;
+ const mx=Math.max(a.values.resource,b.values.resource,.01);
+ const bar=r=>`<div class="costLine"><label>${r.route}</label><div class="track">${Object.keys(costLabels).slice(0,5).map((k,i)=>`<i class="c${i}" style="width:${100*r.costs[k]/mx}%" title="${costLabels[k]} · $${fmt(r.costs[k])}/t"></i>`).join('')}</div><strong>$${fmt(r.values.resource)}</strong></div>`;
+ const legend=`<div class="costKeys">${Object.values(costLabels).slice(0,5).map((t,i)=>`<span><i class="c${i}"></i>${t}</span>`).join('')}</div>`;
+ const money=(k,x,y)=>[k,fmt(x),fmt(y),fmt(y-x)];
+ const head=['成分 · $/t','ASC','MVR','MVR − ASC'];
+ const costRows=Object.entries(costLabels).map(([k,t])=>money(t,a.costs[k],b.costs[k]));
+ costRows.push(money('净成本',a.values.net,b.values.net));
+ const detail=Object.keys(metrics).map(k=>[metrics[k][0],metric(k,a.values[k]),metric(k,b.values[k]),metric(k,b.values[k]-a.values[k]),metrics[k][1]]);
+ return pane('资源成本与净成本',`<div class="padded">${diff}${bar(a)}${bar(b)}${legend}<p class="footnote">柱长表示资源成本，另计排液处理和回收抵扣后得到净成本。${eqText}</p></div>`+table(head,costRows))+
+ pane('同基准工艺对比',table(['指标','ASC','MVR','MVR − ASC','单位'],detail))+
+ note('按相同干晶体产量、进料配方和单价比较。资源成本包括原料镍、补加丙酮、外供热、电力和循环水，未计设备投资、人工及未建模的公用工程。')+
+ ['ASC','MVR'].map(k=>results[k].warnings.length?pane(names[k]+' · 复核项',warnings(results[k])):'').join('');
+}
+const scans={
+ ASC:{endpoint:[700,1800],pre:[.74,.82],primary:[.994955933934277,.99985],primaryRR:[.026,.035],acDisplace:[.97,.999],ratio:[1.2,1.45],acLoss:[.002,.03],acPurge:[.4,.7],evapVF:[.53,.65]},
+ MVR:{bulkVF:[.842,.95],bulkNi:[.45,1.25],bulkT:[73,77],bulkLift:[8,11],waterNi:[.8,1.1],waterAcid:[5.5,6.224],waterPurge:[.35,.7],waterDisplace:[.95,.995]},
+ common:{Ni:[4000,5000],acid:[.08,.12],capture:[.99,.999],electricPrice:[.05,.2],credit:[0,10],nickelPrice:[5,15],approach:[8,12]}
+};
+function scanKeys(route,p){
+ const keys=Object.assign({},scans[route],scans.common);
+ return Object.fromEntries(Object.entries(keys).filter(([k])=>enabled(p,k)));
+}
+function study(r,ui){
+ const a=ui.sweep,options=scanKeys(r.route,r.p);
+ const label=k=>titles[k]+(unit[k]?' · '+unit[k]:'');
+ const t=a.metric;
+ return pane('单参数灵敏度',`<div class="padded">
+ <form id="study" class="scanForm">
+ <label>自变量<select id="vary">${Object.keys(options).map(k=>option(k,label(k),a.key)).join('')}</select></label>
+ <label>起点<input type="number" step="any" id="from" required value="${esc(a.from)}"></label>
+ <label>终点<input type="number" step="any" id="to" required value="${esc(a.to)}"></label>
+ <label>点数<input type="number" min="2" max="51" step="1" id="count" required value="${esc(a.count)}"></label>
+ <button class="primary" type="submit" id="startStudy">${a.busy?'停止':'运行扫描'}</button>
+ </form><p class="footnote">每个点按当前 ${r.route} 重新求解。失效点保留原因，曲线在该处断开。${a.key==='bulkT'&&r.p.pressureSpec==='fixed'?'固定排压下，部分高温设定可能无法冷凝。':''}</p>
+ <div class="spread"><label>查看指标 <select id="scanMetric">${Object.entries(metrics).map(([k,[title,u]])=>option(k,title+' · '+u,t)).join('')}</select></label>
+ <button data-do="saveStudy" ${a.rows.length?'':'disabled'}>${icon('download')}扫描 CSV</button></div></div>
+ <div id="sweepResult">${studyResults(a)}</div>`);
+}
+function studyResults(a){
+ if(!a.rows.length)return '<p class="empty">'+(a.busy?'正在计算第一个点…':'选择变量和范围，运行后可切换指标。')+'</p>';
+ const k=a.key,t=a.metric,good=a.rows.filter(r=>!r.error),lab=titles[k]+(unit[k]?' / '+unit[k]:'');
+ const output=a.rows.map((r,i)=>[inputNumber(r.x,k),r.error?'—':metric(t,r.values[t]),r.error?esc(r.error):r.flags.length?'收敛 · '+r.flags.length+' 条提示':'收敛',r.error?'—':`<button class="link" data-point="${i}" ${a.busy?'disabled':''}>应用</button>`]);
+ return `<p class="sub linePad">${good.length} / ${a.rows.length} 点收敛 · ${a.busy?'计算中 '+a.rows.length+' / '+a.count:a.rows.length<Number(a.count)?'已停止':'计算完成'}</p>`+
+ chart(a.rows.map(v=>({x:inputNumber(v.x,k),y:v.error?null:val(t,v.values[t])})),lab,metrics[t][0]+' / '+metrics[t][1])+
+ table([lab,metrics[t][0]+' / '+metrics[t][1],'求解状态','设为当前值'],output,'scanTable');
+}
+function failure(r){
+ return pane(names[r.route]+' · 无可用解',note(esc(r.error),'warn')+
+ '<p class="padded">请调整参数后重新求解。也可切换到另一条路线查看结果。</p><div class="padded tools"><button data-do="edit">修改参数</button><button data-do="reset">恢复基准</button></div>');
+}
+function renderPage(results,ui){
+ const r=results[ui.route];
+ if(ui.tab==='compare')return compare(results,ui);
+ if(!r)return '<div class="empty">正在求解当前路线…</div>';
+ if(r.error)return failure(r);
+ const view={flow,streams,devices,phase,study,qc}[ui.tab];
+ const keys=ui.tab==='devices'?['externalHeat','cooling','machines','refrigeration']:ui.tab==='streams'?['feed','product','freshNi','losses']:undefined;
+ return kpis(r,keys)+view(r,ui);
+}
+
+return {renderPage,tabs,scanKeys,blockDetails,streamInfo,studyResults,streamKeys};
+})();
+// web/nickel/export.js
+const mod20=(()=>{
+const {comps,total,mol,metal}=mod5;
+const {titles,metrics,unit,display,costLabels}=mod15;
+const {val,warningText}=mod18;
+const {streamKeys}=mod17;
+const {serialize}=mod14;
+function csv(rows){
+ const cell=x=>{
+   if(x==null)return '';
+   if(typeof x==='number')return String(x);
+   const v=String(x).replace(/^[\s]*[=@+\-]/,t=>"'"+t);
+   return '"'+v.replaceAll('"','""')+'"';
+ };
+ return '\uFEFF'+rows.map(row=>row.map(cell).join(',')).join('\r\n')+'\r\n';
+}
+function tables(r,results){
+ const {m,e,p}=r;
+ const inputs=[['参数','字段','显示值','显示单位','内部值'],...Object.keys(p).map(k=>[titles[k],k,display(p[k],k),unit[k]||'',p[k]])];
+ const streams=[['物流','前端','后端','温度 °C','压力 bar(a)','质量 kg/h','总量 kmol/h','蒸气分率 mol/mol','焓流 kW','Ni kg/h',...comps.map(k=>k+' kg/h')],...streamKeys(r).map(k=>{
+  const s=m.s[k],a=e.states[k],side=key=>Object.values(m.graph).find(b=>b[key].includes(k))?.id||'边界';
+  return [k,side('outputs'),side('inputs'),a.T,a.P,total(s),mol(s),a.vf,a.H,metal(s),...comps.map(c=>s[c])];
+ })];
+ const blocks=[['设备','类型','输入','输出','负荷 kW','内换热 kW','最小端温差 K','轴功 kW','电功率 kW','吸气 m³/h','质量残差 kg/h','能量残差 kW'],...Object.values(m.graph).map(b=>[b.id,b.type,b.inputs.join(' + '),b.outputs.join(' + '),b.energy.duty,e.hx[b.id]?.duty,e.hx[b.id]?.approach,e.rotating[b.id]?.shaftKW,b.energy.electric,e.rotating[b.id]?.volume,b.balance.mass,b.energy.residual])];
+ const stages=[['精馏塔','级号','温度 °C','压力 bar(a)','液相丙酮 x','气相丙酮 y','液流 kmol/h','汽流 kmol/h','泡点残差'],...Object.entries(m.columns||{}).flatMap(([k,c])=>c.stages.map(t=>[k,t.stage,t.T,t.P,t.x,t.y,t.liquid,t.vapor,t.bubbleResidual]))];
+ const phase=[['水相','模型','温度 K','镍 mol/kg','酸 mol/kg','水活度','SI 七水','SI α6','SI β6','SI 一水','电荷残差'],...m.screens.flatMap(({key,points})=>points.map(t=>[key,t.model,t.T,t.n,t.a,t.aw,t.si.hepta,t.si.alpha6,t.si.beta6,t.si.mono,t.charge]))];
+ const both=Object.values(results).filter(x=>x&&!x.error).sort((a,b)=>a.route.localeCompare(b.route));
+ const summary=[['指标','单位',...both.map(v=>v.route)],...Object.entries(metrics).map(([k,[t,u]])=>[t,u,...both.map(x=>val(k,x.values[k]))]),
+ ...Object.entries(costLabels).map(([k,t])=>[t,'$/t',...both.map(x=>x.costs[k])]),
+ ['全厂质量残差','kg/h',...both.map(x=>x.m.balance.mass)],['全厂能量残差','kW',...both.map(x=>x.e.closure.residual)],
+ ...Object.keys(m.trace).map(k=>['产品 '+k,'mg/kg',...both.map(x=>x.m.trace[k])]),
+ ['提示','',...both.map(x=>x.warnings.map(warningText).join(' '))]];
+ for(const x of Object.values(results))if(x?.error)summary.push([x.route,'未收敛',x.error]);
+ return {summary,streams,blocks,phase,...(m.columns?{stages}:{}),inputs};
+}
+function sweepRows(a){
+ const all=Object.keys(metrics);
+ return [[titles[a.key]+' '+(unit[a.key]||''),'状态','提示代码',...all.map(k=>metrics[k].join(' ').split(' ').slice(0,-1).join(' '))],
+  ...a.rows.map(v=>[display(v.x,a.key),v.error||'收敛',v.flags?.join(' '),...all.map(t=>v.error?'':val(t,v.values[t]))])];
+}
+function download(data,filename,type){
+ const url=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}));
+ const a=document.createElement('a');
+ a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),20000);
+}
+function save(r,results,key){
+ const name='AURA-Ni-'+r.route+'-';
+ if(key==='project')return download(serialize(r.p,r.route),name+'project.json','application/json');
+ return download(csv(tables(r,results)[key]),name+key+'.csv','text/csv');
+}
+
+return {save,download,csv,sweepRows};
+})();
+// web/nickel/app.js
+const mod16=(()=>{
+const {parameters,defaults,domains}=mod2;
+const {maxBytes}=mod14;
+const {runTask}=mod0;
+const {names,fields,unit,titles,scale,display,inputNumber,choices,hints,enabled,message}=mod15;
+const {renderPage,tabs,scanKeys,blockDetails,streamInfo,studyResults}=mod17;
+const {save,download,csv,sweepRows}=mod20;
+const {icon,fmt,esc,option,note,table}=mod18;
+const $=id=>document.getElementById(id);
+const small=matchMedia('(max-width: 1099px)');
+const ui={route:'ASC',tab:'flow',block:'ASC',filter:'all',column:'RECOV',profile:'T',zoom:100,sweep:null};
+let inputs=parameters(),draft={...inputs},results={},job=0,worker,task='',busy=false,dirty=false,pending,toastTimer,origin='',importReview=null,filename='';
+const presets={
+ archive:['R95–W700 · 网站归档',{"Ni":4544.023,"Co":0,"Mg":0,"Na":0,"Fe":0,"Al":0,"Mn":0,"Zn":0,"acid":0.10000051,"pre":0.5,"acDisplace":0.99,"acLoss":0.015,"guard":0.0000046922936,"primaryRR":0.02626718765,"solventFit":"legacy"},'ASC'],
+ base:['研究基准',{},'ASC'],
+ high:['双洗单塔 · 1,800 mg/kg',{acContacts:2,acDisplace:.95,pre:.80,endpoint:1800,columns:1,primary:.99985,primaryRR:.02899402421},'ASC'],
+ warm:['仅热段压缩 · VF 0.955',{bulkSpec:'vapor',bulkVF:.955,bulkT:75,layout:'warm'},'MVR'],
+ ideal:['不含微量杂质',{Co:0,Mg:0,Fe:0,Al:0,Mn:0,Na:0,Zn:0},'keep'],
+ t1:['水系 · α-六水饱和 T1',{waterSLE:'T1'},'MVR'],
+ t5:['水系 · α-六水饱和 T5',{waterSLE:'T5'},'MVR']
+};
+function notify(t){
+ $('toast').textContent=t;$('toast').hidden=false;
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,4200);
+}
+function modal(title,markup){
+ $('modalHeading').textContent=title;$('modal').innerHTML=markup;
+ if(!$('dialog').open)$('dialog').showModal();
+ $('modal').scrollTop=0;
+}
+function close(){if($('dialog').open)$('dialog').close();}
+function setPanel(open){
+ $('params').classList.toggle('open',open);$('scrim').hidden=!open;
+ $('toggleParams').setAttribute('aria-expanded',String(open));
+ $('params').inert=small.matches&&!open;
+ document.querySelector('.work').inert=small.matches&&open;
+ document.body.classList.toggle('modal-open',small.matches&&open);
+ if(open)$('closeParams').focus();
+}
+function resetSweep(){
+ const opts=scanKeys(ui.route,inputs),key=Object.keys(opts)[0],[a,b]=opts[key];
+ ui.sweep={key,from:inputNumber(a,key),to:inputNumber(b,key),count:7,metric:'net',rows:[],busy:false};
+}
+function verdict(){
+ const n=Object.values(results).filter(r=>r&&!r.error).length;
+ return n===2?'两条路线已收敛':n===1?'一条路线未收敛':'未收敛';
+}
+function state(){
+ let status=busy?(task==='read'?'解析本地文件':task==='sweep'?'扫描中':'正在求解'):dirty?'待重新计算':verdict();
+ const mode=busy?'busy':dirty?'pending':results[ui.route]?.error?'bad':status==='两条路线已收敛'?'ok':'pending';
+ $('state').textContent=status;$('state').className='status '+mode;
+ $('run').disabled=busy;$('export').disabled=busy||dirty||!Object.values(results).some(r=>!r.error);
+ $('openFile').disabled=busy;$('preset').disabled=busy;
+ $('formMsg').textContent=dirty?'输入已更改，运行后更新两条路线':busy?status:'同一原液，两条路线同时重算';
+ $('fields').querySelectorAll('input,select').forEach(el=>{el.disabled=busy||!enabled(draft,el.name);el.closest('label').hidden=!enabled(draft,el.name);});
+ document.querySelectorAll('[data-route]').forEach(el=>{el.setAttribute('aria-pressed',String(el.dataset.route===ui.route));el.disabled=busy;});
+ $('tabs').querySelectorAll('button').forEach(el=>{el.setAttribute('aria-pressed',String(el.dataset.tab===ui.tab));el.disabled=busy&&task==='sweep';});
+ $('reset').disabled=busy;
+}
+function render(){
+ document.documentElement.dataset.active=ui.route;
+ state();
+ if(dirty){
+  $('body').innerHTML=`<div class="empty update">${icon('sliders')}<h2>输入已更改</h2><p>重新计算后显示新的流量、能耗和成本。</p><div class="tools"><button data-do="run" class="primary">运行模拟</button><button data-do="undo">撤销修改</button></div></div>`;
+ }else if(busy&&task==='solve'&&!results[ui.route]){
+  $('body').innerHTML='<div class="empty"><span class="spinner"></span>正在求解物料与能量平衡…</div>';
+ }else $('body').innerHTML=renderPage(results,ui);
+}
+function setupForm(){
+ const changed=Object.keys(defaults).some(k=>defaults[k]!==draft[k]);
+ const active=Object.keys(presets).find(k=>presets[k][0]===origin);
+ $('preset').innerHTML=(!active&&(changed||origin)?option('',origin||'自定义工况',''):'')+Object.entries(presets).map(([k,[title]])=>option(k,title,active||(changed||origin?'':'base'))).join('');
+ $('fields').innerHTML=fields(ui.route).map(({label,keys},i)=>`<details class="paramsGroup" ${i===0?'open':''}><summary>${label}</summary><div>
+ ${keys.map(k=>{
+  const u=unit[k],v=draft[k],choice=choices[k],d=domains[k],hint=hints[k]||'';
+  const low=choice?null:inputNumber(d[0],k),hi=choice?null:inputNumber(d[1],k);
+  const title=hint+(choice?'':(hint?' · ':'')+low+' – '+hi+' '+(u||''));
+  const ch=choice?`<select id="p-${k}" name="${k}">${Object.entries(choice).map(([a,b])=>option(a,b,v)).join('')}</select>`:
+    `<span class="value"><input step="any" min="${low}" max="${hi}" inputmode="decimal" type="number" id="p-${k}" name="${k}" value="${Number.isFinite(v)?inputNumber(v,k):''}" aria-label="${titles[k]} ${u||''}">${u?`<small>${u}</small>`:''}</span>`;
+  return `<label class="field" title="${esc(title)}" ${enabled(draft,k)?'':'hidden'}><span>${titles[k]}</span>${ch}</label>`;
+ }).join('')}</div></details>`).join('');
+ $('fieldScroll').scrollTop=0;
+ state();
+}
+function edit(el){
+ if(!Object.hasOwn(defaults,el.name))return;
+ const k=el.name;
+ draft[k]=choices[k]?(typeof defaults[k]==='number'?Number(el.value):el.value):el.valueAsNumber/scale(k);
+ if(!choices[k]&&inputNumber(inputs[k],k)===el.valueAsNumber)draft[k]=inputs[k];
+ dirty=Object.keys(defaults).some(key=>draft[key]!==inputs[key]);
+ if(dirty){if(!$('preset').querySelector('option[value=""]'))$('preset').insertAdjacentHTML('afterbegin',option('','自定义工况',''));
+ $('preset').options[0].textContent='自定义工况';$('preset').value='';}
+ el.setAttribute('aria-invalid',String(!el.validity.valid));
+ render();
+}
+function validationFailed(error){
+ const errorMessage=message(error),bad=String(error.message).split(' ∉ ')[0];
+ if(Object.hasOwn(defaults,bad)){
+  if(!$('p-'+bad)){
+   ui.route=ui.route==='ASC'?'MVR':'ASC';setupForm();
+  }
+  const input=$('p-'+bad);
+  if(input&&!input.disabled){
+   input.closest('details').open=true;
+   if(small.matches)setPanel(true);
+   input.focus();input.setAttribute('aria-invalid','true');
+  }else if(input){draft[bad]=inputs[bad];setupForm();}
+ }
+ $('formMsg').textContent=errorMessage;notify(errorMessage);
+}
+let workerURL=null,serial=false;
+function stopTask(){
+ job++;worker?.terminate();worker=null;busy=false;task='';
+ if(ui.sweep)ui.sweep.busy=false;
+}
+function dispatch(data){
+ const id=++job;
+ data.job=id;
+ const fallback=()=>{
+   if(id!==job)return;
+   worker?.terminate();worker=null;serial=true;
+   setTimeout(()=>{if(job===id)runTask(data,receive);},25);
+ };
+ if(serial||typeof Worker==='undefined')return fallback();
+ try{
+   if(!worker){
+     if(!workerURL)workerURL=URL.createObjectURL(new Blob(['('+startNickel.toString()+')();'],{type:'text/javascript'}));
+     worker=new Worker(workerURL);
+     worker.onmessage=e=>receive(e.data);
+   }
+   worker.onerror=e=>{e.preventDefault();if(job===id){if(data.kind==='sweep')ui.sweep.rows=[];fallback();}};
+   worker.postMessage(data);
+ }catch{fallback();}
+}
+function receive({job:id,type,result}){
+ if(id!==job)return;
+ if(type==='route'){results[result.route]=result;return;}
+ if(type==='point'){
+   ui.sweep.rows.push(result);
+   if($('sweepResult'))$('sweepResult').innerHTML=studyResults(ui.sweep);
+   return;
+ }
+ busy=false;
+ if(ui.sweep)ui.sweep.busy=false;
+ if(type==='error'){
+  if(task==='read')modal('导入未完成',note(esc(result),'warn')+'<p class="padded">原工况已保留。支持本系列的文本 BKP、INP 或 AURA 项目 JSON。</p>');
+  else notify(result);
+ }else if(type==='imported'){
+   pending={...result,filename};
+   review(pending,true);
+ }else if(type==='done'&&Object.values(results).some(r=>r.error)){
+   const r=Object.values(results).find(r=>r.error);
+   notify(r.route+' · '+r.error);
+ }
+ task='';render();
+}
+function compute(change,source='',newRoute){
+ if(busy)return;
+ try{inputs=parameters(change);}catch(e){validationFailed(e);return;}
+ if(newRoute)ui.route=newRoute;
+ setPanel(false);close();
+ clearTimeout(toastTimer);$('toast').hidden=true;
+ if(source!=='导入工况')importReview=null;
+ origin=source==='导入工况'&&importReview?.filename?importReview.filename:source;draft={...inputs};dirty=false;results={};resetSweep();
+ busy=true;task='solve';
+ setupForm();render();
+ dispatch({kind:'solve',route:ui.route,p:inputs});
+}
+function preset(k){
+ if(!presets[k]||busy)return;
+ const [name,params,route]=presets[k];
+ ui.block='ASC';ui.tab='flow';ui.filter='all';
+ compute(params,k==='base'?'':name,k==='base'||route==='keep'?ui.route:route);
+}
+async function loadFile(file){
+ if(!file||busy)return;
+ if(file.size>maxBytes){notify('文件大于 12 MiB。');return;}
+ filename=file.name;
+ busy=true;task='read';state();
+ try{
+  const text=await file.text();
+  dispatch({kind:'read',text});
+ }catch{busy=false;task='';state();notify('无法读取这个本地文件。');}
+}
+function review(data,ask){
+ const {route,inputs:p,checks,read,assumed,derived,kind,units,excluded}=data;
+ const keys=fields(route).flatMap(f=>f.keys);
+ const rows=keys.filter(k=>enabled(p,k)).map(k=>[titles[k],display(p[k],k),unit[k]||'—',derived.includes(k)?'反算':assumed.includes(k)?'沿用基准':'读入']);
+ const stmt=kind==='JSON'?'将恢复已保存的双路线参数。':`由 ${units} 个设备的输入与连接重建。这是可调工艺模型，结晶转化率、精馏馏出量和分离器规格会随工况重新求解。另一条路线采用基准工艺和相同进料。`;
+ const detail=kind==='JSON'?'':`<div class="padded compact"><p>原文件进料 ${fmt(checks.feed,3)} kg/h，重建相对偏差 ${fmt(100*checks.feedError,6)}%。</p>
+  ${checks.distillate?`<p>主塔馏出量相对偏差 ${fmt(100*checks.distillateError,5)}%。由补加量反算回收率 ${fmt(checks.inferredRecovery*100,7)}%，接近已知设计点时采用该点设定值。</p>`:''}
+  <p>外部设定与未识别项沿用本研究基准，含进料密度、持液比、干燥目标、物价和未映射的辅助设备条件。请核对下表。</p>
+  ${excluded?.length?`<p>独立测试加热器 ${excluded.join('、')} 不计入工艺。</p>`:''}</div>`;
+ modal((ask?'确认导入':'导入记录')+' · '+kind+' · '+route,
+  `<div class="padded compact"><p><b style="overflow-wrap:anywhere">${esc(data.filename)}</b></p><p>${stmt}</p><p class="sub">本机读取 · 读入 ${read.length} 项，反算 ${derived.length} 项</p></div>`+detail+table(['当前路线参数','数值','单位','来源'],rows)+
+  (ask?'<div class="dialog-actions"><button data-do="cancel">取消</button><button class="primary" data-do="accept">应用并重算</button></div>':''));
+}
+function openExport(){
+ const r=results[ui.route]?.error?Object.values(results).find(r=>!r.error):results[ui.route];
+ if(!r||dirty||busy)return;
+ const options={project:'项目参数 · JSON',summary:'两条路线与成本 · CSV',streams:'物流与组分 · CSV',blocks:'设备与衡算 · CSV',...(r.m.columns?{stages:'塔板剖面 · CSV'}:{}),phase:'水相饱和指数 · CSV',inputs:'输入参数表 · CSV'};
+ modal('导出 · '+r.route,`<div class="padded exports">${Object.entries(options).map(([k,v])=>`<button data-save="${k}">${v} ${icon('download')}</button>`).join('')}<p class="footnote">项目 JSON 保存两条路线的全部参数。重新导入后将在本机重新求解。CSV 中的压力为绝压，焓流以模型参考态计。</p></div>`);
+}
+function info(){
+ modal('模型与适用范围',`<article class="padded info">
+  <h3>AURA · 六水合硫酸镍结晶</h3>
+  <p>网页在本机求解稳态工艺，不依赖 Aspen 进程、许可证服务器或存储的工况结果。可直接从研究基准开始，也可导入同系列 Aspen Plus 41.0 文本备份、MET 单位 INP 或本页导出的 JSON。导入器仅提取支持的参数与连接，不执行文件内的指令。</p>
+  ${importReview?'<button data-do="review">查看上次导入记录</button>':''}
+  <h3>如何读数</h3>
+  <p>每吨以干晶体 NiSO₄·6H₂O 计，包含六个结晶水。产品质量另计夹带的水、残酸、残留溶剂和其他盐。晶体镍回收率仅统计晶体中的镍。产品总镍包含夹带溶解盐。质量分数按含夹带物成品计。</p>
+  <p>流程图是简图，集合了辅助泵、换热器及部分分离器。点击设备或在下拉框选择具体编号查看收支。物流可查看表观组分、温度和绝压。费用以美元计，净成本含排液处理和回收抵扣，未包括资本支出。</p>
+  <h3>求解方法</h3>
+  <p>丙酮路线迭代闭合母液和溶剂循环。按 20 级 MESH 方程求主塔及可选副塔，全凝器为第 1 级，釜式再沸器为第 20 级。主塔第 12 级进料，副塔第 10 级进料。丙酮–水 NRTL 配合 RK 气相、简化电解质活度和焓模型。强酸一级解离近似完全，显式求解硫酸氢根。纯水使用 IF97。</p>
+  <p>水系按镍与酸守恒闭合母液回路，用水活度计算两段蒸发压力。可指定母液，或由 Pitzer T1 / T5 求 25 °C 的 α-六水合物饱和点。压缩机按等熵效率求解。外供热、冷却水与三级制冷使用温度区间热量级联。</p>
+  <h3>研究边界</h3>
+  <p>丙酮母液残镍是设计输入。未预测混合溶剂溶解度、晶型选择、晶体粒度、杂质共沉淀、洗涤动力学或设备尺寸。夹带、洗涤溶损和成品残留均为指定条件。水相筛查忽略微量杂质。固定热物性近似和外推会影响结论。</p>
+  <p>产品残酸 50 mg/kg、出水丙酮 558.04 mg/kg 为本研究的比较值，不能代替排放要求或产品认证。±1.2 mg/kg 邻域用于提醒复核，并非统计置信区间。比较原模型只能检验复算一致性。</p>
+  <p>项目文件仅在页面内存中使用。刷新或关闭前请导出 JSON。工作台自身不上传文件，不保存原备份或 API 密钥。</p>
+ </article>`);
+}
+function studyInput(el){
+ const a=ui.sweep;
+ if(el.id==='vary'){
+   const [f,t]=scanKeys(ui.route,inputs)[el.value];
+   a.key=el.value;a.from=inputNumber(f,a.key);a.to=inputNumber(t,a.key);
+   a.rows=[];render();return;
+ }
+ if(el.id==='scanMetric')a.metric=el.value;
+ else if(['from','to','count'].includes(el.id)){a[el.id]=el.value;a.rows=[];}
+ else return;
+ $('sweepResult').innerHTML=studyResults(a);
+ const b=document.querySelector('[data-do="saveStudy"]');if(b)b.disabled=a.busy||!a.rows.length;
+}
+function startStudy(){
+ if(ui.sweep.busy){stopTask();render();return;}
+ if(busy||dirty)return;
+ const a=ui.sweep,from=Number(a.from)/scale(a.key),to=Number(a.to)/scale(a.key),count=Number(a.count);
+ try{
+  if(from===to||!Number.isInteger(count)||count<2||count>51)throw Error('请选择 2–51 个点和不同的起点与终点。');
+  parameters({...inputs,[a.key]:from});parameters({...inputs,[a.key]:to});
+ }catch(e){notify(message(e));return;}
+ a.rows=[];a.busy=true;task='sweep';busy=true;render();
+ $('study').querySelectorAll('input,select').forEach(el=>el.disabled=true);
+ dispatch({kind:'sweep',key:a.key,from,to,count,route:ui.route,p:inputs});
+}
+function detailBlock(k,inside=false){
+ const r=results[ui.route];if(!r?.m?.graph[k])return;
+ ui.block=k;
+ if(ui.tab==='flow'&&!inside){
+   const map=$('drawing'),x=map.scrollLeft;render();$('drawing').scrollLeft=x;
+   document.querySelector('.inspector')?.scrollIntoView({block:'nearest'});
+ }else modal(k+' · 设备收支',blockDetails(r,k));
+}
+function action(target){
+ const {do:act,route,tab,stream,block,save:key,point}=target.dataset;
+ if(act==='cancel'){close();return;}
+ if(act==='info'){info();return;}
+ if(act==='review'){review(importReview,false);return;}
+ if(act==='accept'&&pending){
+  importReview=pending;pending=null;ui.tab='flow';ui.block='ASC';ui.filter='all';
+  compute(importReview.inputs,'导入工况',importReview.route);return;
+ }
+ if(act==='reset'){preset('base');return;}
+ if(act==='run'){compute(draft);return;}
+ if(act==='undo'){draft={...inputs};dirty=false;setupForm();render();return;}
+ if(act==='edit'){if(small.matches)setPanel(true);else $('fieldScroll').scrollTop=0;return;}
+ if(busy)return;
+ if(route&&route!==ui.route){
+  ui.route=route;ui.block='ASC';ui.filter='all';ui.zoom=100;resetSweep();setupForm();render();return;
+ }
+ if(tab){ui.tab=tab;render();return;}
+ if(dirty)return;
+ if(stream){
+  const r=results[ui.route];
+  if(r?.m?.s[stream])modal(stream+' · 物流组成',streamInfo(r,stream));
+  return;
+ }
+ if(block){detailBlock(block,$('dialog').open);return;}
+ if(key){const r=results[ui.route]?.error?Object.values(results).find(r=>!r.error):results[ui.route];save(r,results,key);return;}
+ if(['fit','in','out'].includes(act)){
+   ui.zoom=act==='fit'?100:Math.max(80,Math.min(200,ui.zoom+(act==='in'?20:-20)));
+   const w=$('drawing'),x=(w.scrollLeft+w.clientWidth/2)/w.scrollWidth;
+   render();
+   const v=$('drawing');v.scrollLeft=x*v.scrollWidth-v.clientWidth/2;return;
+ }
+ if(act==='saveStudy'){
+  const a=ui.sweep;
+  download(csv(sweepRows(a)),'AURA-Ni-'+ui.route+'-'+a.key+'.csv','text/csv');return;
+ }
+ if(point!==undefined){
+  const a=ui.sweep,pt=a.rows[Number(point)];
+  if(pt&&!pt.error){ui.tab='flow';compute({...inputs,[a.key]:pt.x});}
+ }
+}
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+$('tabs').innerHTML=tabs().map(([k,t])=>`<button data-tab="${k}">${icon(({flow:'flow',streams:'grid',devices:'energy',phase:'flask',study:'study',compare:'compare',qc:'shield'})[k])}${t}</button>`).join('');
+$('form').onsubmit=e=>{e.preventDefault();compute(draft);};
+$('fields').oninput=e=>edit(e.target);
+$('preset').onchange=e=>preset(e.target.value);
+$('reset').onclick=()=>preset('base');
+$('toggleParams').onclick=()=>setPanel(true);
+$('closeParams').onclick=$('scrim').onclick=()=>setPanel(false);
+$('openInfo').onclick=info;
+$('export').onclick=openExport;
+$('openFile').onclick=()=>$('file').click();
+$('file').onchange=e=>{const file=e.target.files[0];e.target.value='';loadFile(file);};
+document.addEventListener('dragover',e=>{
+ if(!e.dataTransfer.types.includes('Files'))return;
+ e.preventDefault();
+ const available=!busy&&!$('dialog').open;
+ e.dataTransfer.dropEffect=available?'copy':'none';$('drop').hidden=!available;
+});
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)$('drop').hidden=true;});
+document.addEventListener('drop',e=>{
+ if(!e.dataTransfer.types.includes('Files'))return;
+ e.preventDefault();$('drop').hidden=true;
+ if(busy||$('dialog').open)return;
+ if(e.dataTransfer.files.length!==1){notify('每次请拖入一个工况文件。');return;}
+ loadFile(e.dataTransfer.files[0]);
+});
+$('closeModal').onclick=close;
+$('dialog').onclose=()=>{if(!$('dialog').open){pending=null;$('modal').replaceChildren();}};
+$('dialog').onclick=e=>{if(e.target===$('dialog')&&e.target.getBoundingClientRect){const b=e.target.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close();}};
+$('body').onsubmit=e=>{if(e.target.id==='study'){e.preventDefault();startStudy();}};
+$('body').oninput=e=>{if(e.target.tagName==='INPUT')studyInput(e.target);};
+$('body').onchange=e=>{
+ const el=e.target;
+ if(el.id==='devicePick')detailBlock(el.value);
+ else if(['filter','column','profile'].includes(el.id)){ui[el.id]=el.value;render();}
+ else if(el.tagName==='SELECT')studyInput(el);
+};
+document.addEventListener('click',e=>{
+ const target=e.target.closest('[data-do],[data-route],[data-tab],[data-stream],[data-block],[data-save],[data-point]');
+ if(target&&!target.disabled)action(target);
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('dialog').open&&small.matches)setPanel(false);
+ const g=e.target.closest('g[role="button"]');
+ if(g&&['Enter',' '].includes(e.key)){e.preventDefault();action(g);}
+ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!$('dialog').open){e.preventDefault();compute(draft);}
+});
+small.addEventListener('change',()=>setPanel(false));
+matchMedia('(max-width: 670px)').addEventListener('change',()=>{if(ui.tab==='flow'&&!busy)render();});
+window.addEventListener('pagehide',e=>{if(!e.persisted){stopTask();if(workerURL)URL.revokeObjectURL(workerURL);}});
+if(location.hash==='#r95')preset('archive');else compute(defaults);
+
+return {};
+})();
+}
+startNickel();</script>
+</body></html>
